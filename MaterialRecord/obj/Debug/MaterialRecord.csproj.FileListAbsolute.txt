@@ -13,3 +13,10 @@ D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\MaterialRecord.csproj.Gene
 D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\MaterialRecord.csproj.CoreCompileInputs.cache
 D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\MaterialRecord.exe
 D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\MaterialRecord.pdb
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\Resource\EditWinDictionary.baml
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\Resource\MaterialWin.g.cs
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\App.baml
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\Resource\MaterialWin.baml
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\EditWindow.g.cs
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\EditWindow.baml
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\GeneratedInternalTypeHelper.g.cs
