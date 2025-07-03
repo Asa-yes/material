@@ -5,8 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MaterialRecord.Resource"
              mc:Ignorable="d" 
-             d:DesignWidth="410"
-             d:DesignHeight="380"           
+             d:DesignHeight="380"  
+             d:DesignWidth="410"                    
              >
     <Grid>
         <StackPanel Orientation="Vertical">

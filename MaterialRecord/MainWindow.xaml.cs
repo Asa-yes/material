@@ -22,7 +22,9 @@ namespace MaterialRecord
     {
         public MainWindow()
         {
-            InitializeComponent();
+            InitializeComponent();       
         }
+
+
     }
 }
