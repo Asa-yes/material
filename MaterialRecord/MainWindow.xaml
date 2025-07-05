@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MaterialRecord"
+        xmlns:uc="clr-namespace:MaterialRecord.Resource"
         mc:Ignorable="d"
         Title="Material Record" 
         Height="700"  
@@ -75,6 +76,15 @@
             </Menu>
         </Grid>
         <!--#endregion-->
+
+        <Grid Grid.Row="2" 
+              Grid.Column="0"
+              >
+            <uc:ProductTab >
+
+            </uc:ProductTab>
+
+        </Grid>
 
 
 

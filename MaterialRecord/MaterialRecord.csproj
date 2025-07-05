@@ -62,6 +62,9 @@
     <Compile Include="Resource\MaterialWin.xaml.cs">
       <DependentUpon>MaterialWin.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Resource\ProductTab.xaml.cs">
+      <DependentUpon>ProductTab.xaml</DependentUpon>
+    </Compile>
     <Compile Include="View\EditWindow.xaml.cs">
       <DependentUpon>EditWindow.xaml</DependentUpon>
     </Compile>
@@ -84,6 +87,10 @@
     <Page Include="Resource\MaterialWin.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Resource\ProductTab.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\EditWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -119,6 +126,9 @@
   <ItemGroup>
     <Folder Include="DAL\" />
     <Folder Include="ViewModel\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icon\w.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

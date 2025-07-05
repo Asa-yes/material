@@ -20,3 +20,5 @@ D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\Resource\MaterialWin.baml
 D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\EditWindow.g.cs
 D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\EditWindow.baml
 D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\GeneratedInternalTypeHelper.g.cs
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\Resource\ProductTab.g.cs
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\Resource\ProductTab.baml
