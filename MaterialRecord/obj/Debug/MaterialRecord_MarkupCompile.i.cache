@@ -10,11 +10,11 @@ none
 false
 DEBUG;TRACE
 D:\C#_Project\MaterialRecord\MaterialRecord\App.xaml
-5671454323
+61769646403
 
-13-1431105140
+14-1242544416
 13-38814620
-MainWindow.xaml;Resource\EditWinDictionary.xaml;Resource\MaterialWin.xaml;Resource\ProductTab.xaml;View\EditWindow.xaml;
+MainWindow.xaml;Resource\EditWinDictionary.xaml;Resource\MaterialWin.xaml;Resource\ProductTab.xaml;View\AddWindow.xaml;View\EditWindow.xaml;
 
-False
+True
 
