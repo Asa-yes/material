@@ -76,15 +76,25 @@ namespace MaterialRecord.Resource
                                                                                              typeof(MaterialWin), 
                                                                                              new PropertyMetadata(string.Empty));
 
-        public double MaterialCost
+        public double UnitPrice
         {
-            get { return (double)GetValue(MaterialCostProperty); }
-            set { SetValue(MaterialCostProperty, value); }
+            get { return (double)GetValue(UnitPriceProperty); }
+            set { SetValue(UnitPriceProperty, value); }
         }
-        public static readonly DependencyProperty MaterialCostProperty = DependencyProperty.Register("MaterialCost",
-                                                                                                     typeof(double),
-                                                                                                     typeof(MaterialWin),
-                                                                                                     new PropertyMetadata(0.0));
+        public static readonly DependencyProperty UnitPriceProperty = DependencyProperty.Register("UnitPrice",
+                                                                                                   typeof(double),
+                                                                                                   typeof(MaterialWin),
+                                                                                                   new PropertyMetadata(0.0));
+
+        public double Cost
+        {
+            get { return (double)GetValue(CostProperty); }
+            set { SetValue(CostProperty, value); }
+        }
+        public static readonly DependencyProperty CostProperty = DependencyProperty.Register("Cost",
+                                                                                              typeof(double),
+                                                                                              typeof(MaterialWin),
+                                                                                              new PropertyMetadata(0.0));
 
         public ICommand Command
         {

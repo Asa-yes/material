@@ -8,23 +8,26 @@
         mc:Ignorable="d"
         Title="Material Record" 
         Height="700"  
-        Width="1050"    
+        Width="1050"               
         >
+  
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="20"/>
-            <RowDefinition Height="2*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="8*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="4*"/>
         </Grid.ColumnDefinitions>
 
         <!--#region menu-->
         <Grid Grid.Row="0"
               Grid.Column="0"
-              Grid.ColumnSpan="2"           
+              Grid.ColumnSpan="3"           
               >
             <Menu Height="20"
                   VerticalAlignment ="Top"
@@ -77,16 +80,159 @@
         </Grid>
         <!--#endregion-->
 
-        <Grid Grid.Row="2" 
+        <Grid Grid.Row="3" 
               Grid.Column="0"
+              Background="Gainsboro"
               >
-            <uc:ProductTab >
-
-            </uc:ProductTab>
-
+            <uc:ProductTab />
         </Grid>
 
+        <!--#region picture-->
+        <Grid Grid.Row="1"
+              Grid.Column="0"
+              Grid.RowSpan="2"
+              >
+            <Border Grid.Row="0"
+                    Grid.Column="0"
+                    BorderThickness="1"
+                    BorderBrush="Silver"           
+                    Margin="2"                 
+                    >
+                <Image Stretch="Uniform"
+                       Source="/Picture/pic1.jpg"                      
+                       />
+            </Border>
+        </Grid>
+        <!--#endregion-->
 
+        <!--region grid splitter-->
+        <GridSplitter Grid.Row="1"
+                      Grid.Column="1" 
+                      Grid.RowSpan="3"                                        
+                      HorizontalAlignment="Stretch"
+                      ShowsPreview="False"
+                      Background="DarkGray" 
+                      Width="3" 
+                      />
+        <!--#endregion-->
+        
+        <!--#region button & other area-->
+        <Grid Grid.Row="1"
+              Grid.Column="2"  
+              Background="WhiteSmoke"
+              >
+            <StackPanel Orientation="Horizontal">
+                <Button Content="新增"
+                        Style="{StaticResource button1}"
+                        Margin="10"                        
+                        />
+                <Button Content="編輯"
+                        Style="{StaticResource button1}"
+                        Margin="10"                        
+                        />
+                <Button Content="刪除"
+                        Style="{StaticResource button1}"
+                        Margin="10"                        
+                        />
+                <Button Content="查詢"
+                        Style="{StaticResource button1}"
+                        Margin="10"                        
+                        />
+                <Button Content="進版"
+                        Style="{StaticResource button1}"
+                        Margin="10"                        
+                        />
+            </StackPanel>
+            <TextBlock Text="BOM revision : " 
+                           FontSize="13"
+                           FontFamily="Microsoft JhengHei"
+                           VerticalAlignment="Bottom"
+                           HorizontalAlignment="Right"
+                           Margin="0,0,35,2"
+                           />
+        </Grid>
+        <!--#endregion-->
+        
+        <!--#region data grid & other area-->
+        <Grid Grid.Row="2"
+              Grid.Column="2" 
+              Grid.RowSpan="2"
+              Background="Gainsboro"
+              Margin="1"
+              >
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="7*"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <DataGrid Grid.Row="0"
+                          IsReadOnly="True"
+                          SelectionMode="Extended"
+                          FontSize="13"
+                          FontFamily="Microsoft JhengHei"
+                          >
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="名稱"
+                                            Width="150"
+                                            />
+                        <DataGridTextColumn Header="料號"
+                                            Width="150"
+                                            />
+                        <DataGridTextColumn Header="數量"
+                                            Width="60"
+                                            />
+                        <DataGridTextColumn Header="敘述"
+                                            Width="270"
+                                            />
+                        <DataGridTextColumn Header="單位"
+                                            Width="60"
+                                            />
+                        <DataGridTextColumn Header="單價"
+                                            Width="60"
+                                            />
+                        <DataGridTextColumn Header="成本"
+                                            Width="60"
+                                            />
+                    </DataGrid.Columns>
+                </DataGrid>
 
+                <GridSplitter Grid.Row="1"                                    
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch"
+                              Background="DarkGray" 
+                              ShowsPreview="False"                           
+                              Height="3"
+                              />
+
+                <Grid Grid.Row="2" >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="30*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               FontSize="14"                              
+                               FontFamily="Microsoft JhengHei"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"
+                               Background="Moccasin"
+                               >
+                        <Run Text="備"/>
+                        <LineBreak />
+                        <Run Text="註"/>
+                    </TextBlock>
+                    <TextBox Grid.Column="1"
+                             FontSize="14"
+                             Margin="1"
+                             FontFamily="Microsoft JhengHei"
+                             TextWrapping="Wrap"
+                             />
+                </Grid>
+            </Grid>
+        </Grid>
+        <!--#endregion-->
+        
     </Grid>
 </Window>

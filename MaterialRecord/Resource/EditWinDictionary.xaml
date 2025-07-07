@@ -93,7 +93,7 @@
                             <Setter Property="Visibility" Value="Visible" TargetName="path"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="Thistle"  TargetName="border"/>
+                            <Setter Property="Background" Value="Moccasin"  TargetName="border"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -102,6 +102,43 @@
     </Style>
     <!--#endregion-->
 
+    <!--#region button style-->
+    <Style x:Key="button1"
+           TargetType="Button"
+           >
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontFamily" Value="Microsoft JhengHei"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="Width" Value="65"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border"
+                            BorderThickness="1"
+                            BorderBrush="YellowGreen"
+                            Background="SteelBlue"
+                            Height="{TemplateBinding Height}"
+                            Width="{TemplateBinding Width}"
+                            CornerRadius="5"
+                            >
+                        <ContentPresenter Content="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Button},Path=Content}"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Center"
+                                          />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="CornflowerBlue" TargetName="border"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <!--#endregion-->
+    
     <!--#region material win-->
     <Style x:Key="labfmt"
            TargetType="Label" 

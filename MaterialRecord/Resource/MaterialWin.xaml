@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MaterialRecord.Resource"
              mc:Ignorable="d" 
-             d:DesignHeight="380"  
+             d:DesignHeight="430"  
              d:DesignWidth="410"                    
              >
     <Grid>
@@ -41,10 +41,16 @@
                      Text="{Binding Path=Unit,RelativeSource={RelativeSource AncestorType=UserControl}}"                      
                      />
             <Label Style="{StaticResource labfmt}" 
+                   Content="單價:"                    
+                   />
+            <TextBox Style="{StaticResource txtfmt}"
+                     Text="{Binding Path=UnitPrice,RelativeSource={RelativeSource AncestorType=UserControl}}"                     
+                     />
+            <Label Style="{StaticResource labfmt}" 
                    Content="成本:"                    
                    />
             <TextBox Style="{StaticResource txtfmt}"
-                     Text="{Binding Path=MaterialCost,RelativeSource={RelativeSource AncestorType=UserControl}}"                     
+                     Text="{Binding Path=Cost,RelativeSource={RelativeSource AncestorType=UserControl}}"                     
                      />
             <Button Style="{StaticResource savebtn}" 
                     Command="{Binding Path=Command, RelativeSource={RelativeSource AncestorType=UserControl}}"                 

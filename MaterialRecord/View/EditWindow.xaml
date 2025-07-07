@@ -11,14 +11,12 @@
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen" 
         SizeToContent="Manual"
-        Height="420"    
-        Width="450"  
-        
+        Height="470"    
+        Width="440"         
         >
     <Grid>
-        <uc:MaterialWin Height="380"
-                        Width="410"
-                        
+        <uc:MaterialWin Height="430"
+                        Width="410"                       
                         />
 
 

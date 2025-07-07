@@ -18,7 +18,9 @@ namespace MaterialRecord.Model
 
         public string Unit {  get; set; }
 
-        public double MaterialCost { get; set; }
+        public double UnitPrice { get; set; }
+
+        public double Cost { get; set; }
 
         public int Tag {  get; set; }
     }
