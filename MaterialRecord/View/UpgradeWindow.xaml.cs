@@ -15,11 +15,11 @@ using System.Windows.Shapes;
 namespace MaterialRecord.View
 {
     /// <summary>
-    /// AddWindow.xaml 的互動邏輯
+    /// UpgradeWindow.xaml 的互動邏輯
     /// </summary>
-    public partial class AddWindow : Window
+    public partial class UpgradeWindow : Window
     {
-        public AddWindow()
+        public UpgradeWindow()
         {
             InitializeComponent();
         }

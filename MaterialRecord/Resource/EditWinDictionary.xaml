@@ -198,6 +198,103 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <Style x:Key="deletebtn" 
+           TargetType="Button"
+           >
+        <Setter Property="Content"  Value="Delete"/>
+        <Setter Property="Height"   Value="35"/>
+        <Setter Property="Width"    Value="65"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Margin"   Value="15"/>
+        <Setter Property="Foreground"   Value="White"/>
+        <Setter Property="HorizontalAlignment"  Value="Right"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Height="{TemplateBinding Height}"   
+                          Width="{TemplateBinding Width}"                                      
+                          >
+                        <Border Background="DarkGreen"
+                                BorderBrush="LimeGreen"
+                                BorderThickness="0" 
+                                CornerRadius="10"
+                                Margin="3"
+                                Name="border"                       
+                                >
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              VerticalAlignment="Center"  
+                                              HorizontalAlignment="Center"                                                                            
+                                              />
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="BorderThickness" Value="3" TargetName="border"/>
+                            <Setter Property="Opacity" Value="0.95" TargetName="border"/>
+                            <Setter Property="FontSize" Value="12"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="radiobtn"
+           TargetType="RadioButton"
+           >
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontFamily" Value="Microsoft JhengHei"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Background" Value="SandyBrown"/>
+                <Setter Property="Foreground" Value="SandyBrown"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="funcbtn" 
+           TargetType="Button"
+           >
+        <Setter Property="Height"   Value="35"/>
+        <Setter Property="Width"    Value="65"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Margin"   Value="15"/>
+        <Setter Property="Foreground"   Value="White"/>
+        <Setter Property="HorizontalAlignment"  Value="Right"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Height="{TemplateBinding Height}"   
+                          Width="{TemplateBinding Width}"                                      
+                          >
+                        <Border Background="Purple"
+                                BorderBrush="Plum"
+                                BorderThickness="0" 
+                                CornerRadius="10"
+                                Margin="3"
+                                Name="border"                       
+                                >
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              VerticalAlignment="Center"  
+                                              HorizontalAlignment="Center"                                                                            
+                                              />
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="BorderThickness" Value="3" TargetName="border"/>
+                            <Setter Property="Opacity" Value="0.95" TargetName="border"/>
+                            <Setter Property="FontSize" Value="12"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <!--#endregion-->
 
 </ResourceDictionary>

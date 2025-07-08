@@ -1,0 +1,83 @@
+﻿<Window x:Class="MaterialRecord.View.DeleteProductWin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MaterialRecord.View"
+        mc:Ignorable="d"
+        Title="Delete Product" 
+        WindowStyle="SingleBorderWindow"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" 
+        SizeToContent="Manual"
+        Height="300" 
+        Width="350"        
+        >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.1*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Grid.Column="0"
+                   Text="產品名稱"
+                   FontSize="16"
+                   FontFamily="Microsoft JhengHei"
+                   VerticalAlignment="Center"
+                   Margin="5"
+                   />
+        <TextBlock Grid.Row="0"
+                   Grid.Column="1"
+                   Text="跑得快"
+                   FontSize="16"
+                   FontFamily="Microsoft JhengHei"
+                   VerticalAlignment="Center"
+                   Margin="5"
+                   />
+        <TextBlock Grid.Row="1"
+                   Grid.Column="0"
+                   Text="產品料號"
+                   FontSize="16"
+                   FontFamily="Microsoft JhengHei"
+                   VerticalAlignment="Center"
+                   Margin="5"
+                   />
+        <TextBlock Grid.Row="1"
+                   Grid.Column="1"
+                   Text="1234-1234-1234-1234"
+                   FontSize="16"
+                   FontFamily="Microsoft JhengHei"
+                   VerticalAlignment="Center"
+                   Margin="5"
+                   />
+        <TextBlock Grid.Row="2"
+                   Grid.Column="0"
+                   Text="BOM 版本"
+                   FontSize="16"
+                   FontFamily="Microsoft JhengHei"
+                   VerticalAlignment="Center"
+                   Margin="5"
+                   />
+        <TextBlock Grid.Row="2"
+                   Grid.Column="1"
+                   Text="1"
+                   FontSize="16"
+                   FontFamily="Microsoft JhengHei"
+                   VerticalAlignment="Center"
+                   Margin="5"
+                   />
+        <Button Grid.Row="3"
+                Grid.Column="1"
+                Style="{StaticResource deletebtn}"
+                />
+
+
+    </Grid>
+</Window>

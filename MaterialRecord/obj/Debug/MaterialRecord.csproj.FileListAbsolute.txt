@@ -22,5 +22,13 @@ D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\EditWindow.baml
 D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\GeneratedInternalTypeHelper.g.cs
 D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\Resource\ProductTab.g.cs
 D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\Resource\ProductTab.baml
-D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\AddWindow.g.cs
-D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\AddWindow.baml
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\AddProductWin.g.cs
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\EditProductWin.g.cs
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\AddProductWin.baml
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\EditProductWin.baml
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\DeleteProductWin.g.cs
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\DeleteProductWin.baml
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\SearchWindow.g.cs
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\SearchWindow.baml
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\UpgradeWindow.g.cs
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\View\UpgradeWindow.baml
