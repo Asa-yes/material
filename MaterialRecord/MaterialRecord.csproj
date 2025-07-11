@@ -56,6 +56,8 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Command\RelayCommand.cs" />
+    <Compile Include="DAL\LocalDb.cs" />
+    <Compile Include="Lib\ObservableDictionary.cs" />
     <Compile Include="Model\Material.cs" />
     <Compile Include="Model\Product.cs" />
     <Compile Include="Notify\NotifyPropertyChanged.cs" />
@@ -65,6 +67,7 @@
     <Compile Include="Resource\ProductTab.xaml.cs">
       <DependentUpon>ProductTab.xaml</DependentUpon>
     </Compile>
+    <Compile Include="ViewModel\ViewModel.cs" />
     <Compile Include="View\AddProductWin.xaml.cs">
       <DependentUpon>AddProductWin.xaml</DependentUpon>
     </Compile>
@@ -158,10 +161,7 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="DAL\" />
-    <Folder Include="ViewModel\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Resource Include="Icon\w.png" />
   </ItemGroup>

@@ -22,7 +22,7 @@ namespace MaterialRecord.Model
 
         public BomRevision Revision {  get; set; }
 
-        public int Tag {  get; set; }
+        public int Ptag {  get; set; }
     }
 
     internal class BomRevision
