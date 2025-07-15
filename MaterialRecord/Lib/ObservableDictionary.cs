@@ -45,6 +45,9 @@ namespace MaterialRecord.Lib
 
         private void AddWithNotify(TKey key, TValue value)
         {
+            //The same key cannot be reused
+            if (_dictionary.ContainsKey(key))
+                return;
             _dictionary.Add(key, value);
             CollectionChanged?.Invoke(this, new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, new KeyValuePair<TKey, TValue>(key, value)));
             RaisePropertyChanged();

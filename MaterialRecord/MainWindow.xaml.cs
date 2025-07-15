@@ -12,8 +12,13 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-
+using MaterialRecord.View;
 using MaterialRecord.Resource;
+using MaterialRecord.ViewModel;
+using System.Collections;
+using MaterialRecord.Model;
+using MaterialRecord.Lib;
+
 
 namespace MaterialRecord
 {
@@ -24,9 +29,23 @@ namespace MaterialRecord
     {
         public MainWindow()
         {
-            InitializeComponent();
+            InitializeComponent();            
+            Instance = this;
+
+           // MainViewModel _mainViewModel = new MainViewModel();
+
+            //_mainViewModel.Query();
+
+           DataContext = MainViewModel.ViewModelData;
         }
 
+        public static MainWindow Instance {  get; private set; }
+
+        private void textbtn_Click(object sender, RoutedEventArgs e)
+        {
+            var val = DataContext as MainViewModel;
+            int a = val.PList.Count;
+        }
     }
 
 

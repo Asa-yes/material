@@ -5,12 +5,16 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MaterialRecord"
         xmlns:uc="clr-namespace:MaterialRecord.Resource"
+        xmlns:dc="clr-namespace:MaterialRecord.ViewModel"
         mc:Ignorable="d"
         Title="Material Record" 
         Height="700"  
         Width="1050"               
         >
-  
+    <Window.DataContext>
+        <dc:MainViewModel/>
+    </Window.DataContext>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="20"/>
@@ -37,13 +41,16 @@
                           Header="產品"                                              
                           >
                     <MenuItem Style="{StaticResource menuit2}"
-                              Header="新增"                           
+                              Header="新增"  
+                              Command="{Binding NewProductCmd}"
                               />
                     <MenuItem Style="{StaticResource menuit2}"
-                              Header="編輯"                           
+                              Header="編輯"  
+                              Command="{Binding EditProductCmd}"
                               />
                     <MenuItem Style="{StaticResource menuit2}"
-                              Header="刪除"                           
+                              Header="刪除" 
+                              Command="{Binding DeleteProductCmd}"
                               />
                     <MenuItem Style="{StaticResource menuit2}"
                               Header="清單"                                 
@@ -124,23 +131,28 @@
             <StackPanel Orientation="Horizontal">
                 <Button Content="新增"
                         Style="{StaticResource button1}"
-                        Margin="10"                        
+                        Margin="10"
+                        Command="{Binding EditMaterialCmd}"                    
                         />
                 <Button Content="編輯"
                         Style="{StaticResource button1}"
-                        Margin="10"                        
+                        Margin="10"  
+                        Command="{Binding EditMaterialCmd}"
                         />
                 <Button Content="刪除"
                         Style="{StaticResource button1}"
-                        Margin="10"                        
+                        Margin="10"  
+                        Command="{Binding DeleteProductCmd}"
                         />
                 <Button Content="查詢"
                         Style="{StaticResource button1}"
-                        Margin="10"                        
+                        Margin="10" 
+                        Command="{Binding SearchMaterialCmd}"
                         />
                 <Button Content="進版"
                         Style="{StaticResource button1}"
-                        Margin="10"                        
+                        Margin="10"   
+                        Command="{Binding UpgradeBomVersionCmd}"
                         />
             </StackPanel>
             <TextBlock Text="BOM revision : " 

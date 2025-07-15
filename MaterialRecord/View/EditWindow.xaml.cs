@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MaterialRecord.Command;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,5 +24,19 @@ namespace MaterialRecord.View
         {
             InitializeComponent();
         }
+
+        public ICommand EditMaterialSaveCmd { get { return new RelayCommand(EditMaterialSave, CanExe); } }
+
+
+        private void EditMaterialSave()
+        {
+            DialogResult = true;
+        }
+
+        private bool CanExe()
+        {
+            return true;
+        }
+
     }
 }

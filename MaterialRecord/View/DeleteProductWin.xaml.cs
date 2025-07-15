@@ -23,5 +23,11 @@ namespace MaterialRecord.View
         {
             InitializeComponent();
         }
+
+        private void DeleteProductDelete_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = true;
+        }
+
     }
 }

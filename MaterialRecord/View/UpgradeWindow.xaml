@@ -80,6 +80,7 @@
                 Content="Upgrade"               
                 Style="{StaticResource funcbtn}"
                 HorizontalAlignment="Left"
+                Click="UpgradeBomVersionUpgrade_Click"
                 />
     </Grid>
 </Window>

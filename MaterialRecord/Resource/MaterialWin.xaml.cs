@@ -105,5 +105,6 @@ namespace MaterialRecord.Resource
                                                                                                  typeof(ICommand),
                                                                                                  typeof(MaterialWin),
                                                                                                  new PropertyMetadata(null));
+
     }
 }

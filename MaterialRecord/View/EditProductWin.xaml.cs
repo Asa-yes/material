@@ -23,5 +23,10 @@ namespace MaterialRecord.View
         {
             InitializeComponent();
         }
+
+        private void EditProductSave_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = true;
+        }
     }
 }

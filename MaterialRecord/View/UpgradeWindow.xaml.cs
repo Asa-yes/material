@@ -23,5 +23,10 @@ namespace MaterialRecord.View
         {
             InitializeComponent();
         }
+
+        private void UpgradeBomVersionUpgrade_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = true;
+        }
     }
 }

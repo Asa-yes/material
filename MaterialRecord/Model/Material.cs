@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MaterialRecord.Model
 {
-    internal class Material
+    public class Material
     {
         public string ItemNumber { get; set; }
 
@@ -25,7 +25,7 @@ namespace MaterialRecord.Model
         public int Mtag { get; set; }
     }
 
-    internal enum Units : int 
+    public enum Units : int 
     {
         piece = 1, 
         set, 

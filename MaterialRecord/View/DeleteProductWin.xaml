@@ -76,6 +76,7 @@
         <Button Grid.Row="3"
                 Grid.Column="1"
                 Style="{StaticResource deletebtn}"
+                Click="DeleteProductDelete_Click"
                 />
 
 

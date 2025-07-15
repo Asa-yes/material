@@ -4,23 +4,30 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MaterialRecord.Resource"
+             xmlns:dc="clr-namespace:MaterialRecord.ViewModel"
              mc:Ignorable="d" 
              d:DesignHeight="560" 
-             d:DesignWidth="210"         
-             x:Name="producttab"            
+             d:DesignWidth="210"  
+             x:Name="producttab"             
              >
+    <UserControl.DataContext>
+        <dc:MainViewModel/>
+    </UserControl.DataContext>
     <Grid>
         <ScrollViewer>
-            <ItemsControl ItemsSource="{Binding Persons}">
-                <ItemsControl.ItemTemplate>
+            <ListBox ItemsSource="{Binding PList, Mode=TwoWay,NotifyOnTargetUpdated=True}"                                  
+                     SelectedIndex="{Binding Path=SelectedProduct}"
+                     Name="listboxtab"               
+                     >
+                <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Border x:Name="border"
                                 BorderThickness="1"
                                 BorderBrush="Silver"
                                 Background="WhiteSmoke"
                                 CornerRadius="5"
-                                Margin="5"                            
-                                Height="100"                       
+                                Margin="3,0,3,0"                            
+                                Height="100"                               
                                 >
                             <Grid>
                                 <Grid.RowDefinitions>
@@ -44,7 +51,7 @@
                                                FontWeight="Black"
                                                Margin="2,0"
                                                />
-                                    <TextBlock Text="{Binding Path=Name}"/>
+                                    <TextBlock Text="{Binding Path=Value.ProductName}"/>
                                 </StackPanel>
                                 <StackPanel Grid.Row="1" 
                                             Grid.Column="0"
@@ -56,7 +63,7 @@
                                                FontWeight="Black"
                                                Margin="2,0"
                                                />
-                                    <TextBlock Text="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl},Path=ProductNumber}"/>
+                                    <TextBlock Text="{Binding Path=Value.ProductNumber}"/>
                                 </StackPanel>
                                 <StackPanel Grid.Row="3" 
                                             Grid.Column="1"
@@ -67,9 +74,10 @@
                                                FontWeight="Black"
                                                Margin="2,0"
                                                />
-                                    <TextBlock Text="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl},Path=Description}"
+                                    <TextBlock Text="{Binding Path=Value.ProductDescription}"
                                                TextWrapping="Wrap"
                                                Margin="3,0"
+                                            
                                                />
                                 </StackPanel>
                                 <Border Grid.Row="2"
@@ -85,7 +93,7 @@
                                     <Image Height="{Binding RelativeSource={RelativeSource Mode=TemplatedParent},Path=Height}"
                                            Width="{Binding RelativeSource={RelativeSource Mode=TemplatedParent},Path=Width}"
                                            Stretch="Uniform"
-                                           Source="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl},Path=IconPath}"
+                                           Source="{Binding Path=Value.ProductIcon}"
                                            />
                                 </Border>
                             </Grid>
@@ -96,8 +104,35 @@
                             </Trigger>
                         </DataTemplate.Triggers>
                     </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                </ListBox.ItemTemplate>
+                <ListBox.Style>
+                    <Style TargetType="ListBox">
+                        <Setter Property="ItemContainerStyle">
+                            <Setter.Value>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Height" Value="105"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border Height="{TemplateBinding Height}" 
+                                                        Background="{TemplateBinding Background}"
+                                                        >
+                                                    <ContentPresenter VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="Yellow"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListBox.Style>
+            </ListBox>
         </ScrollViewer>
     </Grid>
 </UserControl>

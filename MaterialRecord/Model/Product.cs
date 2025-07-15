@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MaterialRecord.Model
 {
-    internal class Product
+    public class Product
     {
         public string ProductName { get; set; }
 
@@ -20,12 +20,12 @@ namespace MaterialRecord.Model
 
         public string ProductPicture { get; set; }
 
-        public BomRevision Revision {  get; set; }
+        public BomRevision Revision {  get; set; } = new BomRevision();
 
         public int Ptag {  get; set; }
     }
 
-    internal class BomRevision
+    public class BomRevision
     { 
         public int Revision { get; set; }
 

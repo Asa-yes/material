@@ -7,11 +7,18 @@ using System.Threading.Tasks;
 using System.Windows.Automation.Peers;
 using MaterialRecord.Model;
 using MaterialRecord.Notify;
+using MaterialRecord.Lib;
+using System.Windows.Input;
+using MaterialRecord.Command;
+using MaterialRecord.View;
+using MaterialRecord;
+using Microsoft.SqlServer.Server;
+using System.Collections.ObjectModel;
 
 
 namespace MaterialRecord.ViewModel
 {
-    internal class ViewModel : NotifyPropertyChanged
+    public class MainViewModel : NotifyPropertyChanged
     {
         #region material property 
         private string _itemName;
@@ -102,7 +109,19 @@ namespace MaterialRecord.ViewModel
         }
         #endregion
 
+
         #region product property
+        private Product _product = new Product();
+        public Product Product
+        {
+            get { return _product; }
+            set
+            {
+                _product = value;
+                RaisePropertyChanged(nameof(Product));           
+            }
+        }
+
         private string _productName;
         public string ProductName
         {
@@ -180,7 +199,7 @@ namespace MaterialRecord.ViewModel
             }
         }
 
-        private BomRevision _bomRevision;
+        private BomRevision _bomRevision = new BomRevision ();
         public BomRevision BomRevision
         {
             get { return _bomRevision; }
@@ -214,18 +233,160 @@ namespace MaterialRecord.ViewModel
         }
         #endregion
 
+      
+        #region function property
 
-
-
-
-
-
-
-
-
-        public ViewModel() 
+        private int _selectedProduct = -1;
+        public int SelectedProduct
         {
+            get 
+            { 
+                return _selectedProduct;
+            }
+            set 
+            {
+                _selectedProduct = value;
+                RaisePropertyChanged(nameof(SelectedProduct));
+            }
+        }
+
+
+        #endregion
+
+
+        private int _productKey = 0;
+
+        public static MainViewModel ViewModelData = new MainViewModel();
+
+
+        //public Dictionary<int, ProductTab> ProductList
+        private ObservableDictionary<int, Product> pList = new ObservableDictionary<int, Product>();
+        public ObservableDictionary<int, Product> PList
+        {
+            get { return  pList; }
+            set 
+            {              
+                pList = value;
+                RaisePropertyChanged(nameof(PList));
+            }
+        }
+
+        #region show window cmd
+        public ICommand NewProductCmd { get { return new RelayCommand(NewProductWindow, CanExe); } }
+        public ICommand EditProductCmd { get { return new RelayCommand(EditProductWindow, CanExe); } }
+        public ICommand DeleteProductCmd { get { return new RelayCommand(DeleteProductWindow, CanExe); } }
+        public ICommand EditMaterialCmd { get { return new RelayCommand(EditMaterialWindow, CanExe); } }
+        public ICommand SearchMaterialCmd { get { return new RelayCommand(SearchMaterialWindow,CanExe); } }
+        public ICommand UpgradeBomVersionCmd { get { return new RelayCommand(UpgradeBomVersionWindow, CanExe); } }
+
+      
+
+
+
+        private void NewProductWindow()
+        {
+                   
+            Product product = new Product();
+            product.Revision.Revision = 1;
+         
+            AddProductWin win = new AddProductWin(product);
+            win.Owner = MainWindow.Instance;  //get -> this of MainWindow   
           
+            var result = win.ShowDialog();
+            if (result.Value)
+            {
+                _productKey++;
+                PList.Add(_productKey, product);
+                             
+            }
+          
+        }
+
+
+        public void Query()
+        {
+            /*
+            Product product = new Product();
+            product.Revision.Revision = 1;
+
+            PList.Add(1, product);
+
+            PList.Add(2, product);
+
+            PList.Add(3, product);
+            */
+        }
+
+        private void EditProductWindow()
+        {
+            var win = new EditProductWin();
+            win.Owner = MainWindow.Instance;
+
+            var result = win.ShowDialog();
+            if(result.Value)
+            {
+
+            }
+        }
+
+        private void DeleteProductWindow()
+        { 
+            var win = new DeleteProductWin();
+            win.Owner = MainWindow.Instance;
+
+            var result = win.ShowDialog();
+            if(result.Value)
+            {
+
+            }
+        }
+
+        private void EditMaterialWindow()
+        {
+            var win = new EditWindow();
+            win.Owner = MainWindow.Instance;
+
+            var result = win.ShowDialog();
+            if(result.Value)
+            {
+
+            }
+        }
+
+        private void SearchMaterialWindow()
+        {
+            var win = new SearchWindow();
+            win.Owner = MainWindow.Instance;
+
+            var result = win.ShowDialog();
+            if (result.Value)
+            {
+
+            }
+        }
+
+        private void UpgradeBomVersionWindow()
+        {
+            var win = new UpgradeWindow();
+            win.Owner = MainWindow.Instance;
+
+            var result = win.ShowDialog();
+            if (result.Value)
+            {
+
+            }
+        }
+        
+        private bool CanExe()
+        {
+            return true;
+        }
+        #endregion
+
+        public MainViewModel() 
+        {
+
+
         }
     }
 }

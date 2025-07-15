@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace MaterialRecord.Notify
 {
-    internal class NotifyPropertyChanged:INotifyPropertyChanged
+    public class NotifyPropertyChanged:INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
 

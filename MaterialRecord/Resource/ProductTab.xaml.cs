@@ -17,6 +17,7 @@ using System.Windows.Shapes;
 using MaterialRecord.Model;
 using MaterialRecord;
 using static MaterialRecord.Resource.ProductTab;
+using MaterialRecord.ViewModel;
 
 namespace MaterialRecord.Resource
 {
@@ -28,96 +29,10 @@ namespace MaterialRecord.Resource
         public ProductTab()
         {
             InitializeComponent();
-
-            mvvm = new Mvvm();
-            DataContext = mvvm;
+       
+            DataContext = MainViewModel.ViewModelData;
+          
         }
-
-        public Mvvm mvvm { get; set; }
-
-        public class Mvvm
-        {
-            public Mvvm()
-            {
-                var bmw = new Person()
-                {
-                    Name = "Michael Jackson",
-                    Occupation = "Musicians",
-                    Age = 25,
-                    Money = 9999999,
-                    Address = "深圳市光明区智慧招商城B4栋5楼"
-                };
-
-                var bill = new Person()
-                {
-                    Name = "比尔·盖茨（Bill Gates）",
-                    Occupation = "微软公司创始人",
-                    Age = 61,
-                    Money = 9999999,
-                    Address = "美国华盛顿州西雅图"
-                };
-
-                persons.Add(bmw);
-                persons.Add(bill);
-            }
-
-            private Person person1;
-            public Person Person1
-            {
-                get { return person1; }
-                set { person1 = value; }
-            }
-
-            private List<Person> persons = new List<Person>();
-            public List<Person> Persons
-            {
-                get { return persons; }
-                set { persons = value; }
-            }
-        }
-
-
-
-
-        public class Person
-        {
-            private string name;
-            public string Name
-            {
-                get { return name; }
-                set { name = value; }
-            }
-
-            private string occupation;
-            public string Occupation
-            {
-                get { return occupation; }
-                set { occupation = value; }
-            }
-
-            private int age;
-            public int Age
-            {
-                get { return age; }
-                set { age = value; }
-            }
-
-            private int money;
-            public int Money
-            {
-                get { return money; }
-                set { money = value; }
-            }
-
-            private string address;
-            public string Address
-            {
-                get { return address; }
-                set { address = value; }
-            }
-        }
-
-
 
         public string ProductName
         {
@@ -186,7 +101,7 @@ namespace MaterialRecord.Resource
             RoutedEventArgs args = new RoutedEventArgs(ClickEvent, this);
             RaiseEvent(args);
         }
-       
+
     }
 
 }

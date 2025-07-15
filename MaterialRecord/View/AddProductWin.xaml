@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MaterialRecord.View"
+        xmlns:dc="clr-namespace:MaterialRecord.ViewModel"
         mc:Ignorable="d"       
         Title="Add Product"                     
         WindowStyle="SingleBorderWindow"
@@ -11,8 +12,11 @@
         WindowStartupLocation="CenterScreen" 
         SizeToContent="Manual"
         Height="300" 
-        Width="350"
+        Width="350"        
         >
+    <Window.DataContext>
+        <dc:MainViewModel/>
+    </Window.DataContext>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="5*"/>
@@ -44,6 +48,7 @@
                      FontFamily="Microsoft JhengHei"
                      VerticalAlignment="Center" 
                      Margin="0,0,10,0"
+                     Text="{Binding Path=ProductName, Mode=TwoWay,UpdateSourceTrigger=LostFocus}"
                      />
             <TextBlock Grid.Row="1"
                        Grid.Column="0"
@@ -59,6 +64,7 @@
                      FontFamily="Microsoft JhengHei"
                      VerticalAlignment="Center" 
                      Margin="0,0,10,0"
+                     Text="{Binding Path=ProductNumber}"
                      />
             <TextBlock Grid.Row="2"
                        Grid.Column="0"
@@ -74,11 +80,14 @@
                        FontFamily="Microsoft JhengHei"
                        VerticalAlignment="Center"
                        Margin="5"
-                       Text="1"
+                       Text="{Binding Path=Revision, Mode=TwoWay,NotifyOnTargetUpdated=True}"
+                       TargetUpdated="TextBlock_TargetUpdated"
+                       Name="TextBlockRevision"
                        />
         </Grid>
         <Button Grid.Row="1"
-                Style="{StaticResource savebtn}"       
+                Style="{StaticResource savebtn}"    
+                Click="AddProductSave_Click"
                 />
     </Grid>
 </Window>

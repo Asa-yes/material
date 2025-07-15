@@ -12,14 +12,16 @@
         WindowStartupLocation="CenterScreen" 
         SizeToContent="Manual"
         Height="470"    
-        Width="440"         
+        Width="440" 
+        x:Name="editwin"
         >
     <Grid>
         <uc:MaterialWin Height="430"
-                        Width="410"                       
+                        Width="410" 
+                        Command="{Binding ElementName=editwin, Path=EditMaterialSaveCmd}"
                         />
 
 
-
+        
     </Grid>
 </Window>

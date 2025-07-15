@@ -53,7 +53,7 @@
                      Text="{Binding Path=Cost,RelativeSource={RelativeSource AncestorType=UserControl}}"                     
                      />
             <Button Style="{StaticResource savebtn}" 
-                    Command="{Binding Path=Command, RelativeSource={RelativeSource AncestorType=UserControl}}"                 
+                    Command="{Binding Path=Command, RelativeSource={RelativeSource AncestorType=UserControl}}"                                                                             
                     />
 
         </StackPanel>

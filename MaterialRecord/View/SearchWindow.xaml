@@ -32,6 +32,7 @@
                      />
             <Button Content="Find"
                     Style="{StaticResource funcbtn}"
+                    Click="SearchMaterialFind_Click"
                     />
         </StackPanel>
     </Grid>
