@@ -16,8 +16,9 @@
     <Grid>
         <ScrollViewer>
             <ListBox ItemsSource="{Binding PList, Mode=TwoWay,NotifyOnTargetUpdated=True}"                                  
-                     SelectedIndex="{Binding Path=SelectedProduct}"
-                     Name="listboxtab"               
+                     SelectedIndex="{Binding Path=SelectedIndex}"                 
+                     Name="listboxtab"   
+                     TargetUpdated="listboxtab_TargetUpdated"
                      >
                 <ListBox.ItemTemplate>
                     <DataTemplate>
@@ -76,8 +77,7 @@
                                                />
                                     <TextBlock Text="{Binding Path=Value.ProductDescription}"
                                                TextWrapping="Wrap"
-                                               Margin="3,0"
-                                            
+                                               Margin="3,0" 
                                                />
                                 </StackPanel>
                                 <Border Grid.Row="2"
@@ -93,7 +93,7 @@
                                     <Image Height="{Binding RelativeSource={RelativeSource Mode=TemplatedParent},Path=Height}"
                                            Width="{Binding RelativeSource={RelativeSource Mode=TemplatedParent},Path=Width}"
                                            Stretch="Uniform"
-                                           Source="{Binding Path=Value.ProductIcon}"
+                                           Source="{Binding Path=Value.ProductIcon}"                                      
                                            />
                                 </Border>
                             </Grid>

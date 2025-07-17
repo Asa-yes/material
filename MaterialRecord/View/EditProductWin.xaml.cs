@@ -1,4 +1,6 @@
-﻿using System;
+﻿using MaterialRecord.Model;
+using MaterialRecord.ViewModel;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -21,12 +23,25 @@ namespace MaterialRecord.View
     {
         public EditProductWin()
         {
-            InitializeComponent();
+            InitializeComponent();        
+            DataContext = MainViewModel.ViewModelData;
         }
-
+             
         private void EditProductSave_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = true;
         }
+
+        private void Window_TargetUpdated(object sender, DataTransferEventArgs e)
+        {
+            var p = DataContext as Product;
+            if (p != null) 
+            {
+                TextBlockProductName.Text = p.ProductName;
+                TextBlockProductNumber.Text = p.ProductNumber;
+                TextBlockBomRevision.Text = p.Revision.Revision.ToString();
+            }           
+        }
+
     }
 }

@@ -11,9 +11,9 @@ namespace MaterialRecord.Lib
 {
     #region observable dictionary
     public class ObservableDictionary<TKey, TValue> : IDictionary<TKey, TValue>,
-                                                     ICollection<KeyValuePair<TKey, TValue>>,
-                                                     INotifyPropertyChanged,
-                                                     INotifyCollectionChanged
+                                                      ICollection<KeyValuePair<TKey, TValue>>,
+                                                      INotifyPropertyChanged,
+                                                      INotifyCollectionChanged
     {
 
         public event PropertyChangedEventHandler PropertyChanged;

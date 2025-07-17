@@ -106,7 +106,7 @@
                     Margin="2"                 
                     >
                 <Image Stretch="Uniform"
-                       Source="/Picture/pic1.jpg"                      
+                       Source="{Binding Path=Product.ProductPicture, NotifyOnTargetUpdated=True}"                    
                        />
             </Border>
         </Grid>

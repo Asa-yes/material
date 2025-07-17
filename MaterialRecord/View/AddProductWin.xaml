@@ -80,7 +80,7 @@
                        FontFamily="Microsoft JhengHei"
                        VerticalAlignment="Center"
                        Margin="5"
-                       Text="{Binding Path=Revision, Mode=TwoWay,NotifyOnTargetUpdated=True}"
+                       Text="{Binding Path=Revision, NotifyOnTargetUpdated=True}"
                        TargetUpdated="TextBlock_TargetUpdated"
                        Name="TextBlockRevision"
                        />

@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MaterialRecord.View"
+        xmlns:vm="clr-namespace:MaterialRecord.ViewModel"
         mc:Ignorable="d"
         Title="Edit Product" 
         WindowStyle="SingleBorderWindow"
@@ -12,7 +13,11 @@
         SizeToContent="Manual"
         Height="400" 
         Width="600"
+        TargetUpdated="Window_TargetUpdated"
         >
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
@@ -39,11 +44,12 @@
                    />
         <TextBlock Grid.Row="0"
                    Grid.Column="1"
-                   Text="跑得快"
+                   Text="{Binding Path=Product.ProductName, NotifyOnTargetUpdated=True}"
                    FontSize="16"
                    FontFamily="Microsoft JhengHei"
                    VerticalAlignment="Center"
                    Margin="5"
+                   Name="TextBlockProductName"
                    />
         <TextBlock Grid.Row="1"
                    Grid.Column="0"
@@ -55,11 +61,12 @@
                    />
         <TextBlock Grid.Row="1"
                    Grid.Column="1"
-                   Text="1234-1234-1234-1234"
+                   Text="{Binding Path=Product.ProductNumber, NotifyOnTargetUpdated=True}"
                    FontSize="16"
                    FontFamily="Microsoft JhengHei"
                    VerticalAlignment="Center"
                    Margin="5"
+                   Name="TextBlockProductNumber"
                    />
         <TextBlock Grid.Row="2"
                    Grid.Column="0"
@@ -71,11 +78,12 @@
                    />
         <TextBlock Grid.Row="2"
                    Grid.Column="1"
-                   Text="1"
+                   Text="{Binding Path=Product.Revision.Revision, NotifyOnTargetUpdated=True}"
                    FontSize="16"
                    FontFamily="Microsoft JhengHei"
                    VerticalAlignment="Center"
                    Margin="5"
+                   Name="TextBlockBomRevision"
                    />
         <TextBlock Grid.Row="3"
                    Grid.Column="0"
@@ -92,6 +100,7 @@
                 FontFamily="Microsoft JhengHei"
                 VerticalAlignment="Center"
                 Margin="5"
+                Command="{Binding Path=IconOpenFileCmd}"
                 />
         <TextBlock Grid.Row="4"
                    Grid.Column="0"
@@ -108,6 +117,7 @@
                 FontFamily="Microsoft JhengHei"
                 VerticalAlignment="Center"
                 Margin="5"
+                Command="{Binding Path=PictureOpenFileCmd}"
                 />
         <TextBlock Grid.Row="5"
                    Grid.Column="0"   
@@ -122,7 +132,7 @@
                  FontFamily="Microsoft JhengHei"
                  TextWrapping="Wrap"
                  Margin="5"                 
-                 Text="這是好產品"                
+                 Text="{Binding Path=Product.ProductDescription, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"                             
                  />
         <TextBlock Grid.Row="6"
                    Grid.Column="0"  

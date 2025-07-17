@@ -18,6 +18,7 @@ using MaterialRecord.Model;
 using MaterialRecord;
 using static MaterialRecord.Resource.ProductTab;
 using MaterialRecord.ViewModel;
+using MaterialRecord.Lib;
 
 namespace MaterialRecord.Resource
 {
@@ -100,6 +101,15 @@ namespace MaterialRecord.Resource
             base.OnMouseLeftButtonDown(e);
             RoutedEventArgs args = new RoutedEventArgs(ClickEvent, this);
             RaiseEvent(args);
+        }
+
+        private void listboxtab_TargetUpdated(object sender, DataTransferEventArgs e)
+        {
+            var p = DataContext as MainViewModel; 
+            if (p != null) 
+            {
+                
+            }
         }
 
     }

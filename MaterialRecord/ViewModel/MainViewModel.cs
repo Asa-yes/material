@@ -14,6 +14,9 @@ using MaterialRecord.View;
 using MaterialRecord;
 using Microsoft.SqlServer.Server;
 using System.Collections.ObjectModel;
+using System.Windows.Controls;
+using System.Windows.Forms;
+using WinForms = System.Windows.Forms;
 
 
 namespace MaterialRecord.ViewModel
@@ -143,7 +146,7 @@ namespace MaterialRecord.ViewModel
                 RaisePropertyChanged(nameof(ProductNumber));
             }
         }
-
+        /*
         private string _productDescription;
         public string ProductDescription
         {
@@ -153,8 +156,8 @@ namespace MaterialRecord.ViewModel
                 _productDescription = value;
                 RaisePropertyChanged(nameof(ProductDescription));            
             }
-        }
-
+        }*/
+        /*
         private string _productIcon;
         public string ProductIcon
         {
@@ -165,7 +168,7 @@ namespace MaterialRecord.ViewModel
                 RaisePropertyChanged(nameof(ProductIcon));
             }
         }
-
+        */
         private double _productPrice;
         public double ProductPrice
         {
@@ -176,7 +179,7 @@ namespace MaterialRecord.ViewModel
                 RaisePropertyChanged(nameof(ProductPrice)); 
             }
         }
-
+        /*
         private string _productPicture;
         public string ProductPicture
         {
@@ -187,7 +190,7 @@ namespace MaterialRecord.ViewModel
                 RaisePropertyChanged(nameof(ProductPicture));
             }
         }
-
+        */
         private int _ptag;
         public int Ptag
         {
@@ -236,19 +239,18 @@ namespace MaterialRecord.ViewModel
       
         #region function property
 
-        private int _selectedProduct = -1;
-        public int SelectedProduct
+        private int _selectedIndex = -1;
+        public int SelectedIndex
         {
-            get 
-            { 
-                return _selectedProduct;
-            }
+            get { return _selectedIndex; }
             set 
             {
-                _selectedProduct = value;
-                RaisePropertyChanged(nameof(SelectedProduct));
+                _selectedIndex= value;
+                RaisePropertyChanged(nameof(SelectedIndex));
             }
         }
+
+
 
 
         #endregion
@@ -278,14 +280,13 @@ namespace MaterialRecord.ViewModel
         public ICommand EditMaterialCmd { get { return new RelayCommand(EditMaterialWindow, CanExe); } }
         public ICommand SearchMaterialCmd { get { return new RelayCommand(SearchMaterialWindow,CanExe); } }
         public ICommand UpgradeBomVersionCmd { get { return new RelayCommand(UpgradeBomVersionWindow, CanExe); } }
-
-      
+        public ICommand IconOpenFileCmd { get { return new RelayCommand(IconOpenFileDialog, CanExe); } }
+        public ICommand PictureOpenFileCmd { get { return new RelayCommand(PictureOpenFileDialog, CanExe); } }
 
 
 
         private void NewProductWindow()
-        {
-                   
+        {                  
             Product product = new Product();
             product.Revision.Revision = 1;
          
@@ -296,10 +297,8 @@ namespace MaterialRecord.ViewModel
             if (result.Value)
             {
                 _productKey++;
-                PList.Add(_productKey, product);
-                             
-            }
-          
+                PList.Add(_productKey, product);                            
+            }       
         }
 
 
@@ -319,12 +318,24 @@ namespace MaterialRecord.ViewModel
 
         private void EditProductWindow()
         {
+            if (SelectedIndex == -1)   //Not select for listboxitem of product 
+                return;
+           
+            int key = 0;
+           
+            KeyValuePair<int, Product> kvp = PList.ElementAt(SelectedIndex);
+            key = kvp.Key;
+            Product = kvp.Value;
+
+            
+
             var win = new EditProductWin();
             win.Owner = MainWindow.Instance;
 
             var result = win.ShowDialog();
             if(result.Value)
             {
+                
 
             }
         }
@@ -376,7 +387,32 @@ namespace MaterialRecord.ViewModel
 
             }
         }
+
+        private void IconOpenFileDialog()
+        {
+            var dialog = new OpenFileDialog();
+            dialog.Filter = "Image files |*.jpg;*.png";
+            WinForms.DialogResult result = dialog.ShowDialog();
         
+            if(result == WinForms.DialogResult.OK)
+            {
+                Product.ProductIcon = dialog.FileName;    
+            }
+        }
+
+        private void PictureOpenFileDialog()
+        {
+            var dialog = new OpenFileDialog();
+            dialog.Filter = "Image files |*.jpg;*.png";
+            WinForms.DialogResult result = dialog.ShowDialog();
+
+            if(result == WinForms.DialogResult.OK)
+            {
+                Product.ProductPicture = dialog.FileName;    
+            }
+        }
+
+
         private bool CanExe()
         {
             return true;

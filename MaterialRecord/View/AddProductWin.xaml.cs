@@ -35,8 +35,11 @@ namespace MaterialRecord.View
 
         private void TextBlock_TargetUpdated(object sender, DataTransferEventArgs e)
         {
-            var p = DataContext as Product;   
-            TextBlockRevision.Text = p.Revision.Revision.ToString();
+            var p = DataContext as Product;
+            if (p != null) 
+            {
+                TextBlockRevision.Text = p.Revision.Revision.ToString();
+            }           
         }
     }
 }
