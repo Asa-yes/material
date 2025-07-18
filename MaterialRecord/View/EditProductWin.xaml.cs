@@ -9,6 +9,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
+using System.Windows.Forms;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -34,13 +35,11 @@ namespace MaterialRecord.View
 
         private void Window_TargetUpdated(object sender, DataTransferEventArgs e)
         {
-            var p = DataContext as Product;
-            if (p != null) 
-            {
-                TextBlockProductName.Text = p.ProductName;
-                TextBlockProductNumber.Text = p.ProductNumber;
-                TextBlockBomRevision.Text = p.Revision.Revision.ToString();
-            }           
+            var p = DataContext as MainViewModel;
+            if(p != null) 
+            {         
+                comboxver.SelectedValue = comboxver.Items.Count;               
+            }
         }
 
     }

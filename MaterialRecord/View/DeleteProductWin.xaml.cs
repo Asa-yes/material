@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MaterialRecord.ViewModel;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,6 +23,7 @@ namespace MaterialRecord.View
         public DeleteProductWin()
         {
             InitializeComponent();
+            DataContext = MainViewModel.ViewModelData;
         }
 
         private void DeleteProductDelete_Click(object sender, RoutedEventArgs e)

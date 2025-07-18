@@ -78,12 +78,11 @@
                    />
         <TextBlock Grid.Row="2"
                    Grid.Column="1"
-                   Text="{Binding Path=Product.Revision.Revision, NotifyOnTargetUpdated=True}"
+                   Text="{Binding ElementName=comboxver, Path=SelectedValue}"
                    FontSize="16"
                    FontFamily="Microsoft JhengHei"
                    VerticalAlignment="Center"
-                   Margin="5"
-                   Name="TextBlockBomRevision"
+                   Margin="5"                  
                    />
         <TextBlock Grid.Row="3"
                    Grid.Column="0"
@@ -146,6 +145,10 @@
                   FontSize="16"
                   FontFamily="Microsoft JhengHei"
                   Margin="5"
+                  DisplayMemberPath="Version"
+                  SelectedValuePath="Version"
+                  ItemsSource="{Binding Path=Product.Versions, Mode=TwoWay, NotifyOnTargetUpdated=True}"
+                  Name="comboxver"
                   />
         <Button Grid.Row="7"
                 Grid.Column="1"

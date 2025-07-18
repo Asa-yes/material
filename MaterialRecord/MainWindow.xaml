@@ -106,7 +106,7 @@
                     Margin="2"                 
                     >
                 <Image Stretch="Uniform"
-                       Source="{Binding Path=Product.ProductPicture, NotifyOnTargetUpdated=True}"                    
+                       Source="{Binding Path=PicturePath, NotifyOnTargetUpdated=True}"                    
                        />
             </Border>
         </Grid>
@@ -142,7 +142,7 @@
                 <Button Content="刪除"
                         Style="{StaticResource button1}"
                         Margin="10"  
-                        Command="{Binding DeleteProductCmd}"
+                        Command="{Binding DeleteMaterialItemCmd}"
                         />
                 <Button Content="查詢"
                         Style="{StaticResource button1}"
@@ -156,12 +156,19 @@
                         />
             </StackPanel>
             <TextBlock Text="BOM revision : " 
-                           FontSize="13"
-                           FontFamily="Microsoft JhengHei"
-                           VerticalAlignment="Bottom"
-                           HorizontalAlignment="Right"
-                           Margin="0,0,35,2"
-                           />
+                       FontSize="13"
+                       FontFamily="Microsoft JhengHei"
+                       VerticalAlignment="Bottom"
+                       HorizontalAlignment="Right"
+                       Margin="0,0,35,2"
+                       />
+            <TextBlock FontSize="13"
+                       FontFamily="Microsoft JhengHei"
+                       VerticalAlignment="Bottom"
+                       HorizontalAlignment="Right"
+                       Margin="0,0,20,2"
+                       Text="{Binding Path=Version}"
+                       />
         </Grid>
         <!--#endregion-->
         

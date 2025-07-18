@@ -19,6 +19,7 @@ using MaterialRecord;
 using static MaterialRecord.Resource.ProductTab;
 using MaterialRecord.ViewModel;
 using MaterialRecord.Lib;
+//using System.Windows.Forms;
 
 namespace MaterialRecord.Resource
 {
@@ -112,6 +113,39 @@ namespace MaterialRecord.Resource
             }
         }
 
+        private void listboxtab_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+           
+            var p = DataContext as MainViewModel;
+            if (p != null)
+            {                         
+                bool keyflag = false;
+                int key = p.Ptag;
+
+                foreach (var k in p.PList.Keys)
+                {
+                    if(key == k)
+                    {
+                        keyflag = true;
+                        break;
+                    }
+                }
+
+                if (!keyflag)   //does check has key
+                    return;
+
+                p.PicturePath = p.PList[key].ProductPicture;
+                p.ProductName = p.PList[key].ProductName;
+                p.ProductNumber = p.PList[key].ProductNumber;
+                p.Version = p.PList[key].Version.Version;
+                if (p.PList[key].Versions.Count > 1)    //version of BOM more then 1
+                    p.DeleteVersion = "1 ~ " + p.PList[key].Versions[p.PList[key].Versions.Count - 1].Version.ToString();
+                else
+                    p.DeleteVersion = "1";
+            }
+
+
+        }
     }
 
 }

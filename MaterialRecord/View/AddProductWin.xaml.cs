@@ -38,7 +38,7 @@ namespace MaterialRecord.View
             var p = DataContext as Product;
             if (p != null) 
             {
-                TextBlockRevision.Text = p.Revision.Revision.ToString();
+                TextBlockRevision.Text = p.Version.Version.ToString();
             }           
         }
     }

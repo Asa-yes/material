@@ -17,6 +17,7 @@ using System.Collections.ObjectModel;
 using System.Windows.Controls;
 using System.Windows.Forms;
 using WinForms = System.Windows.Forms;
+using System.Windows;
 
 
 namespace MaterialRecord.ViewModel
@@ -202,25 +203,36 @@ namespace MaterialRecord.ViewModel
             }
         }
 
-        private BomRevision _bomRevision = new BomRevision ();
-        public BomRevision BomRevision
+        private BomVersion _bomVersion = new BomVersion();
+        public BomVersion BomRevision
         {
-            get { return _bomRevision; }
+            get { return _bomVersion; }
             set 
             {
-                _bomRevision = value;
+                _bomVersion = value;
                 RaisePropertyChanged(nameof(BomRevision));
             }
         }
 
-        private int _revision;
-        public int Revision
+        private int _version;
+        public int Version
         {
-            get { return _revision; }
+            get { return _version; }
             set 
             {           
-                _revision = value;
-                RaisePropertyChanged(nameof(Revision));
+                _version = value;
+                RaisePropertyChanged(nameof(Version));
+            }
+        }
+
+        private string _deleteVersion;
+        public string DeleteVersion
+        {
+            get { return _deleteVersion; }
+            set
+            {
+                _deleteVersion = value;
+                RaisePropertyChanged(nameof(DeleteVersion));
             }
         }
 
@@ -250,8 +262,17 @@ namespace MaterialRecord.ViewModel
             }
         }
 
+        private string _picturePath;
+        public string PicturePath
+        {
+            get { return _picturePath; }
+            set 
+            { 
+                _picturePath= value;
+                RaisePropertyChanged(nameof(PicturePath));
 
-
+            }
+        }
 
         #endregion
 
@@ -260,8 +281,6 @@ namespace MaterialRecord.ViewModel
 
         public static MainViewModel ViewModelData = new MainViewModel();
 
-
-        //public Dictionary<int, ProductTab> ProductList
         private ObservableDictionary<int, Product> pList = new ObservableDictionary<int, Product>();
         public ObservableDictionary<int, Product> PList
         {
@@ -279,16 +298,17 @@ namespace MaterialRecord.ViewModel
         public ICommand DeleteProductCmd { get { return new RelayCommand(DeleteProductWindow, CanExe); } }
         public ICommand EditMaterialCmd { get { return new RelayCommand(EditMaterialWindow, CanExe); } }
         public ICommand SearchMaterialCmd { get { return new RelayCommand(SearchMaterialWindow,CanExe); } }
+        public ICommand DeleteMaterialItemCmd { get { return new RelayCommand(DeleteMaterialItem, CanExe); } }
         public ICommand UpgradeBomVersionCmd { get { return new RelayCommand(UpgradeBomVersionWindow, CanExe); } }
         public ICommand IconOpenFileCmd { get { return new RelayCommand(IconOpenFileDialog, CanExe); } }
         public ICommand PictureOpenFileCmd { get { return new RelayCommand(PictureOpenFileDialog, CanExe); } }
 
 
-
         private void NewProductWindow()
         {                  
             Product product = new Product();
-            product.Revision.Revision = 1;
+            product.Version.Version = 1;
+            product.Versions.Add(product.Version);
          
             AddProductWin win = new AddProductWin(product);
             win.Owner = MainWindow.Instance;  //get -> this of MainWindow   
@@ -297,10 +317,11 @@ namespace MaterialRecord.ViewModel
             if (result.Value)
             {
                 _productKey++;
-                PList.Add(_productKey, product);                            
+                product.Ptag = _productKey;     //as tag_id of product
+                PList.Add(_productKey, product); 
+                //Version = product.Version.Version = 1;
             }       
         }
-
 
         public void Query()
         {
@@ -320,40 +341,60 @@ namespace MaterialRecord.ViewModel
         {
             if (SelectedIndex == -1)   //Not select for listboxitem of product 
                 return;
-           
-            int key = 0;
-           
+
+            int key;     
             KeyValuePair<int, Product> kvp = PList.ElementAt(SelectedIndex);
             key = kvp.Key;
             Product = kvp.Value;
-
             
-
             var win = new EditProductWin();
             win.Owner = MainWindow.Instance;
 
             var result = win.ShowDialog();
             if(result.Value)
             {
-                
-
+                Product.ProductPicture = PicturePath;
+                Version = Product.Version.Version;
             }
         }
 
         private void DeleteProductWindow()
-        { 
+        {
+            if(SelectedIndex == -1)
+                return;
+
+            int key;
+            KeyValuePair<int,Product> kvp = PList.ElementAt(SelectedIndex);
+            key = kvp.Key;
+            Product = kvp.Value;
+            
             var win = new DeleteProductWin();
             win.Owner = MainWindow.Instance;
 
-            var result = win.ShowDialog();
-            if(result.Value)
+            var result1 = win.ShowDialog();
+            if(result1.Value)
             {
-
+                string s1 = "Delete Product : " + Product.ProductName;
+                MessageBoxResult result2 = System.Windows.MessageBox.Show(s1,"Delete Product",MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if(result2 == MessageBoxResult.Yes)     //delete product and clear relational
+                {
+                    PList.Remove(key);
+                    PicturePath = string.Empty;
+                    Version = 0;
+                }
             }
         }
 
         private void EditMaterialWindow()
         {
+            if (SelectedIndex == -1)
+                return;
+
+            int key = 0;
+            KeyValuePair<int, Product> kvp = PList.ElementAt(SelectedIndex);
+            key = kvp.Key;
+            Product = kvp.Value;
+
             var win = new EditWindow();
             win.Owner = MainWindow.Instance;
 
@@ -374,6 +415,11 @@ namespace MaterialRecord.ViewModel
             {
 
             }
+        }
+
+        private void DeleteMaterialItem()
+        {
+
         }
 
         private void UpgradeBomVersionWindow()
@@ -408,7 +454,7 @@ namespace MaterialRecord.ViewModel
 
             if(result == WinForms.DialogResult.OK)
             {
-                Product.ProductPicture = dialog.FileName;    
+                PicturePath = dialog.FileName;    
             }
         }
 

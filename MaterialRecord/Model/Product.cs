@@ -1,6 +1,7 @@
 ﻿using MaterialRecord.Notify;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -51,14 +52,16 @@ namespace MaterialRecord.Model
             }
         }
 
-        public BomRevision Revision {  get; set; } = new BomRevision();
+        public BomVersion Version{  get; set; } = new BomVersion();
+
+        public ObservableCollection<BomVersion> Versions { get; set; } = new ObservableCollection<BomVersion>();
 
         public int Ptag {  get; set; }
     }
 
-    public class BomRevision
-    { 
-        public int Revision { get; set; }
+    public class BomVersion
+{ 
+        public int Version { get; set; }
 
         public string Note { get; set; }
     }

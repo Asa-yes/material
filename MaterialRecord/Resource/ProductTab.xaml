@@ -15,10 +15,12 @@
     </UserControl.DataContext>
     <Grid>
         <ScrollViewer>
-            <ListBox ItemsSource="{Binding PList, Mode=TwoWay,NotifyOnTargetUpdated=True}"                                  
-                     SelectedIndex="{Binding Path=SelectedIndex}"                 
+            <ListBox ItemsSource="{Binding PList, NotifyOnTargetUpdated=True}"                                  
+                     SelectedIndex="{Binding Path=SelectedIndex}" 
+                     SelectionChanged="listboxtab_SelectionChanged"
+                     SelectedValuePath="Value.Ptag"
+                     SelectedValue="{Binding Path=Ptag}"
                      Name="listboxtab"   
-                     TargetUpdated="listboxtab_TargetUpdated"
                      >
                 <ListBox.ItemTemplate>
                     <DataTemplate>
