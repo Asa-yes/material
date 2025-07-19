@@ -17,10 +17,10 @@
         <ScrollViewer>
             <ListBox ItemsSource="{Binding PList, NotifyOnTargetUpdated=True}"                                  
                      SelectedIndex="{Binding Path=SelectedIndex}" 
-                     SelectionChanged="listboxtab_SelectionChanged"
+                     SelectionChanged="ListBoxTab_SelectionChanged"
                      SelectedValuePath="Value.Ptag"
                      SelectedValue="{Binding Path=Ptag}"
-                     Name="listboxtab"   
+                     Name="ListBoxTab"   
                      >
                 <ListBox.ItemTemplate>
                     <DataTemplate>

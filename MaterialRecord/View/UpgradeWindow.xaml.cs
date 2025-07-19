@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MaterialRecord.ViewModel;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,11 +23,31 @@ namespace MaterialRecord.View
         public UpgradeWindow()
         {
             InitializeComponent();
+            DataContext = MainViewModel.ViewModelData;
         }
 
         private void UpgradeBomVersionUpgrade_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = true;
+        }
+
+
+
+        private void CheckBoxUpgrade_Click(object sender, RoutedEventArgs e)
+        {
+            var p = DataContext as MainViewModel;
+            if(p != null) 
+            {
+                int key = p.Ptag;
+                if (CheckBoxUpgrade.IsChecked.Value)
+                {                    
+                    TextBlockIsCheckUpgrade.Text = (p.Product.Versions[p.Product.Versions.Count - 1].Version + 1).ToString();
+                }
+                else
+                {
+                    TextBlockIsCheckUpgrade.Text = string.Empty;
+                }
+            }
         }
     }
 }

@@ -78,7 +78,7 @@
                    />
         <TextBlock Grid.Row="2"
                    Grid.Column="1"
-                   Text="{Binding ElementName=comboxver, Path=SelectedValue}"
+                   Text="{Binding ElementName=ComBoxVersion, Path=SelectedValue}"
                    FontSize="16"
                    FontFamily="Microsoft JhengHei"
                    VerticalAlignment="Center"
@@ -148,7 +148,8 @@
                   DisplayMemberPath="Version"
                   SelectedValuePath="Version"
                   ItemsSource="{Binding Path=Product.Versions, Mode=TwoWay, NotifyOnTargetUpdated=True}"
-                  Name="comboxver"
+                  Name="ComBoxVersion"
+                  SelectedIndex="{Binding Path=ComBoxIndex}"
                   />
         <Button Grid.Row="7"
                 Grid.Column="1"

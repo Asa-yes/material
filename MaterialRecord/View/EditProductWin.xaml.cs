@@ -37,10 +37,10 @@ namespace MaterialRecord.View
         {
             var p = DataContext as MainViewModel;
             if(p != null) 
-            {         
-                comboxver.SelectedValue = comboxver.Items.Count;               
+            {             
+                int key = p.Ptag;
+                ComBoxVersion.SelectedValue = p.PList[key].Versions.ElementAt(p.PList[key].Versions.Count - 1).Version.ToString();//last version
             }
         }
-
     }
 }

@@ -113,7 +113,7 @@ namespace MaterialRecord.Resource
             }
         }
 
-        private void listboxtab_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void ListBoxTab_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
            
             var p = DataContext as MainViewModel;

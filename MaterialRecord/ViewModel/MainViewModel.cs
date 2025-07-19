@@ -204,13 +204,13 @@ namespace MaterialRecord.ViewModel
         }
 
         private BomVersion _bomVersion = new BomVersion();
-        public BomVersion BomRevision
+        public BomVersion BomVersion
         {
             get { return _bomVersion; }
             set 
             {
                 _bomVersion = value;
-                RaisePropertyChanged(nameof(BomRevision));
+                RaisePropertyChanged(nameof(BomVersion));
             }
         }
 
@@ -262,6 +262,17 @@ namespace MaterialRecord.ViewModel
             }
         }
 
+        private int _comboxIndex;
+        public int ComBoxIndex
+        {
+            get { return _comboxIndex; }
+            set
+            {
+                _comboxIndex = value;
+                RaisePropertyChanged(nameof(ComBoxIndex));
+            }
+        }
+
         private string _picturePath;
         public string PicturePath
         {
@@ -271,6 +282,17 @@ namespace MaterialRecord.ViewModel
                 _picturePath= value;
                 RaisePropertyChanged(nameof(PicturePath));
 
+            }
+        }
+
+        private bool _isVersionUpgrade;
+        public bool IsVersionUpgrade
+        {
+            get { return _isVersionUpgrade; }
+            set 
+            {
+                _isVersionUpgrade = value;
+                RaisePropertyChanged(nameof(IsVersionUpgrade));
             }
         }
 
@@ -339,7 +361,7 @@ namespace MaterialRecord.ViewModel
 
         private void EditProductWindow()
         {
-            if (SelectedIndex == -1)   //Not select for listboxitem of product 
+            if(SelectedIndex == -1)   //Not select for listboxitem of product 
                 return;
 
             int key;     
@@ -354,7 +376,7 @@ namespace MaterialRecord.ViewModel
             if(result.Value)
             {
                 Product.ProductPicture = PicturePath;
-                Version = Product.Version.Version;
+                Version = Product.Versions.ElementAt(ComBoxIndex).Version;
             }
         }
 
@@ -387,7 +409,7 @@ namespace MaterialRecord.ViewModel
 
         private void EditMaterialWindow()
         {
-            if (SelectedIndex == -1)
+            if(SelectedIndex == -1)
                 return;
 
             int key = 0;
@@ -424,13 +446,37 @@ namespace MaterialRecord.ViewModel
 
         private void UpgradeBomVersionWindow()
         {
+            if(SelectedIndex == -1)
+                return;
+
+            int key;
+            KeyValuePair<int, Product> kvp = PList.ElementAt(SelectedIndex);
+            key = kvp.Key;
+            Product = kvp.Value;
+
+            IsVersionUpgrade = false;
+
             var win = new UpgradeWindow();
             win.Owner = MainWindow.Instance;
 
-            var result = win.ShowDialog();
-            if (result.Value)
+            var result1 = win.ShowDialog();
+            if (result1.Value)
             {
-
+                if(!IsVersionUpgrade)
+                    return;
+                if(string.IsNullOrEmpty(MaterialDescription))
+                {
+                    MessageBoxResult result2 = System.Windows.MessageBox.Show("Notes can't empty.", "Warning", MessageBoxButton.OK,MessageBoxImage.Warning);
+                    if (result2 == MessageBoxResult.OK)
+                        return;
+                }
+                BomVersion newver = new BomVersion();
+                newver.Version = Product.Versions[Product.Versions.Count - 1].Version + 1;
+                newver.Note = MaterialDescription;
+                Product.Versions.Add(newver);
+                Product.Version = newver;
+                Version = newver.Version;
+                ComBoxIndex = Version - 1;  //To change combox move last version 
             }
         }
 

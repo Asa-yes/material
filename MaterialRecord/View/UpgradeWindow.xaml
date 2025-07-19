@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MaterialRecord.View"
+        xmlns:vm="clr-namespace:MaterialRecord.ViewModel"
         mc:Ignorable="d"
         Title="Upgrade Window" 
         WindowStyle="SingleBorderWindow"
@@ -13,6 +14,9 @@
         Height="200" 
         Width="320"
         >
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
@@ -39,7 +43,7 @@
                    FontFamily="Microsoft JhengHei"
                    VerticalAlignment="Top"
                    Margin="5"
-                   Text="123"
+                   Text="{Binding Path=Version}"
                    />
         <CheckBox Grid.Row="1"
                   Grid.Column="0"
@@ -51,6 +55,9 @@
                   VerticalAlignment="Top"
                   VerticalContentAlignment="Center"                   
                   Margin="5"
+                  Name="CheckBoxUpgrade" 
+                  Click="CheckBoxUpgrade_Click"
+                  IsChecked="{Binding Path=IsVersionUpgrade}"                  
                   />
         <TextBlock Grid.Row="1"
                    Grid.Column="1"                             
@@ -59,7 +66,7 @@
                    FontFamily="Microsoft JhengHei"
                    VerticalAlignment="Top"
                    Margin="5"
-                   Text="124"
+                   Name="TextBlockIsCheckUpgrade"                
                    />
         <Border Grid.Row="2"
                 Grid.Column="0"

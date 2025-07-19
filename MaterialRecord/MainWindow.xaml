@@ -247,6 +247,7 @@
                              Margin="1"
                              FontFamily="Microsoft JhengHei"
                              TextWrapping="Wrap"
+                             Text="{Binding Path=MaterialDescription}"
                              />
                 </Grid>
             </Grid>
