@@ -132,12 +132,16 @@
                 <Button Content="新增"
                         Style="{StaticResource button1}"
                         Margin="10"
-                        Command="{Binding EditMaterialCmd}"                    
+                        Command="{Binding EditMaterialCmd}"  
+                        Name="NewMaterialItem"
+                        Click="NewMaterialItem_Click"
                         />
                 <Button Content="編輯"
                         Style="{StaticResource button1}"
                         Margin="10"  
                         Command="{Binding EditMaterialCmd}"
+                        Name="EditMaterialItem"
+                        Click="EditMaterialItem_Click"
                         />
                 <Button Content="刪除"
                         Style="{StaticResource button1}"

@@ -1,4 +1,5 @@
 ﻿using MaterialRecord.Command;
+using MaterialRecord.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,10 +24,11 @@ namespace MaterialRecord.View
         public EditWindow()
         {
             InitializeComponent();
+            
+            DataContext = MainViewModel.ViewModelData;
         }
 
         public ICommand EditMaterialSaveCmd { get { return new RelayCommand(EditMaterialSave, CanExe); } }
-
 
         private void EditMaterialSave()
         {

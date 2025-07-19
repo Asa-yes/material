@@ -8,7 +8,7 @@ namespace MaterialRecord.Model
 {
     public class Material
     {
-        public string ItemNumber { get; set; }
+        public string PartName { get; set; }
 
         public string PartNumber { get; set; }
 

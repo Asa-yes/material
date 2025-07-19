@@ -41,10 +41,23 @@ namespace MaterialRecord
 
         public static MainWindow Instance {  get; private set; }
 
-        private void textbtn_Click(object sender, RoutedEventArgs e)
+
+        private void NewMaterialItem_Click(object sender, RoutedEventArgs e)
         {
-            var val = DataContext as MainViewModel;
-            int a = val.PList.Count;
+            var p = DataContext as MainViewModel;
+            if(p != null)
+            {
+                p.CheckNewOrEdit = false;
+            }
+        }
+
+        private void EditMaterialItem_Click(object sender, RoutedEventArgs e)
+        {
+            var p = DataContext as MainViewModel;
+            if (p != null)
+            {
+                p.CheckNewOrEdit = true;
+            }
         }
     }
 

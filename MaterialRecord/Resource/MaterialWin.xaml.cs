@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MaterialRecord.ViewModel;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,15 +24,15 @@ namespace MaterialRecord.Resource
     {
         public MaterialWin()
         {
-            InitializeComponent();
+            InitializeComponent();     
         }
 
-        public string ItemName
+        public string PartName
         {
-            get { return (string)GetValue(ItemNameProperty); }
-            set { SetValue(ItemNameProperty, value); }
+            get { return (string)GetValue(PartNameProperty); }
+            set { SetValue(PartNameProperty, value); }
         }
-        public static readonly DependencyProperty ItemNameProperty = DependencyProperty.Register("ItemName", 
+        public static readonly DependencyProperty PartNameProperty = DependencyProperty.Register("PartName", 
                                                                                                   typeof(string),        
                                                                                                   typeof(MaterialWin),
                                                                                                   new PropertyMetadata(string.Empty));

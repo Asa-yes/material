@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MaterialRecord.Resource"
+             xmlns:vm="clr-namespace:MaterialRecord.ViewModel"
              mc:Ignorable="d" 
              d:DesignHeight="430"  
              d:DesignWidth="410"                    
@@ -14,7 +15,7 @@
                    Content="物料名稱:"                    
                    />
             <TextBox Style="{StaticResource txtfmt}"
-                     Text="{Binding Path=ItemName,RelativeSource={RelativeSource AncestorType=UserControl}}"                     
+                     Text="{Binding Path=PartName,RelativeSource={RelativeSource AncestorType=UserControl}}"                     
                      />
             <Label Style="{StaticResource labfmt}" 
                    Content="物料料號:"                    

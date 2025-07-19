@@ -25,25 +25,37 @@ namespace MaterialRecord.ViewModel
     public class MainViewModel : NotifyPropertyChanged
     {
         #region material property 
-        private string _itemName;
-        public string ItemName
-        {
-            get { return _itemName; }
-            set
+
+        private Material _material;
+        public Material Material
+        {  
+            get { return _material; }
+            set 
             {
-                _itemName = value;
-                RaisePropertyChanged(nameof(ItemName));
+                _material = value;
+                RaisePropertyChanged(nameof(Material));
             }
         }
 
-        private string _itemNumber;
-        public string ItemNumber
+        private string _partName;
+        public string PartName
         {
-            get { return _itemNumber; }
+            get { return _partName; }
             set
             {
-                _itemNumber = value;
-                RaisePropertyChanged(nameof(ItemNumber));
+                _partName = value;
+                RaisePropertyChanged(nameof(PartName));
+            }
+        }
+
+        private string _partNumber;
+        public string PartNumber
+        {
+            get { return _partNumber; }
+            set
+            {
+                _partNumber = value;
+                RaisePropertyChanged(nameof(PartNumber));
             }
         }
 
@@ -54,7 +66,8 @@ namespace MaterialRecord.ViewModel
             set 
             {
                 _quantity = value;
-                RaisePropertyChanged(nameof(Quantity));    
+                RaisePropertyChanged(nameof(Quantity));
+                CalculateTotal();
             }
         }
 
@@ -88,6 +101,7 @@ namespace MaterialRecord.ViewModel
             {
                 _unitPrice = value;
                 RaisePropertyChanged(nameof(UnitPrice));
+                CalculateTotal();
             }
         }
 
@@ -115,6 +129,7 @@ namespace MaterialRecord.ViewModel
 
 
         #region product property
+
         private Product _product = new Product();
         public Product Product
         {
@@ -301,6 +316,10 @@ namespace MaterialRecord.ViewModel
 
         private int _productKey = 0;
 
+        private int _materialKey = 0;
+
+        public bool CheckNewOrEdit;
+
         public static MainViewModel ViewModelData = new MainViewModel();
 
         private ObservableDictionary<int, Product> pList = new ObservableDictionary<int, Product>();
@@ -324,6 +343,7 @@ namespace MaterialRecord.ViewModel
         public ICommand UpgradeBomVersionCmd { get { return new RelayCommand(UpgradeBomVersionWindow, CanExe); } }
         public ICommand IconOpenFileCmd { get { return new RelayCommand(IconOpenFileDialog, CanExe); } }
         public ICommand PictureOpenFileCmd { get { return new RelayCommand(PictureOpenFileDialog, CanExe); } }
+        
 
 
         private void NewProductWindow()
@@ -340,8 +360,7 @@ namespace MaterialRecord.ViewModel
             {
                 _productKey++;
                 product.Ptag = _productKey;     //as tag_id of product
-                PList.Add(_productKey, product); 
-                //Version = product.Version.Version = 1;
+                PList.Add(_productKey, product);               
             }       
         }
 
@@ -423,7 +442,20 @@ namespace MaterialRecord.ViewModel
             var result = win.ShowDialog();
             if(result.Value)
             {
-
+                //add new item otherwise edit item
+                if(CheckNewOrEdit == false)
+                {
+                    Material material = new Material();
+                    material.PartName = PartName;
+                    material.PartNumber = PartNumber;
+                    material.Quantity = Quantity;
+                    material.MaterialDescription = MaterialDescription;
+                    material.Unit = Unit;
+                    material.UnitPrice = UnitPrice;
+                    material.Cost = Cost;
+                    
+                }
+                    
             }
         }
 
@@ -504,12 +536,16 @@ namespace MaterialRecord.ViewModel
             }
         }
 
-
         private bool CanExe()
         {
             return true;
         }
         #endregion
+
+        private void CalculateTotal()
+        {
+            Cost = Quantity * UnitPrice;
+        }
 
         public MainViewModel() 
         {
