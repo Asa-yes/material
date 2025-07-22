@@ -5,10 +5,22 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:MaterialRecord.Resource"
              xmlns:vm="clr-namespace:MaterialRecord.ViewModel"
+             xmlns:system="clr-namespace:System;assembly=mscorlib"
+             xmlns:ml="clr-namespace:MaterialRecord.Model"
              mc:Ignorable="d" 
              d:DesignHeight="430"  
              d:DesignWidth="410"                    
              >
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="fromEnum" 
+                            MethodName="GetValues" 
+                            ObjectType="{x:Type system:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="ml:Units"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
+    
     <Grid>
         <StackPanel Orientation="Vertical">
             <Label Style="{StaticResource labfmt}" 
@@ -38,9 +50,22 @@
             <Label Style="{StaticResource labfmt}" 
                    Content="單位:"                    
                    />
-            <TextBox Style="{StaticResource txtfmt}"
-                     Text="{Binding Path=Unit,RelativeSource={RelativeSource AncestorType=UserControl}}"                      
-                     />
+            <Grid>
+                <TextBox Grid.Column="0"
+                         Style="{StaticResource txtfmt}"
+                         Text="{Binding Path=Unit,RelativeSource={RelativeSource AncestorType=UserControl}}"                      
+                         MaxLength="15"
+                         Name="tb"
+                         />
+                <ComboBox Grid.Column="1"                        
+                          FontSize="16"
+                          FontFamily="Microsoft JhengHei"
+                          Margin="280,0,5,0"              
+                          HorizontalAlignment="Stretch"
+                          Text="{Binding ElementName=tb, Path=Text}"                                                  
+                          ItemsSource="{Binding Source={StaticResource fromEnum}}"                   
+                          />
+            </Grid>
             <Label Style="{StaticResource labfmt}" 
                    Content="單價:"                    
                    />

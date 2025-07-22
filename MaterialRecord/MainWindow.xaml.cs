@@ -69,8 +69,7 @@ namespace MaterialRecord
                 var v = sender as DataGrid;
                 p.Material = (Material)v.SelectedItem;
                 p.ObjItem = v;
-            }
-            
+            }            
         }
 
     }
