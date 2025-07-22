@@ -262,7 +262,7 @@
                              Margin="1"
                              FontFamily="Microsoft JhengHei"
                              TextWrapping="Wrap"
-                             Text="{Binding Path=Product.Version.Note}"
+                             Text="{Binding Path=Notes}"
                              />
                 </Grid>
             </Grid>

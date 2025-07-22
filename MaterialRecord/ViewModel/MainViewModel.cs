@@ -240,6 +240,17 @@ namespace MaterialRecord.ViewModel
             }
         }
 
+        private string _notes;
+        public string Notes
+        {
+            get { return _notes; }
+            set 
+            {
+                _notes = value;
+                RaisePropertyChanged(nameof(Notes));
+            }
+        }
+
         private string _deleteVersion;
         public string DeleteVersion
         {
@@ -248,17 +259,6 @@ namespace MaterialRecord.ViewModel
             {
                 _deleteVersion = value;
                 RaisePropertyChanged(nameof(DeleteVersion));
-            }
-        }
-
-        private string _note;
-        public string Note
-        {
-            get { return _note; }
-            set 
-            {
-                _note = value;
-                RaisePropertyChanged(nameof(Note));
             }
         }
         #endregion
@@ -462,7 +462,7 @@ namespace MaterialRecord.ViewModel
 
         private void EditMaterialWindow()
         {
-            if(SelectedIndex == -1)
+            if(SelectedIndex == -1) //return if no any product selected
                 return;
 
             int key = 0;
@@ -476,9 +476,15 @@ namespace MaterialRecord.ViewModel
             Material item = Material;
             if(CheckNewOrEdit == 1) //init the window is add or edit status
                 ClearEditWindow();
+
             if(CheckNewOrEdit == 2)
-                RecordEditWindow(item); ;
-           
+            {
+                if(MaterialIndex == -1 || Materials.Count < 1) //return if no material item selected or no any material item
+                    return;
+
+                RecordEditWindow(item);
+            }   
+                           
             var result = win.ShowDialog();
             if(result.Value)
             {              
@@ -548,7 +554,10 @@ namespace MaterialRecord.ViewModel
 
         private void DeleteMaterialItem()
         {
+            if(MaterialIndex == -1 || Materials.Count < 1)
+                return;
 
+            Materials.RemoveAt(MaterialIndex);
         }
 
         private void UpgradeBomVersionWindow()
@@ -571,7 +580,7 @@ namespace MaterialRecord.ViewModel
             {
                 if(!IsVersionUpgrade)
                     return;
-                if(string.IsNullOrEmpty(MaterialDescription))
+                if(string.IsNullOrEmpty(Notes))
                 {
                     MessageBoxResult result2 = System.Windows.MessageBox.Show("Notes can't empty.", "Warning", MessageBoxButton.OK,MessageBoxImage.Warning);
                     if (result2 == MessageBoxResult.OK)
@@ -579,7 +588,7 @@ namespace MaterialRecord.ViewModel
                 }
                 BomVersion newver = new BomVersion();
                 newver.Version = Product.Versions[Product.Versions.Count - 1].Version + 1;
-                newver.Note = MaterialDescription;
+                newver.Note = Notes;
                 Product.Versions.Add(newver);
                 Product.Version = newver;
                 Version = newver.Version;

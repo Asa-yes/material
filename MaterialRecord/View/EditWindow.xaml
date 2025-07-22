@@ -30,7 +30,7 @@
                         MaterialDescription="{Binding Path=MaterialDescription, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                         Unit="{Binding Path=Unit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                         UnitPrice="{Binding Path=UnitPrice, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
-                        Cost="{Binding Path=Cost, Mode=TwoWay, UpdateSourceTrigger=LostFocus,NotifyOnTargetUpdated=True}"                        
+                        Cost="{Binding Path=Cost, Mode=TwoWay, UpdateSourceTrigger=LostFocus,NotifyOnTargetUpdated=True}"                                               
                         />
     </Grid>
 </Window>

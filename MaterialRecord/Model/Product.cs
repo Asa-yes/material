@@ -60,7 +60,7 @@ namespace MaterialRecord.Model
     }
 
     public class BomVersion
-{ 
+    { 
         public int Version { get; set; }
 
         public string Note { get; set; }
