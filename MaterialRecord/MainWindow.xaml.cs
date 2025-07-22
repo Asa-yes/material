@@ -20,6 +20,7 @@ using MaterialRecord.Model;
 using MaterialRecord.Lib;
 
 
+
 namespace MaterialRecord
 {
     /// <summary>
@@ -46,8 +47,8 @@ namespace MaterialRecord
         {
             var p = DataContext as MainViewModel;
             if(p != null)
-            {
-                p.CheckNewOrEdit = false;
+            {            
+                p.CheckNewOrEdit = 1;
             }
         }
 
@@ -55,10 +56,23 @@ namespace MaterialRecord
         {
             var p = DataContext as MainViewModel;
             if (p != null)
-            {
-                p.CheckNewOrEdit = true;
+            {            
+                p.CheckNewOrEdit = 2;
             }
         }
+
+        private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var p = DataContext as MainViewModel;
+            if(p != null)
+            {
+                var v = sender as DataGrid;
+                p.Material = (Material)v.SelectedItem;
+                p.ObjItem = v;
+            }
+            
+        }
+
     }
 
 

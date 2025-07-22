@@ -311,14 +311,37 @@ namespace MaterialRecord.ViewModel
             }
         }
 
+        
+        private int _materialIndex;
+        public int MaterialIndex
+        {
+            get { return _materialIndex; }
+            set
+            {
+                _materialIndex = value; 
+                RaisePropertyChanged(nameof(MaterialIndex));
+            }
+        }
+
+        private object _objItem;
+        public object ObjItem
+        { 
+            get { return _objItem; } 
+            set 
+            {   
+                _objItem = value; 
+                RaisePropertyChanged(nameof(ObjItem)); 
+            }
+        }
+        
         #endregion
 
 
         private int _productKey = 0;
 
-        private int _materialKey = 0;
+        private int _materiaIndex = 0;
 
-        public bool CheckNewOrEdit;
+        public int CheckNewOrEdit;
 
         public static MainViewModel ViewModelData = new MainViewModel();
 
@@ -331,6 +354,17 @@ namespace MaterialRecord.ViewModel
                 pList = value;
                 RaisePropertyChanged(nameof(PList));
             }
+        }
+
+        private ObservableCollection<Material> _materials = new ObservableCollection<Material>();
+        public ObservableCollection<Material> Materials
+        {
+            get { return _materials; }
+            set 
+            {                
+                _materials = value;
+                RaisePropertyChanged(nameof(Materials));
+            } 
         }
 
         #region show window cmd
@@ -439,12 +473,18 @@ namespace MaterialRecord.ViewModel
             var win = new EditWindow();
             win.Owner = MainWindow.Instance;
 
+            Material item = Material;
+            if(CheckNewOrEdit == 1) //init the window is add or edit status
+                ClearEditWindow();
+            if(CheckNewOrEdit == 2)
+                RecordEditWindow(item); ;
+           
             var result = win.ShowDialog();
             if(result.Value)
-            {
+            {              
                 //add new item otherwise edit item
-                if(CheckNewOrEdit == false)
-                {
+                if (CheckNewOrEdit == 1)
+                {                    
                     Material material = new Material();
                     material.PartName = PartName;
                     material.PartNumber = PartNumber;
@@ -453,10 +493,45 @@ namespace MaterialRecord.ViewModel
                     material.Unit = Unit;
                     material.UnitPrice = UnitPrice;
                     material.Cost = Cost;
-                    
+                    Materials.Add(material);                
                 }
-                    
+                if(CheckNewOrEdit == 2)
+                {                  
+                    item.PartName = PartName;
+                    item.PartNumber = PartNumber;
+                    item.Quantity = Quantity; 
+                    item.MaterialDescription = MaterialDescription;
+                    item.Unit = Unit;
+                    item.UnitPrice = UnitPrice;
+                    item.Cost = Cost;                 
+                    Materials[MaterialIndex] = item;                    
+                    var obj = ObjItem as System.Windows.Controls.DataGrid;
+                    if(obj != null)
+                        obj.Items.Refresh();                                
+                }
             }
+        }
+
+        private void ClearEditWindow()
+        {
+            PartName = string.Empty;
+            PartNumber = string.Empty;
+            Quantity = 0;
+            MaterialDescription = string.Empty;
+            Unit = string.Empty; ;
+            UnitPrice = 0.0;
+            Cost = 0.0;
+        }
+
+        private void RecordEditWindow(Material item)
+        {
+            PartName = item.PartName;
+            PartNumber = item.PartNumber;
+            Quantity = item.Quantity;
+            MaterialDescription = item.MaterialDescription;
+            Unit = item.Unit;
+            UnitPrice = item.UnitPrice;
+            Cost = item.Cost;
         }
 
         private void SearchMaterialWindow()
