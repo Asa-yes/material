@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MaterialRecord.View"
+        xmlns:vm="clr-namespace:MaterialRecord.ViewModel"
         mc:Ignorable="d"
         Title="Search Window"
         WindowStyle="SingleBorderWindow"
@@ -13,6 +14,9 @@
         Height="220" 
         Width="300"
         >
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
     <Grid>
         <StackPanel Grid.Row="0"
                     Orientation="Vertical"
@@ -20,15 +24,17 @@
             <RadioButton Content="物料名稱"
                          Style="{StaticResource radiobtn}"
                          Margin="10"
+                         IsChecked="{Binding Path=SearchProductNameIsChecked}"
                          />
             <RadioButton Content="物料料號"
                          Style="{StaticResource radiobtn}"
                          Margin="10"
+                         IsChecked="{Binding Path=SearchProductNumberIsChecked}"
                          />
-            <TextBox Text="123"
-                     FontSize="16"
+            <TextBox FontSize="16"
                      FontFamily="Microsoft JhengHei"
                      Margin="10"
+                     Text="{Binding Path=Search}"
                      />
             <Button Content="Find"
                     Style="{StaticResource funcbtn}"

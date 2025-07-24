@@ -42,5 +42,26 @@ namespace MaterialRecord.View
                 ComBoxVersion.SelectedValue = p.PList[key].Versions.ElementAt(p.PList[key].Versions.Count - 1).Version.ToString();//last version
             }
         }
+
+        private void CheckBox_Click(object sender, RoutedEventArgs e)
+        {
+            var p = DataContext as MainViewModel;
+            if (p != null)
+            {
+                var v = sender as System.Windows.Controls.CheckBox;
+                if (v.IsChecked.Value)
+                {
+                    p.EditMaterial.IsChecked = true;
+                    var item = p.EditMaterial.ObjItem as System.Windows.Controls.ListBox;
+                    item.IsEnabled = false;
+                }
+                else
+                {
+                    p.EditMaterial.IsChecked = false;
+                    var item = p.EditMaterial.ObjItem as System.Windows.Controls.ListBox;
+                    item.IsEnabled = true;
+                }
+            }
+        }
     }
 }

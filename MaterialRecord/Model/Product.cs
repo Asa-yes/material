@@ -65,4 +65,5 @@ namespace MaterialRecord.Model
 
         public string Note { get; set; }
     }
+
 }

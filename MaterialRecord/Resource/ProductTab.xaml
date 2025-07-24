@@ -18,9 +18,10 @@
             <ListBox ItemsSource="{Binding PList, NotifyOnTargetUpdated=True}"                                  
                      SelectedIndex="{Binding Path=SelectedIndex}" 
                      SelectionChanged="ListBoxTab_SelectionChanged"
+                     TargetUpdated="ListBoxTab_TargetUpdated"
                      SelectedValuePath="Value.Ptag"
                      SelectedValue="{Binding Path=Ptag}"
-                     Name="ListBoxTab"   
+                     Name="ListBoxTab"            
                      >
                 <ListBox.ItemTemplate>
                     <DataTemplate>

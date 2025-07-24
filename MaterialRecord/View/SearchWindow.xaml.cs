@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MaterialRecord.ViewModel;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,6 +23,8 @@ namespace MaterialRecord.View
         public SearchWindow()
         {
             InitializeComponent();
+
+            DataContext = MainViewModel.ViewModelData;
         }
 
         private void SearchMaterialFind_Click(object sender, RoutedEventArgs e)

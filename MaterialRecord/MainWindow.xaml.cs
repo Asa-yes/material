@@ -20,7 +20,6 @@ using MaterialRecord.Model;
 using MaterialRecord.Lib;
 
 
-
 namespace MaterialRecord
 {
     /// <summary>

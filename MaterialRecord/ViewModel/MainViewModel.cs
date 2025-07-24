@@ -18,6 +18,8 @@ using System.Windows.Controls;
 using System.Windows.Forms;
 using WinForms = System.Windows.Forms;
 using System.Windows;
+using System.Windows.Media;
+using System.Windows.Controls.Primitives;
 
 
 namespace MaterialRecord.ViewModel
@@ -310,8 +312,7 @@ namespace MaterialRecord.ViewModel
                 RaisePropertyChanged(nameof(IsVersionUpgrade));
             }
         }
-
-        
+       
         private int _materialIndex;
         public int MaterialIndex
         {
@@ -333,13 +334,55 @@ namespace MaterialRecord.ViewModel
                 RaisePropertyChanged(nameof(ObjItem)); 
             }
         }
-        
+
+        private EditMaterial _editMaterial = new EditMaterial();
+        public EditMaterial EditMaterial
+        {
+            get { return _editMaterial; }   
+            set 
+            {
+                _editMaterial = value;
+                RaisePropertyChanged(nameof(EditMaterial));
+            }
+        }
+
+        private bool _searchProductNameIsChecked;
+        public bool SearchProductNameIsChecked
+        {
+            get { return _searchProductNameIsChecked; }
+            set 
+            {
+                _searchProductNameIsChecked = value;
+                RaisePropertyChanged(nameof(SearchProductNameIsChecked));
+            }
+        }
+
+        private bool _searchProductNumberIsChecked;
+        public bool SearchProductNumberIsChecked
+        {
+            get { return _searchProductNumberIsChecked; }
+            set
+            {
+                _searchProductNumberIsChecked = value;
+                RaisePropertyChanged(nameof(SearchProductNumberIsChecked));
+            }
+        }
+
+        private string _search;
+        public string Search
+        {
+            get { return _search; }
+            set 
+            { 
+                _search = value; 
+                RaisePropertyChanged(nameof(Search)); 
+            }
+        }
+
         #endregion
 
 
         private int _productKey = 0;
-
-        private int _materiaIndex = 0;
 
         public int CheckNewOrEdit;
 
@@ -381,7 +424,7 @@ namespace MaterialRecord.ViewModel
 
 
         private void NewProductWindow()
-        {                  
+        {         
             Product product = new Product();
             product.Version.Version = 1;
             product.Versions.Add(product.Version);
@@ -416,7 +459,7 @@ namespace MaterialRecord.ViewModel
         {
             if(SelectedIndex == -1)   //Not select for listboxitem of product 
                 return;
-
+  
             int key;     
             KeyValuePair<int, Product> kvp = PList.ElementAt(SelectedIndex);
             key = kvp.Key;
@@ -429,7 +472,8 @@ namespace MaterialRecord.ViewModel
             if(result.Value)
             {
                 Product.ProductPicture = PicturePath;
-                Version = Product.Versions.ElementAt(ComBoxIndex).Version;
+                Version = Product.Versions.ElementAt(ComBoxIndex).Version;  
+  
             }
         }
 
@@ -462,7 +506,7 @@ namespace MaterialRecord.ViewModel
 
         private void EditMaterialWindow()
         {
-            if(SelectedIndex == -1) //return if no any product selected
+            if(SelectedIndex == -1 || EditMaterial.IsChecked == false) //return if no any product selected
                 return;
 
             int key = 0;
@@ -499,6 +543,7 @@ namespace MaterialRecord.ViewModel
                     material.Unit = Unit;
                     material.UnitPrice = UnitPrice;
                     material.Cost = Cost;
+                    material.Mtag = MaterialKeys(Product.Ptag, Version);
                     Materials.Add(material);                
                 }
                 if(CheckNewOrEdit == 2)
@@ -542,13 +587,118 @@ namespace MaterialRecord.ViewModel
 
         private void SearchMaterialWindow()
         {
+            if(Materials.Count < 1 || EditMaterial.IsChecked == false)
+                return;
+
             var win = new SearchWindow();
             win.Owner = MainWindow.Instance;
 
             var result = win.ShowDialog();
             if (result.Value)
-            {
+            {               
+                var obj = ObjItem as System.Windows.Controls.DataGrid;
+                if (obj != null)
+                {
+                    ClearCellForeground(obj);
+                    if(string.IsNullOrEmpty(Search))
+                        return;    
+                    
+                    if(SearchProductNameIsChecked)
+                    {                      
+                        int i = 0;
+                        foreach( Material item in obj.Items )
+                        {                           
+                            if(item.PartName.Contains(Search))
+                            {
+                                System.Windows.Controls.DataGridCell cell = GetCell(obj, i, 0);
+                                cell.Foreground = Brushes.Red;                            
+                                cell.Selected += Cell_Selected;
+                            }
+                            i++;
+                        }
+                    }
+                    if(SearchProductNumberIsChecked)
+                    {
+                        int i = 0;
+                        foreach (Material item in obj.Items)
+                        {
+                            if(item.PartNumber.CompareTo(Search) == 0)
+                            {
+                                System.Windows.Controls.DataGridCell cell = GetCell(obj, i, 1);
+                                cell.Foreground = Brushes.Red;
+                                cell.Selected += Cell_Selected;
+                            }
+                            i++;
+                        }
+                    }
+                }
+            }
+        }
 
+        private void Cell_Selected(object sender, RoutedEventArgs e)
+        {
+            System.Windows.Controls.DataGridCell cell = sender as System.Windows.Controls.DataGridCell;
+            cell.Foreground = Brushes.Black;
+        }
+
+        private System.Windows.Controls.DataGridRow GetRow(System.Windows.Controls.DataGrid dataGrid, int rowIndex)
+        {
+            DataGridRow rowContainer = (DataGridRow)dataGrid.ItemContainerGenerator.ContainerFromIndex(rowIndex);
+            if (rowContainer == null)
+            {
+                dataGrid.UpdateLayout();
+                dataGrid.ScrollIntoView(dataGrid.Items[rowIndex]);
+                rowContainer = (DataGridRow)dataGrid.ItemContainerGenerator.ContainerFromIndex(rowIndex);
+            }
+            return rowContainer;
+        }
+
+        private System.Windows.Controls.DataGridCell GetCell(System.Windows.Controls.DataGrid dataGrid, int rowIndex, int columnIndex)
+        {
+            DataGridRow rowContainer = GetRow(dataGrid,rowIndex);
+            if (rowContainer != null)
+            {
+                DataGridCellsPresenter presenter = GetVisualChild<DataGridCellsPresenter>(rowContainer);
+                System.Windows.Controls.DataGridCell cell = (System.Windows.Controls.DataGridCell)presenter.ItemContainerGenerator.ContainerFromIndex(columnIndex);
+                if (cell == null)
+                {
+                    dataGrid.ScrollIntoView(rowContainer, dataGrid.Columns[columnIndex]);
+                    cell = (System.Windows.Controls.DataGridCell)presenter.ItemContainerGenerator.ContainerFromIndex(columnIndex);
+                }
+                return cell;
+            }
+            return null;
+        }
+
+        private T GetVisualChild<T>(Visual parent) where T : Visual
+        {
+            T child = default(T);
+            int numVisuals = VisualTreeHelper.GetChildrenCount(parent);
+            for (int i = 0; i < numVisuals; i++)
+            {
+                Visual v = (Visual)VisualTreeHelper.GetChild(parent, i);
+                child = v as T;
+                if (child == null)
+                {
+                    child = GetVisualChild<T>(v);
+                }
+                if (child != null)
+                {
+                    break;
+                }
+            }
+            return child;
+        }
+
+        private void ClearCellForeground(System.Windows.Controls.DataGrid obj)
+        {
+            for (int i = 0; i < obj.Items.Count; i++)
+            {
+                for (int j = 0; j < 2; j++)
+                {
+                    System.Windows.Controls.DataGridCell cell = GetCell(obj, i, j);
+                    cell.Foreground = Brushes.Black;
+                }
             }
         }
 
@@ -631,10 +781,45 @@ namespace MaterialRecord.ViewModel
             Cost = Quantity * UnitPrice;
         }
 
+        private int MaterialKeys(int id,int ver)
+        {
+            return (id * 1000 + ver);   //it can use 1000pcs product ,ver is version number (return value for mapping product)
+        }
+
+
+
         public MainViewModel() 
         {
 
 
         }
     }
+
+    public class EditMaterial:NotifyPropertyChanged
+    {
+        private object _objItem;
+        public object ObjItem
+        {
+            get { return _objItem; }
+            set
+            {
+                _objItem = value;
+                RaisePropertyChanged(nameof(ObjItem));
+            }
+        }
+
+        private bool _isChecked;
+        public bool IsChecked
+        {
+            get { return _isChecked; }
+            set
+            {
+                _isChecked = value;
+                RaisePropertyChanged(nameof(IsChecked));
+            }
+        }
+    }
+
+
+
 }

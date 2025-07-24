@@ -151,6 +151,38 @@
                   Name="ComBoxVersion"
                   SelectedIndex="{Binding Path=ComBoxIndex}"
                   />
+        <TextBlock Grid.Row="7"
+                   Grid.Column="0"
+                   FontSize="16"
+                   FontFamily="Microsoft JhengHei"
+                   Text="編輯物料"
+                   Margin="5"            
+            />
+        <CheckBox Grid.Row="7"
+                  Grid.Column="1" 
+                  FontSize="16"
+                  FontFamily="Microsoft JhengHei"                
+                  VerticalAlignment="Top"
+                  VerticalContentAlignment="Center"
+                  Margin="5"                 
+                  IsChecked="{Binding Path=EditMaterial.IsChecked}"
+                  Click="CheckBox_Click"
+                  >
+            <CheckBox.Style>
+                <Style TargetType="CheckBox">
+                    <Setter Property="IsChecked" Value="False"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Content" Value="確定 - 編輯物料"/>
+                            <Setter Property="Foreground" Value="DarkGreen"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="False">
+                            <Setter Property="Content" Value="取消 - 編輯物料"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </CheckBox.Style>
+        </CheckBox>
         <Button Grid.Row="7"
                 Grid.Column="1"
                 Style="{StaticResource savebtn}"  

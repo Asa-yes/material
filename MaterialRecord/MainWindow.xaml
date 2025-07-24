@@ -189,7 +189,7 @@
                     <RowDefinition Height="auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                
+
                 <DataGrid Grid.Row="0"
                           IsReadOnly="True"
                           SelectionMode="Extended"
@@ -198,7 +198,8 @@
                           AutoGenerateColumns="False"
                           ItemsSource="{Binding Path=Materials}"
                           SelectionChanged="DataGrid_SelectionChanged"                                          
-                          SelectedIndex="{Binding Path=MaterialIndex}"                                                                              
+                          SelectedIndex="{Binding Path=MaterialIndex}"                                                                                                  
+                          
                           >
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="名稱"
@@ -231,7 +232,7 @@
                                             />
                     </DataGrid.Columns>
                 </DataGrid>
-
+                
                 <GridSplitter Grid.Row="1"                                    
                               HorizontalAlignment="Stretch"
                               VerticalAlignment="Stretch"

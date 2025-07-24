@@ -32,8 +32,7 @@ namespace MaterialRecord.Resource
         {
             InitializeComponent();
        
-            DataContext = MainViewModel.ViewModelData;
-          
+            DataContext = MainViewModel.ViewModelData;         
         }
 
         public string ProductName
@@ -104,24 +103,13 @@ namespace MaterialRecord.Resource
             RaiseEvent(args);
         }
 
-        private void listboxtab_TargetUpdated(object sender, DataTransferEventArgs e)
-        {
-            var p = DataContext as MainViewModel; 
-            if (p != null) 
-            {
-                
-            }
-        }
-
         private void ListBoxTab_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-           
+        {           
             var p = DataContext as MainViewModel;
             if (p != null)
-            {                         
+            {               
                 bool keyflag = false;
                 int key = p.Ptag;
-
                 foreach (var k in p.PList.Keys)
                 {
                     if(key == k)
@@ -130,7 +118,6 @@ namespace MaterialRecord.Resource
                         break;
                     }
                 }
-
                 if (!keyflag)   //does check has key
                     return;
 
@@ -143,8 +130,15 @@ namespace MaterialRecord.Resource
                 else
                     p.DeleteVersion = "1";
             }
+        }
 
-
+        private void ListBoxTab_TargetUpdated(object sender, DataTransferEventArgs e)
+        {
+            var p = DataContext as MainViewModel;
+            if (p != null)
+            {
+                p.EditMaterial.ObjItem = sender as ListBox; //for lock edit material using
+            }
         }
     }
 
