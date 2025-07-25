@@ -5,13 +5,7 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Automation.Peers;
-using MaterialRecord.Model;
-using MaterialRecord.Notify;
-using MaterialRecord.Lib;
 using System.Windows.Input;
-using MaterialRecord.Command;
-using MaterialRecord.View;
-using MaterialRecord;
 using Microsoft.SqlServer.Server;
 using System.Collections.ObjectModel;
 using System.Windows.Controls;
@@ -20,6 +14,13 @@ using WinForms = System.Windows.Forms;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Controls.Primitives;
+using MaterialRecord.Command;
+using MaterialRecord.View;
+using MaterialRecord;
+using MaterialRecord.Model;
+using MaterialRecord.Notify;
+using MaterialRecord.Lib;
+using MaterialRecord.DAL;
 
 
 namespace MaterialRecord.ViewModel
@@ -384,6 +385,8 @@ namespace MaterialRecord.ViewModel
 
         private int _productKey = 0;
 
+        private MySqlDb sql;
+
         public int CheckNewOrEdit;
 
         public static MainViewModel ViewModelData = new MainViewModel();
@@ -420,7 +423,8 @@ namespace MaterialRecord.ViewModel
         public ICommand UpgradeBomVersionCmd { get { return new RelayCommand(UpgradeBomVersionWindow, CanExe); } }
         public ICommand IconOpenFileCmd { get { return new RelayCommand(IconOpenFileDialog, CanExe); } }
         public ICommand PictureOpenFileCmd { get { return new RelayCommand(PictureOpenFileDialog, CanExe); } }
-        
+        public ICommand SqlConnectCmd { get { return new RelayCommand(SqlConnect, CanExe); } }
+        public ICommand SqlDisconnectCmd { get { return new RelayCommand(SqlDisconnect, CanExe); } }
 
 
         private void NewProductWindow()
@@ -770,6 +774,22 @@ namespace MaterialRecord.ViewModel
             }
         }
 
+        private void SqlConnect()
+        {        
+            if(sql.Connect())
+            {
+                System.Windows.MessageBox.Show("資料庫連線成功","SQL");
+            }
+
+            sql.Read();
+        }
+
+        private void SqlDisconnect() 
+        {
+            sql.Disconnect();
+            System.Windows.MessageBox.Show("資料庫斷線離開", "SQL");
+        }
+
         private bool CanExe()
         {
             return true;
@@ -790,7 +810,7 @@ namespace MaterialRecord.ViewModel
 
         public MainViewModel() 
         {
-
+            sql = new MySqlDb();
 
         }
     }

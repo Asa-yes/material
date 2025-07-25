@@ -13,8 +13,7 @@ namespace MaterialRecord.Model
         public string ProductName { get; set; }
 
         public string ProductNumber { get; set; }
-
-        //public string ProductDescription { get; set; }
+      
         private string _productDescription;     //text real time updating
         public string ProductDescription
         {
@@ -25,8 +24,7 @@ namespace MaterialRecord.Model
                 RaisePropertyChanged(nameof(ProductDescription));
             }
         }
-
-        //public string ProductIcon { get; set; }
+     
         private string _productIcon;   //Icon real time updating
         public string ProductIcon
         {
@@ -40,7 +38,6 @@ namespace MaterialRecord.Model
 
         public double ProductPrice { get; set; }
 
-        //public string ProductPicture { get; set; }
         private string _productPicture;     //picture real time updating
         public string ProductPicture
         {

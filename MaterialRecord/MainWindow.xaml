@@ -77,10 +77,12 @@
                           Header="SQL"   
                           >
                     <MenuItem Style="{StaticResource menuit2}"
-                              Header="連線"                           
+                              Header="連線" 
+                              Command="{Binding Path=SqlConnectCmd}"
                               />
                     <MenuItem Style="{StaticResource menuit2}"
-                              Header="斷線"                           
+                              Header="斷線"   
+                              Command="{Binding Path=SqlDisconnectCmd}"
                               />
                 </MenuItem>
             </Menu>

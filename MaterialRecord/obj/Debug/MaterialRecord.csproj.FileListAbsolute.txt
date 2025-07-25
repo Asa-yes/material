@@ -66,3 +66,17 @@ C:\Users\User\Desktop\MaterialRecord\MaterialRecord\obj\Debug\MaterialRecord.csp
 C:\Users\User\Desktop\MaterialRecord\MaterialRecord\obj\Debug\MaterialRecord.csproj.CoreCompileInputs.cache
 C:\Users\User\Desktop\MaterialRecord\MaterialRecord\obj\Debug\MaterialRecord.exe
 C:\Users\User\Desktop\MaterialRecord\MaterialRecord\obj\Debug\MaterialRecord.pdb
+D:\C#_Project\MaterialRecord\MaterialRecord\bin\Debug\MySql.Data.dll
+D:\C#_Project\MaterialRecord\MaterialRecord\bin\Debug\Google.Protobuf.dll
+D:\C#_Project\MaterialRecord\MaterialRecord\bin\Debug\ZstdNet.dll
+D:\C#_Project\MaterialRecord\MaterialRecord\bin\Debug\K4os.Compression.LZ4.Streams.dll
+D:\C#_Project\MaterialRecord\MaterialRecord\bin\Debug\BouncyCastle.Crypto.dll
+D:\C#_Project\MaterialRecord\MaterialRecord\bin\Debug\System.Memory.dll
+D:\C#_Project\MaterialRecord\MaterialRecord\bin\Debug\System.Buffers.dll
+D:\C#_Project\MaterialRecord\MaterialRecord\bin\Debug\K4os.Compression.LZ4.dll
+D:\C#_Project\MaterialRecord\MaterialRecord\bin\Debug\K4os.Hash.xxHash.dll
+D:\C#_Project\MaterialRecord\MaterialRecord\bin\Debug\System.Numerics.Vectors.dll
+D:\C#_Project\MaterialRecord\MaterialRecord\bin\Debug\MySql.Data.xml
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\MaterialRecord.csproj.SuggestedBindingRedirects.cache
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\MaterialRecord.exe.config
+D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\MaterialRecord.csproj.CopyComplete
