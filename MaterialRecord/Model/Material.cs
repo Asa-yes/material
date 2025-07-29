@@ -22,6 +22,8 @@ namespace MaterialRecord.Model
 
         public double Cost { get; set; }
 
+        public int Version { get; set; }
+
         public int Mtag { get; set; }
     }
 

@@ -23,6 +23,7 @@ using MaterialRecord.Lib;
 using MaterialRecord.DAL;
 
 
+
 namespace MaterialRecord.ViewModel
 {
     public class MainViewModel : NotifyPropertyChanged
@@ -165,51 +166,7 @@ namespace MaterialRecord.ViewModel
                 RaisePropertyChanged(nameof(ProductNumber));
             }
         }
-        /*
-        private string _productDescription;
-        public string ProductDescription
-        {
-            get { return _productDescription; }
-            set
-            {
-                _productDescription = value;
-                RaisePropertyChanged(nameof(ProductDescription));            
-            }
-        }*/
-        /*
-        private string _productIcon;
-        public string ProductIcon
-        {
-            get { return _productIcon; }
-            set 
-            { 
-                _productIcon = value;
-                RaisePropertyChanged(nameof(ProductIcon));
-            }
-        }
-        */
-        private double _productPrice;
-        public double ProductPrice
-        {
-            get { return _productPrice; }
-            set 
-            {
-                _productPrice = value; 
-                RaisePropertyChanged(nameof(ProductPrice)); 
-            }
-        }
-        /*
-        private string _productPicture;
-        public string ProductPicture
-        {
-            get { return _productPicture; }
-            set 
-            { 
-                _productPicture = value;
-                RaisePropertyChanged(nameof(ProductPicture));
-            }
-        }
-        */
+
         private int _ptag;
         public int Ptag
         {
@@ -291,7 +248,7 @@ namespace MaterialRecord.ViewModel
             }
         }
 
-        private string _picturePath;
+        private string _picturePath = string.Empty;
         public string PicturePath
         {
             get { return _picturePath; }
@@ -382,11 +339,10 @@ namespace MaterialRecord.ViewModel
 
         #endregion
 
+        private LocalDb _localDb;
 
         private int _productKey = 0;
-
-        private MySqlDb sql;
-
+       
         public int CheckNewOrEdit;
 
         public static MainViewModel ViewModelData = new MainViewModel();
@@ -426,11 +382,26 @@ namespace MaterialRecord.ViewModel
         public ICommand SqlConnectCmd { get { return new RelayCommand(SqlConnect, CanExe); } }
         public ICommand SqlDisconnectCmd { get { return new RelayCommand(SqlDisconnect, CanExe); } }
 
+        public ICommand SqlTestCmd { get { return new AsyncRelayCommand(SqlTest, CanExe); } }
+
+        public ICommand SqlTest1Cmd { get { return new AsyncRelayCommand(SqlTest1, CanExe); } }
+
+        public async Task SqlTest()
+        {
+           await _localDb.QueryMaterial();
+        }
+
+        public async Task SqlTest1()
+        {
+            await _localDb.QueryProduct();
+        }
+
 
         private void NewProductWindow()
         {         
             Product product = new Product();
             product.Version.Version = 1;
+            product.Version.Note = string.Empty;
             product.Versions.Add(product.Version);
          
             AddProductWin win = new AddProductWin(product);
@@ -438,25 +409,16 @@ namespace MaterialRecord.ViewModel
           
             var result = win.ShowDialog();
             if (result.Value)
-            {
-                _productKey++;
-                product.Ptag = _productKey;     //as tag_id of product
-                PList.Add(_productKey, product);               
+            {               
+                //get last id log           
+                _productKey = _localDb.GetKeyValue(DAL.Keys.productkey);
+                //------------
+                _productKey++;                      //added a new tag_id number
+                product.Ptag = _productKey;         //as tag_id of product
+                PList.Add(product.Ptag, product);
+                _localDb.AddProduct(product);
+                _localDb.LogKeyValue(product.Ptag,DAL.Keys.productkey); //log current tag_id
             }       
-        }
-
-        public void Query()
-        {
-            /*
-            Product product = new Product();
-            product.Revision.Revision = 1;
-
-            PList.Add(1, product);
-
-            PList.Add(2, product);
-
-            PList.Add(3, product);
-            */
         }
 
         private void EditProductWindow()
@@ -474,10 +436,11 @@ namespace MaterialRecord.ViewModel
 
             var result = win.ShowDialog();
             if(result.Value)
-            {
+            {             
                 Product.ProductPicture = PicturePath;
-                Version = Product.Versions.ElementAt(ComBoxIndex).Version;  
-  
+                Product.Version.Version = Product.Versions.ElementAt(ComBoxIndex).Version;
+                Version = Product.Versions.ElementAt(ComBoxIndex).Version;           
+                _localDb.UpdateProduct(Product);
             }
         }
 
@@ -547,8 +510,11 @@ namespace MaterialRecord.ViewModel
                     material.Unit = Unit;
                     material.UnitPrice = UnitPrice;
                     material.Cost = Cost;
-                    material.Mtag = MaterialKeys(Product.Ptag, Version);
-                    Materials.Add(material);                
+                    material.Version = Version;
+                    material.Mtag = Product.Ptag;                    
+                   if(_localDb.AddMaterial(material) == 1)
+                        Materials.Add(material);
+                   //else insert database failed
                 }
                 if(CheckNewOrEdit == 2)
                 {                  
@@ -558,7 +524,8 @@ namespace MaterialRecord.ViewModel
                     item.MaterialDescription = MaterialDescription;
                     item.Unit = Unit;
                     item.UnitPrice = UnitPrice;
-                    item.Cost = Cost;                 
+                    item.Cost = Cost;
+                    item.Version = Version;
                     Materials[MaterialIndex] = item;                    
                     var obj = ObjItem as System.Windows.Controls.DataGrid;
                     if(obj != null)
@@ -610,7 +577,7 @@ namespace MaterialRecord.ViewModel
                     if(SearchProductNameIsChecked)
                     {                      
                         int i = 0;
-                        foreach( Material item in obj.Items )
+                        foreach(Material item in obj.Items)
                         {                           
                             if(item.PartName.Contains(Search))
                             {
@@ -624,7 +591,7 @@ namespace MaterialRecord.ViewModel
                     if(SearchProductNumberIsChecked)
                     {
                         int i = 0;
-                        foreach (Material item in obj.Items)
+                        foreach(Material item in obj.Items)
                         {
                             if(item.PartNumber.CompareTo(Search) == 0)
                             {
@@ -776,17 +743,15 @@ namespace MaterialRecord.ViewModel
 
         private void SqlConnect()
         {        
-            if(sql.Connect())
+            if(_localDb.SqlConnect())
             {
                 System.Windows.MessageBox.Show("資料庫連線成功","SQL");
-            }
-
-            sql.Read();
+            }           
         }
 
         private void SqlDisconnect() 
         {
-            sql.Disconnect();
+            _localDb.SqlDisconnect();
             System.Windows.MessageBox.Show("資料庫斷線離開", "SQL");
         }
 
@@ -801,16 +766,12 @@ namespace MaterialRecord.ViewModel
             Cost = Quantity * UnitPrice;
         }
 
-        private int MaterialKeys(int id,int ver)
-        {
-            return (id * 1000 + ver);   //it can use 1000pcs product ,ver is version number (return value for mapping product)
-        }
 
 
 
         public MainViewModel() 
         {
-            sql = new MySqlDb();
+            _localDb = new LocalDb();
 
         }
     }

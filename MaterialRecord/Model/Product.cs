@@ -25,7 +25,7 @@ namespace MaterialRecord.Model
             }
         }
      
-        private string _productIcon;   //Icon real time updating
+        private string _productIcon = string.Empty;   //Icon real time updating
         public string ProductIcon
         {
             get { return _productIcon; }
@@ -36,9 +36,18 @@ namespace MaterialRecord.Model
             }
         }
 
-        public double ProductPrice { get; set; }
+        private double _productPrice;
+        public double ProductPrice
+        {
+            get { return _productPrice; }
+            set 
+            {
+                _productPrice = value; 
+                RaisePropertyChanged(nameof(ProductPrice)); 
+            }
+        }
 
-        private string _productPicture;     //picture real time updating
+        private string _productPicture = string.Empty;     //picture real time updating
         public string ProductPicture
         {
             get { return _productPicture; }

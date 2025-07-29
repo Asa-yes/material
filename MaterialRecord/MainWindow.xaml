@@ -56,11 +56,13 @@
                               Header="清單"                                 
                               >
                         <MenuItem Style="{StaticResource menuit2}"
-                                Header="ALL"                           
-                                />
+                                  Header="ALL"                           
+                                  Command="{Binding Path=SqlTestCmd}"
+                                  />
                         <MenuItem Style="{StaticResource menuit2}"
-                                Header="Products"                           
-                                />
+                                  Header="Products"  
+                                  Command="{Binding Path=SqlTest1Cmd}"
+                                  />
                     </MenuItem>
                 </MenuItem>
                 <MenuItem Style="{StaticResource menuit1}"

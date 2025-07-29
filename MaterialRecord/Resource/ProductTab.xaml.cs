@@ -74,35 +74,7 @@ namespace MaterialRecord.Resource
                                                                                                   typeof(string),
                                                                                                   typeof(ProductTab),
                                                                                                   new PropertyMetadata(string.Empty));
-        
-        public List<object> ItemsSource
-        {
-            get { return (List<object>)GetValue(ItemsSourceProperty); }
-            set { SetValue(ItemsSourceProperty, value); }
-        }
-        public static readonly DependencyProperty ItemsSourceProperty = DependencyProperty.Register("ItemsSource",
-                                                                                                    typeof(List<object>),
-                                                                                                    typeof(ProductTab),
-                                                                                                    new PropertyMetadata(null));
-        
-        public static readonly RoutedEvent ClickEvent = EventManager.RegisterRoutedEvent("Click",
-                                                                                          RoutingStrategy.Bubble, 
-                                                                                          typeof(RoutedEventHandler),
-                                                                                          typeof(ProductTab)); 
-
-        public event RoutedEventHandler Click
-        {
-            add { AddHandler(ClickEvent, value); }
-            remove { RemoveHandler(ClickEvent, value); }
-        }
-
-        protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
-        {
-            base.OnMouseLeftButtonDown(e);
-            RoutedEventArgs args = new RoutedEventArgs(ClickEvent, this);
-            RaiseEvent(args);
-        }
-
+       
         private void ListBoxTab_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {           
             var p = DataContext as MainViewModel;

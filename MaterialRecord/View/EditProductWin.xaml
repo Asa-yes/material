@@ -25,6 +25,7 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="2*"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="2*"/>
@@ -73,8 +74,8 @@
                    Text="BOM 版本"
                    FontSize="16"
                    FontFamily="Microsoft JhengHei"
-                   VerticalAlignment="Center"
-                   Margin="5"
+                   VerticalAlignment="Top"
+                   Margin="5,9,5,0"
                    />
         <TextBlock Grid.Row="2"
                    Grid.Column="1"
@@ -86,13 +87,29 @@
                    />
         <TextBlock Grid.Row="3"
                    Grid.Column="0"
+                   Text="產品價格"
+                   FontSize="16"
+                   FontFamily="Microsoft JhengHei"
+                   VerticalAlignment="Top"
+                   Margin="5,9,5,0"
+                   />
+        <TextBox Grid.Row="3"
+                 Grid.Column="1"                 
+                 FontSize="16"
+                 FontFamily="Microsoft JhengHei"
+                 VerticalAlignment="Center"
+                 Margin="5,2,5,2" 
+                 Text="{Binding Path=Product.ProductPrice, Mode=TwoWay,UpdateSourceTrigger=LostFocus}"
+                 />
+        <TextBlock Grid.Row="4"
+                   Grid.Column="0"
                    Text="選擇產品圖示(Icon)位置"
                    FontSize="16"
                    FontFamily="Microsoft JhengHei"
                    VerticalAlignment="Center"
                    Margin="5"
                    />
-        <Button Grid.Row="3"
+        <Button Grid.Row="4"
                 Grid.Column="1"
                 Content="選擇圖示(Icon)"
                 FontSize="16"
@@ -101,7 +118,7 @@
                 Margin="5"
                 Command="{Binding Path=IconOpenFileCmd}"
                 />
-        <TextBlock Grid.Row="4"
+        <TextBlock Grid.Row="5"
                    Grid.Column="0"
                    Text="選擇產品照片位置"
                    FontSize="16"
@@ -109,7 +126,7 @@
                    VerticalAlignment="Center"
                    Margin="5"
                    />
-        <Button Grid.Row="4"
+        <Button Grid.Row="5"
                 Grid.Column="1"
                 Content="選擇照片"
                 FontSize="16"
@@ -118,14 +135,14 @@
                 Margin="5"
                 Command="{Binding Path=PictureOpenFileCmd}"
                 />
-        <TextBlock Grid.Row="5"
+        <TextBlock Grid.Row="6"
                    Grid.Column="0"   
                    FontSize="16"
                    FontFamily="Microsoft JhengHei"
                    Text="敘述"
                    Margin="5"
                    />
-        <TextBox Grid.Row="5"
+        <TextBox Grid.Row="6"
                  Grid.Column="1"   
                  FontSize="16"
                  FontFamily="Microsoft JhengHei"
@@ -133,32 +150,32 @@
                  Margin="5"                 
                  Text="{Binding Path=Product.ProductDescription, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"                             
                  />
-        <TextBlock Grid.Row="6"
+        <TextBlock Grid.Row="7"
                    Grid.Column="0"  
                    FontSize="16"
                    FontFamily="Microsoft JhengHei"
                    Text="BOM版本選擇"
                    Margin="5"
                    />
-        <ComboBox Grid.Row="6"
+        <ComboBox Grid.Row="7"
                   Grid.Column="1"
-                  FontSize="16"
+                  FontSize="14"
                   FontFamily="Microsoft JhengHei"
-                  Margin="5"
+                  Margin="5" 
                   DisplayMemberPath="Version"
                   SelectedValuePath="Version"
                   ItemsSource="{Binding Path=Product.Versions, Mode=TwoWay, NotifyOnTargetUpdated=True}"
                   Name="ComBoxVersion"
                   SelectedIndex="{Binding Path=ComBoxIndex}"
                   />
-        <TextBlock Grid.Row="7"
+        <TextBlock Grid.Row="8"
                    Grid.Column="0"
                    FontSize="16"
                    FontFamily="Microsoft JhengHei"
                    Text="編輯物料"
                    Margin="5"            
             />
-        <CheckBox Grid.Row="7"
+        <CheckBox Grid.Row="8"
                   Grid.Column="1" 
                   FontSize="16"
                   FontFamily="Microsoft JhengHei"                
@@ -183,7 +200,7 @@
                 </Style>
             </CheckBox.Style>
         </CheckBox>
-        <Button Grid.Row="7"
+        <Button Grid.Row="8"
                 Grid.Column="1"
                 Style="{StaticResource savebtn}"  
                 Click="EditProductSave_Click"

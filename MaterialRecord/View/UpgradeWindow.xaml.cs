@@ -32,7 +32,6 @@ namespace MaterialRecord.View
         }
 
 
-
         private void CheckBoxUpgrade_Click(object sender, RoutedEventArgs e)
         {
             var p = DataContext as MainViewModel;

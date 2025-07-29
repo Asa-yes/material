@@ -40,8 +40,8 @@ namespace MaterialRecord.Command
             remove { if (_canExecute != null) CommandManager.RequerySuggested -= value; }
         }
     }
-     
-    internal class RelayCommand<T> : ICommand where T : class
+
+    public class RelayCommand<T> : ICommand where T : class
     {
         private readonly Action<T> _execute;
         private readonly Predicate<T> _canExecute;
@@ -74,4 +74,120 @@ namespace MaterialRecord.Command
         }
 
     }
+
+    public interface IAsyncCommand : ICommand
+    {
+        Task ExecuteAsync(object parameter);
+    }
+
+    public abstract class AsyncCommandBase : IAsyncCommand
+    {
+        public abstract bool CanExecute(object parameter);
+        public abstract Task ExecuteAsync(object parameter);
+
+        public async void Execute(object parameter)
+        {
+            await ExecuteAsync(parameter);
+        }
+
+        public event EventHandler CanExecuteChanged
+        {
+            add {CommandManager.RequerySuggested += value; }
+            remove {CommandManager.RequerySuggested -= value; }
+        }
+
+        protected void RaiseCanExecuteChanged() 
+        {
+            CommandManager.InvalidateRequerySuggested();   
+        }
+    }
+
+    public class AsyncRelayCommand : AsyncCommandBase
+    {
+        private readonly Func<Task> _execute;
+        private readonly Func<bool> _canExecute;
+        private bool _isExecuting;
+
+        public AsyncRelayCommand(Func<Task> execute)
+        {
+            _execute = execute;
+        }
+
+        public AsyncRelayCommand(Func<Task> execute, Func<bool> canExecute)
+        {
+            _execute = execute;
+            _canExecute = canExecute;
+        }
+
+        public bool IsExecuting
+        {
+            get { return _isExecuting; } 
+            private set 
+            { 
+                _isExecuting = value; 
+                RaiseCanExecuteChanged();
+            }
+        }
+
+        public override bool CanExecute(object parameter)
+        {
+            return !IsExecuting && (_canExecute == null || _canExecute());
+        }
+
+        public override async Task ExecuteAsync(object parameter) 
+        {
+            var task = _execute();
+            if(task != null)
+            {
+                IsExecuting = true;
+                await task;
+                IsExecuting = false;
+            }
+        }
+    }
+
+    public class AsyncRelayCommand<T> : AsyncCommandBase where T : class
+    {      
+        private readonly Func<T,Task> _execute;
+        private readonly Predicate<T> _canExecute;
+        private bool _isExecuting;
+
+        public AsyncRelayCommand(Func<T, Task> execute)
+        {
+            _execute = execute;
+        }
+
+        public AsyncRelayCommand(Func<T, Task> execute, Predicate<T> canExecute)
+        {
+            _execute = execute;
+            _canExecute = canExecute;
+        }
+
+        public bool IsExecuting
+        {
+            get { return _isExecuting; }
+            private set
+            {
+                _isExecuting = value;
+                RaiseCanExecuteChanged();
+            }
+        }
+
+        public override bool CanExecute(object parameter)
+        {
+            return !IsExecuting && (_canExecute == null || _canExecute(parameter as T));
+        }
+
+        public override async Task ExecuteAsync(object parameter)
+        {
+            var task = _execute(parameter as T);
+            if (task != null)
+            {
+                IsExecuting = true;
+                await task;
+                IsExecuting = false;
+            }
+        }
+    }
+
 }
