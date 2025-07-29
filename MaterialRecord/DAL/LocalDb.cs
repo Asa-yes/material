@@ -73,13 +73,14 @@ namespace MaterialRecord.DAL
 
             path1 = product.ProductIcon;
             path2 = product.ProductPicture;
-            sqlcmd = string.Format("update product set product_icon = '{0}'," +
-                                                       "product_price = {1}," +
-                                                       "product_picture = '{2}'," +
-                                                       "product_description = '{3}'," +
-                                                       "product_version = {4} " +                                                      
-                                                       "where tag_id = {5}"
-                                                       ,path1.Replace("\\","\\\\"),product.ProductPrice ,path2.Replace("\\", "\\\\"), product.ProductDescription,product.Version.Version,product.Ptag);
+            sqlcmd = string.Format("update product set product_description = '{0}' ," +
+                                                       "product_icon = '{1}' ," +
+                                                       "product_price = {2} ," +
+                                                       "product_picture = '{3}' ," +
+                                                       "product_version = {4} ," +
+                                                       "product_note = '{5}' " +
+                                                       "where tag_id = {6}"
+                                                       ,product.ProductDescription, path1.Replace("\\","\\\\"),product.ProductPrice ,path2.Replace("\\", "\\\\"), product.Version.Version, product.Version.Note,product.Ptag);
             result = _sql.Update(sqlcmd);
             return result;
         }

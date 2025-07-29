@@ -14,7 +14,7 @@ namespace MaterialRecord.Model
 
         public string ProductNumber { get; set; }
       
-        private string _productDescription;     //text real time updating
+        private string _productDescription = string.Empty;
         public string ProductDescription
         {
             get { return _productDescription; }

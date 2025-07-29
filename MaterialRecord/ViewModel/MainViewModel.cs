@@ -438,9 +438,10 @@ namespace MaterialRecord.ViewModel
             if(result.Value)
             {             
                 Product.ProductPicture = PicturePath;
-                Product.Version.Version = Product.Versions.ElementAt(ComBoxIndex).Version;
+                //---> 勿增加這行會造成database version error  Product.Version.Version = Product.Versions.ElementAt(ComBoxIndex).Version;
                 Version = Product.Versions.ElementAt(ComBoxIndex).Version;           
                 _localDb.UpdateProduct(Product);
+                //進版需要用一個版次外鍵做關聯list
             }
         }
 
@@ -711,9 +712,11 @@ namespace MaterialRecord.ViewModel
                 newver.Version = Product.Versions[Product.Versions.Count - 1].Version + 1;
                 newver.Note = Notes;
                 Product.Versions.Add(newver);
-                Product.Version = newver;
-                Version = newver.Version;
+                Product.Version = newver;   //Product.Version = newver使Product.Version總是紀錄最後一版,在EditProductWindow() save後_localDb.UpdateProduct(Product)
+                Version = newver.Version;   //或目前UpgradeBomVersionWindow()的_localDb.UpdateProduct(Product) -> product_version只做做後一版的紀錄
                 ComBoxIndex = Version - 1;  //To change combox move last version 
+                _localDb.UpdateProduct(Product);
+               //進版需要用一個版次外鍵做關聯list
             }
         }
 
