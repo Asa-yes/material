@@ -51,6 +51,8 @@ namespace MaterialRecord.DAL
                 sqlcmd = string.Format("update logkey set productkey = {0} where id = 1", id);
             if(Keys.materialkey == keys)
                 sqlcmd = string.Format("update logkey set materialkey = {0} where id = 1", id);
+            if (Keys.versionkey == keys)
+                sqlcmd = string.Format("update logkey set versionkey = {0} where id = 1", id);
 
             return _sql.Update(sqlcmd);
         }
@@ -97,6 +99,16 @@ namespace MaterialRecord.DAL
             return result;
         }
 
+        public int LogBomVersion(int id,int ver,int ptag)
+        {
+            int result;
+            string sqlcmd;
+            sqlcmd = string.Format("insert into logversion values({0}, {1}, {2})",id,ver,ptag);
+            result= _sql.Insert(sqlcmd);
+
+            return result;
+        }
+
         public async Task QueryMaterial()
         {
             string sqlcmd;
@@ -133,7 +145,8 @@ namespace MaterialRecord.DAL
     public enum Keys : int
     {
         productkey = 1,
-        materialkey
+        materialkey,
+        versionkey
     };
 
     public class MySqlDb
@@ -142,9 +155,8 @@ namespace MaterialRecord.DAL
         private string execptionMsg = string.Empty;
 
         
-
         public bool Connect()
-        {
+        {        
             MySqlConnectionStringBuilder connectInfo = new MySqlConnectionStringBuilder();
             connectInfo.Database = "mydb";
             connectInfo.Server = "127.0.0.1";
@@ -175,12 +187,11 @@ namespace MaterialRecord.DAL
         {
             int result = 0;
             try 
-            { 
+            {             
                 _connection.Open();
 
                 MySqlCommand cmd = new MySqlCommand(sqlcmd, _connection);                
                 result = cmd.ExecuteNonQuery();
-
             }
             catch(SqlException e)
             {
@@ -200,9 +211,8 @@ namespace MaterialRecord.DAL
         public int Insert(string sqlcmd)
         {
             int result = 0;
-
             try 
-            {
+            {              
                 _connection.Open();
               
                 MySqlCommand cmd = new MySqlCommand(sqlcmd, _connection);
@@ -228,7 +238,7 @@ namespace MaterialRecord.DAL
         {           
             key = 0;
             try
-            {
+            {                              
                 _connection.Open();
 
                 MySqlCommand cmd = new MySqlCommand(sqlcmd,_connection);
@@ -240,6 +250,8 @@ namespace MaterialRecord.DAL
                         key = reader.GetInt32(1);
                     if(Keys.materialkey == keys)
                         key = reader.GetInt32(2);
+                    if (Keys.versionkey == keys)
+                        key = reader.GetInt32(3);
                 }               
             }
             catch(MySqlException e)

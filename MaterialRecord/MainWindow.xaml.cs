@@ -32,15 +32,15 @@ namespace MaterialRecord
             InitializeComponent();            
             Instance = this;
 
-           // MainViewModel _mainViewModel = new MainViewModel();
-
-            //_mainViewModel.Query();
-
-           DataContext = MainViewModel.ViewModelData;
+            DataContext = MainViewModel.ViewModelData;         
         }
 
         public static MainWindow Instance {  get; private set; }
 
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            MainViewModel.ViewModelData.SqlConnect();
+        }
 
         private void NewMaterialItem_Click(object sender, RoutedEventArgs e)
         {

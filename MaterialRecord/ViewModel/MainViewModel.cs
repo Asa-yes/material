@@ -340,9 +340,7 @@ namespace MaterialRecord.ViewModel
         #endregion
 
         private LocalDb _localDb;
-
-        private int _productKey = 0;
-       
+              
         public int CheckNewOrEdit;
 
         public static MainViewModel ViewModelData = new MainViewModel();
@@ -409,15 +407,13 @@ namespace MaterialRecord.ViewModel
           
             var result = win.ShowDialog();
             if (result.Value)
-            {               
-                //get last id log           
-                _productKey = _localDb.GetKeyValue(DAL.Keys.productkey);
-                //------------
-                _productKey++;                      //added a new tag_id number
-                product.Ptag = _productKey;         //as tag_id of product
+            {                                       
+                //added a new tag_id number
+                product.Ptag = LogKey(DAL.Keys.productkey); //tag_id of product as pk
                 PList.Add(product.Ptag, product);
                 _localDb.AddProduct(product);
-                _localDb.LogKeyValue(product.Ptag,DAL.Keys.productkey); //log current tag_id
+                int key = LogKey(DAL.Keys.versionkey);
+                _localDb.LogBomVersion(key, product.Version.Version, product.Ptag);
             }       
         }
 
@@ -715,8 +711,9 @@ namespace MaterialRecord.ViewModel
                 Product.Version = newver;   //Product.Version = newver使Product.Version總是紀錄最後一版,在EditProductWindow() save後_localDb.UpdateProduct(Product)
                 Version = newver.Version;   //或目前UpgradeBomVersionWindow()的_localDb.UpdateProduct(Product) -> product_version只做做後一版的紀錄
                 ComBoxIndex = Version - 1;  //To change combox move last version 
-                _localDb.UpdateProduct(Product);
-               //進版需要用一個版次外鍵做關聯list
+                _localDb.UpdateProduct(Product);                
+                int pk = LogKey(DAL.Keys.versionkey);
+                _localDb.LogBomVersion(pk, Version, Product.Ptag);
             }
         }
 
@@ -744,15 +741,15 @@ namespace MaterialRecord.ViewModel
             }
         }
 
-        private void SqlConnect()
-        {        
+        public void SqlConnect()
+        {                   
             if(_localDb.SqlConnect())
             {
                 System.Windows.MessageBox.Show("資料庫連線成功","SQL");
-            }           
+            }    
         }
 
-        private void SqlDisconnect() 
+        public void SqlDisconnect() 
         {
             _localDb.SqlDisconnect();
             System.Windows.MessageBox.Show("資料庫斷線離開", "SQL");
@@ -767,6 +764,16 @@ namespace MaterialRecord.ViewModel
         private void CalculateTotal()
         {
             Cost = Quantity * UnitPrice;
+        }
+
+        private int LogKey(DAL.Keys keys)
+        {
+            int ver;
+            ver = _localDb.GetKeyValue(keys);
+            //update value (counting) for db pk using
+            _localDb.LogKeyValue(++ver, keys);
+
+            return ver;
         }
 
 
