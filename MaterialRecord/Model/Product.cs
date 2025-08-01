@@ -13,8 +13,8 @@ namespace MaterialRecord.Model
         public string ProductName { get; set; }
 
         public string ProductNumber { get; set; }
-      
-        private string _productDescription = string.Empty;
+
+        private string _productDescription;
         public string ProductDescription
         {
             get { return _productDescription; }
@@ -24,8 +24,8 @@ namespace MaterialRecord.Model
                 RaisePropertyChanged(nameof(ProductDescription));
             }
         }
-     
-        private string _productIcon = string.Empty;   //Icon real time updating
+
+        private string _productIcon;   //Icon real time updating
         public string ProductIcon
         {
             get { return _productIcon; }
@@ -47,7 +47,7 @@ namespace MaterialRecord.Model
             }
         }
 
-        private string _productPicture = string.Empty;     //picture real time updating
+        private string _productPicture;     //picture real time updating
         public string ProductPicture
         {
             get { return _productPicture; }

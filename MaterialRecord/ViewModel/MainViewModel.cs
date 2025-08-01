@@ -345,6 +345,7 @@ namespace MaterialRecord.ViewModel
 
         public static MainViewModel ViewModelData = new MainViewModel();
 
+
         private ObservableDictionary<int, Product> pList = new ObservableDictionary<int, Product>();
         public ObservableDictionary<int, Product> PList
         {
@@ -386,20 +387,81 @@ namespace MaterialRecord.ViewModel
 
         public async Task SqlTest()
         {
-           await _localDb.QueryMaterial();
+            await _localDb.QueryProduct();
+            
+            List<string> items = new List<string>();
+
+            if(_localDb.Products.Count > 0)
+            {
+                items.Clear();
+                PList.Clear();
+                MainWindow.Instance.MenuItems.Items.Clear();              
+                for (int i = 0; i < _localDb.Products.Count; i++)
+                {
+                    KeyValuePair<int, Product> kvp = _localDb.Products.ElementAt(i);
+                    PList.Add(kvp);
+                }
+                SelectedIndex = -1;
+
+                KeyValuePair<int, Product> def = _localDb.Products.ElementAt(0);
+                items.Add(def.Value.ProductName);
+                for(int i=1;i < _localDb.Products.Count;i++)
+                {
+                    bool exist = false;
+                    for(int j=0;j < items.Count;j++)
+                    {
+                        if(_localDb.Products.ElementAt(i).Value.ProductName.CompareTo(items[j]) == 0)
+                        {
+                            exist = true;
+                            break;
+                        }
+                    }
+                    if(!exist)
+                    {
+                        items.Add(_localDb.Products.ElementAt(i).Value.ProductName);
+                    }
+                }
+                foreach(string header in items)
+                {           
+                    var style = MainWindow.Instance.FindResource("menuit2");
+                    System.Windows.Controls.MenuItem item = new System.Windows.Controls.MenuItem();
+                    item.Header = header;
+                    item.Style = style as Style;
+                    MainWindow.Instance.MenuItems.Items.Add(item);
+                    item.Click += Item_Click;
+                }              
+            }
+        }
+
+        private void Item_Click(object sender, RoutedEventArgs e)
+        {
+            var item = sender as System.Windows.Controls.MenuItem;
+            string header = item.Header as string;
+            PList.Clear();
+            foreach(KeyValuePair<int, Product> key in _localDb.Products)
+            {
+                if (key.Value.ProductName.CompareTo(header) == 0)
+                    PList.Add(key);
+            }
         }
 
         public async Task SqlTest1()
         {
-            await _localDb.QueryProduct();
+           
+            await _localDb.QueryMaterial();
         }
 
 
         private void NewProductWindow()
         {         
             Product product = new Product();
+            
             product.Version.Version = 1;
             product.Version.Note = string.Empty;
+            product.ProductDescription = string.Empty;
+            product.ProductIcon = string.Empty;
+            product.ProductPicture = string.Empty;
+            product.ProductPrice = 0;
             product.Versions.Add(product.Version);
          
             AddProductWin win = new AddProductWin(product);
@@ -407,13 +469,13 @@ namespace MaterialRecord.ViewModel
           
             var result = win.ShowDialog();
             if (result.Value)
-            {                                       
+            {
                 //added a new tag_id number
                 product.Ptag = LogKey(DAL.Keys.productkey); //tag_id of product as pk
                 PList.Add(product.Ptag, product);
                 _localDb.AddProduct(product);
                 int key = LogKey(DAL.Keys.versionkey);
-                _localDb.LogBomVersion(key, product.Version.Version, product.Ptag);
+                _localDb.LogBomVersion(key, product.Version, product.Ptag);
             }       
         }
 
@@ -434,10 +496,9 @@ namespace MaterialRecord.ViewModel
             if(result.Value)
             {             
                 Product.ProductPicture = PicturePath;
-                //---> 勿增加這行會造成database version error  Product.Version.Version = Product.Versions.ElementAt(ComBoxIndex).Version;
-                Version = Product.Versions.ElementAt(ComBoxIndex).Version;           
+                if(Product.Versions.Count > 0)
+                    Version = Product.Versions.ElementAt(Product.Versions.Count-1).Version;           
                 _localDb.UpdateProduct(Product);
-                //進版需要用一個版次外鍵做關聯list
             }
         }
 
@@ -713,7 +774,7 @@ namespace MaterialRecord.ViewModel
                 ComBoxIndex = Version - 1;  //To change combox move last version 
                 _localDb.UpdateProduct(Product);                
                 int pk = LogKey(DAL.Keys.versionkey);
-                _localDb.LogBomVersion(pk, Version, Product.Ptag);
+                _localDb.LogBomVersion(pk, Product.Version, Product.Ptag);
             }
         }
 
@@ -777,12 +838,10 @@ namespace MaterialRecord.ViewModel
         }
 
 
-
-
         public MainViewModel() 
         {
             _localDb = new LocalDb();
-
+        
         }
     }
 

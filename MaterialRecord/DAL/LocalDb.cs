@@ -99,11 +99,11 @@ namespace MaterialRecord.DAL
             return result;
         }
 
-        public int LogBomVersion(int id,int ver,int ptag)
+        public int LogBomVersion(int id, BomVersion ver,int ptag)
         {
             int result;
             string sqlcmd;
-            sqlcmd = string.Format("insert into logversion values({0}, {1}, {2})",id,ver,ptag);
+            sqlcmd = string.Format("insert into logversion values({0}, {1}, '{2}', {3})",id,ver.Version,ver.Note,ptag);
             result= _sql.Insert(sqlcmd);
 
             return result;
@@ -120,13 +120,16 @@ namespace MaterialRecord.DAL
 
         public async Task QueryProduct()
         {
-            string sqlcmd;
-            sqlcmd = "select * from product";
-            await _sql.QueryProduct(sqlcmd, Products);
-          
-            //int a = Products.ElementAt(0).Key;
+            await _sql.QueryProduct(Products);
         }
 
+    }
+
+    public class VersionTab
+    {
+        public int TagId { get; set; }
+        public int Version { get; set; }
+        public string Note { get; set; }
     }
 
     public class ProductTab
@@ -307,29 +310,70 @@ namespace MaterialRecord.DAL
             }         
         }
 
-        public async Task QueryProduct(string sqlcmd, Dictionary<int, Product>prods)
+        public async Task QueryProduct(Dictionary<int, Product> prods)
         {
             try
             {
+                List<VersionTab> vertab = new List<VersionTab>();
+                
                 await _connection.OpenAsync();
-                MySqlCommand cmd = new MySqlCommand(sqlcmd,_connection);
-                var reader = await cmd.ExecuteReaderAsync();
 
-                while(await reader.ReadAsync())
+                using(var cmd = _connection.CreateCommand())
                 {
-                    int key;
-                    Product product = new Product();
-                    key = reader.GetInt32(0);
-                    product.ProductName = reader.GetString(1);
-                    product.ProductNumber = reader.GetString(2);
-                    product.ProductDescription = reader.GetString(3);
-                    product.ProductIcon = reader.GetString(4);
-                    product.ProductPrice = (double)reader.GetValue(5);
-                    product.ProductPicture = reader.GetString(6);
-                    product.Version.Version = reader.GetInt32(7);                  
-                    product.Version.Note = reader.GetString(8);
-                    prods.Add(key, product);
+                    cmd.CommandText = "select * from logversion order by vtag asc;";
+                    using(var reader = await cmd.ExecuteReaderAsync())
+                    {
+                        while(await reader.ReadAsync())
+                        {
+                            VersionTab ver = new VersionTab();
+                            ver.TagId = reader.GetInt32(3);
+                            ver.Note = reader.GetString(2);
+                            ver.Version = reader.GetInt32(1);
+                            vertab.Add(ver);    
+                        }
+                    }
+                }   
+          
+                using (var cmd = _connection.CreateCommand())
+                {
+                    cmd.CommandText = "select * from product;";
+                    using (var reader = await cmd.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        { 
+                            Product product = new Product();                         
+                            product.Ptag = reader.GetInt32(0);
+                            product.ProductName = reader.GetString(1);
+                            product.ProductNumber = reader.GetString(2);
+                            product.ProductDescription = reader.GetString(3);
+                            product.ProductIcon = reader.GetString(4);
+                            product.ProductPrice = (double)reader.GetValue(5);
+                            product.ProductPicture = reader.GetString(6);
+                            product.Version.Version = reader.GetInt32(7);
+                            product.Version.Note = reader.GetString(8);
+                            prods.Add(product.Ptag, product);
+                        }
+                    }
                 }
+            
+                for(int i = 0;i < prods.Count;i++)
+                {
+                    for(int j = 0;j < vertab.Count;j++ )
+                    {
+                        if(prods.ElementAt(i).Key == vertab[j].TagId)
+                        {
+                            Product p = prods.ElementAt(i).Value as Product;
+                            if(p != null) 
+                            { 
+                                BomVersion version = new BomVersion();
+                                version.Version = vertab[j].Version;
+                                version.Note = vertab[j].Note;
+                                p.Versions.Add(version);
+                            }
+                        }
+                    }
+                }
+                vertab.Clear();    
             }
             catch (SqlException e)
             {
@@ -344,8 +388,6 @@ namespace MaterialRecord.DAL
                 _connection?.Close();
             }
         }
-
-
 
     }
 }

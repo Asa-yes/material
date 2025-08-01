@@ -45,7 +45,7 @@
                    />
         <TextBlock Grid.Row="0"
                    Grid.Column="1"
-                   Text="{Binding Path=Product.ProductName, NotifyOnTargetUpdated=True}"
+                   Text="{Binding Path=Product.ProductName}"
                    FontSize="16"
                    FontFamily="Microsoft JhengHei"
                    VerticalAlignment="Center"
@@ -62,7 +62,7 @@
                    />
         <TextBlock Grid.Row="1"
                    Grid.Column="1"
-                   Text="{Binding Path=Product.ProductNumber, NotifyOnTargetUpdated=True}"
+                   Text="{Binding Path=Product.ProductNumber}"
                    FontSize="16"
                    FontFamily="Microsoft JhengHei"
                    VerticalAlignment="Center"
@@ -164,9 +164,10 @@
                   Margin="5" 
                   DisplayMemberPath="Version"
                   SelectedValuePath="Version"
-                  ItemsSource="{Binding Path=Product.Versions, Mode=TwoWay, NotifyOnTargetUpdated=True}"
+                  ItemsSource="{Binding Path=Product.Versions}"
                   Name="ComBoxVersion"
-                  SelectedIndex="{Binding Path=ComBoxIndex}"
+                  SelectedIndex="{Binding Path=ComBoxIndex, Mode=TwoWay,NotifyOnTargetUpdated=True}"
+                  SelectionChanged="ComBoxVersion_SelectionChanged"
                   />
         <TextBlock Grid.Row="8"
                    Grid.Column="0"

@@ -18,6 +18,7 @@ using MaterialRecord.ViewModel;
 using System.Collections;
 using MaterialRecord.Model;
 using MaterialRecord.Lib;
+using System.Windows.Forms;
 
 
 namespace MaterialRecord
@@ -31,7 +32,7 @@ namespace MaterialRecord
         {
             InitializeComponent();            
             Instance = this;
-
+          
             DataContext = MainViewModel.ViewModelData;         
         }
 
@@ -65,11 +66,12 @@ namespace MaterialRecord
             var p = DataContext as MainViewModel;
             if(p != null)
             {
-                var v = sender as DataGrid;
+                var v = sender as System.Windows.Controls.DataGrid;
                 p.Material = (Material)v.SelectedItem;
                 p.ObjItem = v;
             }            
         }
+
 
     }
 

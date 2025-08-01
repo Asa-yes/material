@@ -82,7 +82,7 @@ namespace MaterialRecord.Resource
             {               
                 bool keyflag = false;
                 int key = p.Ptag;
-                foreach (var k in p.PList.Keys)
+                foreach(var k in p.PList.Keys)
                 {
                     if(key == k)
                     {
@@ -100,7 +100,7 @@ namespace MaterialRecord.Resource
                 if (p.PList[key].Versions.Count > 1)    //version of BOM more then 1
                     p.DeleteVersion = "1 ~ " + p.PList[key].Versions[p.PList[key].Versions.Count - 1].Version.ToString();
                 else
-                    p.DeleteVersion = "1";
+                    p.DeleteVersion = "1";               
             }
         }
 

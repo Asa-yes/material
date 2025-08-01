@@ -63,6 +63,7 @@
                         <MenuItem Style="{StaticResource menuit2}"
                                   Header="Products"  
                                   Command="{Binding Path=SqlTest1Cmd}"
+                                  Name="MenuItems"
                                   />
                     </MenuItem>
                 </MenuItem>

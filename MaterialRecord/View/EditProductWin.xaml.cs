@@ -38,8 +38,8 @@ namespace MaterialRecord.View
             var p = DataContext as MainViewModel;
             if(p != null) 
             {             
-                int key = p.Ptag;
-                ComBoxVersion.SelectedValue = p.PList[key].Versions.ElementAt(p.PList[key].Versions.Count - 1).Version.ToString();//last version
+                int key = p.Ptag;            
+                ComBoxVersion.SelectedValue = p.PList[key].Versions.ElementAt(p.PList[key].Versions.Count - 1).Version.ToString();//last version              
             }
         }
 
@@ -61,6 +61,16 @@ namespace MaterialRecord.View
                     var item = p.EditMaterial.ObjItem as System.Windows.Controls.ListBox;
                     item.IsEnabled = true;
                 }
+            }
+        }
+
+        private void ComBoxVersion_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var p = DataContext as MainViewModel;
+            if(p != null) 
+            {
+                if(ComBoxVersion.SelectedIndex != -1)
+                    p.Notes = p.Product.Versions[ComBoxVersion.SelectedIndex].Note;
             }
         }
     }
