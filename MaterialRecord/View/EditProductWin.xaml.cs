@@ -39,7 +39,7 @@ namespace MaterialRecord.View
             if(p != null) 
             {             
                 int key = p.Ptag;            
-                ComBoxVersion.SelectedValue = p.PList[key].Versions.ElementAt(p.PList[key].Versions.Count - 1).Version.ToString();//last version              
+                ComBoxVersion.SelectedValue = p.PList[key].Versions.ElementAt(p.PList[key].Versions.Count - 1).Version.ToString();//last version
             }
         }
 
@@ -70,7 +70,10 @@ namespace MaterialRecord.View
             if(p != null) 
             {
                 if(ComBoxVersion.SelectedIndex != -1)
+                {
                     p.Notes = p.Product.Versions[ComBoxVersion.SelectedIndex].Note;
+                    p.Version = int.Parse(ComBoxVersion.SelectedValue.ToString());
+                }                    
             }
         }
     }

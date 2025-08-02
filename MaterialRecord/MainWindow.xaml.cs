@@ -67,11 +67,10 @@ namespace MaterialRecord
             if(p != null)
             {
                 var v = sender as System.Windows.Controls.DataGrid;
-                p.Material = (Material)v.SelectedItem;
+                p.Material = (Material)v.SelectedItem;         
                 p.ObjItem = v;
-            }            
+            }          
         }
-
 
     }
 

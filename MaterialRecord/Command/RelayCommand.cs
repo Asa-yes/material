@@ -146,6 +146,51 @@ namespace MaterialRecord.Command
         }
     }
 
+    public class AsyncRelayCommand<T> : AsyncCommandBase
+    {
+        private readonly Func<T, Task> _execute;
+        private readonly Func<bool> _canExecute;
+        private bool _isExecuting;
+
+        public AsyncRelayCommand(Func<T, Task> execute)
+        {
+            _execute = execute;
+        }
+
+        public AsyncRelayCommand(Func<T, Task> execute, Func<bool> canExecute)
+        {
+            _execute = execute;
+            _canExecute = canExecute;
+        }
+
+        public bool IsExecuting
+        {
+            get { return _isExecuting; }
+            private set
+            {
+                _isExecuting = value;
+                RaiseCanExecuteChanged();
+            }
+        }
+
+        public override bool CanExecute(object parameter)
+        {
+            return !IsExecuting && (_canExecute == null || _canExecute());
+        }
+
+        public override async Task ExecuteAsync(object parameter)
+        {
+            var task = _execute((T)parameter);
+            if (task != null)
+            {
+                IsExecuting = true;
+                await task;
+                IsExecuting = false;
+            }
+        }
+    }
+
+    /*
     public class AsyncRelayCommand<T> : AsyncCommandBase where T : class
     {      
         private readonly Func<T,Task> _execute;
@@ -189,5 +234,6 @@ namespace MaterialRecord.Command
             }
         }
     }
+    */
 
 }

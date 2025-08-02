@@ -87,15 +87,36 @@ namespace MaterialRecord.DAL
             return result;
         }
 
-        public int AddMaterial(Material material)
+        public int AddMaterial(int id,Material material)
         {
             int result;
             string sqlcmd,values;
-            sqlcmd = "insert into material(partname,partnumber,quantity,material_description,unit,unit_price,cost,version,mtag) ";
-            values = string.Format("values('{0}','{1}',{2},'{3}','{4}',{5},{6},{7},{8})",
-                                   material.PartName,material.PartNumber,material.Quantity,material.MaterialDescription,material.Unit,material.UnitPrice,material.Cost,material.Version,material.Mtag);
+            sqlcmd = "insert into material(id,partname,partnumber,quantity,material_description,unit,unit_price,cost,version,mtag) ";
+            values = string.Format("values({0},'{1}','{2}',{3},'{4}','{5}',{6},{7},{8},{9})",
+                                   id,material.PartName,material.PartNumber,material.Quantity,material.MaterialDescription,material.Unit,
+                                   material.UnitPrice,material.Cost,material.Version,material.Mtag);
             sqlcmd += values;        
             result = _sql.Insert(sqlcmd);
+            return result;
+        }
+
+        public int UpdateMaterial(int key,Material material)
+        {
+            int result;
+            string sqlcmd = string.Format("update material set partname = '{0}', partnumber = '{1}', quantity = {2}, material_description = '{3}', " +
+                                          "unit = '{4}', unit_price = {5}, cost = {6}, version = {7}, mtag = {8} where id = {9};",
+                                          material.PartName,material.PartNumber,material.Quantity,material.MaterialDescription,
+                                          material.Unit,material.UnitPrice,material.Cost,material.Version,material.Mtag,key);                     
+            result = _sql.Update(sqlcmd);
+            return result;
+        }
+
+        public int DeleteMaterial(int key)
+        {
+            int result;
+            string sqlcmd = string.Format("delete from material where id = {0};",key);
+            result= _sql.Delete(sqlcmd);
+
             return result;
         }
 
@@ -109,17 +130,15 @@ namespace MaterialRecord.DAL
             return result;
         }
 
-        public async Task QueryMaterial()
+        public async Task QueryMaterial(int id,int version)
         {
-            string sqlcmd;
-            sqlcmd = "select * from material";
-            await _sql.QueryMaterial(sqlcmd, Materials);
-
-            //int a = Materials.ElementAt(0).Key;
+            Materials.Clear();
+            await _sql.QueryMaterial(id,version, Materials);
         }
 
         public async Task QueryProduct()
         {
+            Products.Clear();
             await _sql.QueryProduct(Products);
         }
 
@@ -237,6 +256,32 @@ namespace MaterialRecord.DAL
             return result;
         }
 
+        public int Delete(string sqlcmd)
+        {
+            int result = 0;
+            try
+            {
+                _connection.Open();
+
+                MySqlCommand cmd = new MySqlCommand(sqlcmd, _connection);
+                result = cmd.ExecuteNonQuery();
+            }
+            catch (SqlException e)
+            {
+                execptionMsg = e.Message;
+            }
+            catch (Exception e)
+            {
+                execptionMsg = e.Message;
+            }
+            finally
+            {
+                _connection?.Close();
+            }
+
+            return result;
+        }
+
         public void ReadKey(string sqlcmd,out int key,Keys keys) 
         {           
             key = 0;
@@ -271,30 +316,39 @@ namespace MaterialRecord.DAL
             }       
         }
 
-        public async Task QueryMaterial(string sqlcmd, Dictionary<int, Material>mats)
+        public async Task QueryMaterial(int id,int version,Dictionary<int, Material>mats)
         {         
             try
             {
                 await _connection.OpenAsync();
-                MySqlCommand cmd = new MySqlCommand(sqlcmd,_connection);
-                var reader = await cmd.ExecuteReaderAsync();
 
-                while(await reader.ReadAsync())
+                string sqlcmd = string.Format("select t2.id, t2.partname, t2.partnumber, t2.quantity, t2.material_description, t2.unit, t2.unit_price, t2.cost, t2.version, t2.mtag " +
+                                              "from product as t1 " +
+                                              "inner join material as t2 on t1.tag_id = t2.mtag " +
+                                              "where t2.version = {0} and t2.mtag = {1};",version,id);
+        
+                using (var cmd = _connection.CreateCommand())
                 {
-                    int key;
-                    Material material = new Material();
-                    key = reader.GetInt32(0);
-                    material.PartName = reader.GetString(1);
-                    material.PartNumber = reader.GetString(2);
-                    material.Quantity = reader.GetInt32(3);
-                    material.MaterialDescription = reader.GetString(4);
-                    material.Unit = reader.GetString(5);
-                    material.UnitPrice = (double)reader.GetValue(6);
-                    material.Cost = (double)reader.GetValue(7);
-                    material.Version = reader.GetInt32(8);
-                    material.Mtag = reader.GetInt32(9);
-                    mats.Add(key, material);
-                }               
+                    cmd.CommandText = sqlcmd;
+                    using(var reader = await cmd.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            Material material = new Material();
+                            material.Id = reader.GetInt32(0);
+                            material.PartName = reader.GetString(1);
+                            material.PartNumber = reader.GetString(2);
+                            material.Quantity = reader.GetInt32(3);
+                            material.MaterialDescription = reader.GetString(4);
+                            material.Unit = reader.GetString(5);
+                            material.UnitPrice = (double)reader.GetValue(6);
+                            material.Cost = (double)reader.GetValue(7);
+                            material.Version = reader.GetInt32(8);
+                            material.Mtag = reader.GetInt32(9);
+                            mats.Add(material.Id, material);
+                        }
+                    }
+                }           
             }
             catch(SqlException e)
             {
@@ -362,7 +416,7 @@ namespace MaterialRecord.DAL
                     {
                         if(prods.ElementAt(i).Key == vertab[j].TagId)
                         {
-                            Product p = prods.ElementAt(i).Value as Product;
+                            Product p = prods.ElementAt(i).Value;
                             if(p != null) 
                             { 
                                 BomVersion version = new BomVersion();
@@ -388,6 +442,5 @@ namespace MaterialRecord.DAL
                 _connection?.Close();
             }
         }
-
     }
 }

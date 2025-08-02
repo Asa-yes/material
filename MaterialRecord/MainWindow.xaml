@@ -58,11 +58,10 @@
                               >
                         <MenuItem Style="{StaticResource menuit2}"
                                   Header="ALL"                           
-                                  Command="{Binding Path=SqlTestCmd}"
+                                  Command="{Binding Path=SqlQueryProductCmd}"
                                   />
                         <MenuItem Style="{StaticResource menuit2}"
                                   Header="Products"  
-                                  Command="{Binding Path=SqlTest1Cmd}"
                                   Name="MenuItems"
                                   />
                     </MenuItem>
@@ -204,8 +203,7 @@
                           AutoGenerateColumns="False"
                           ItemsSource="{Binding Path=Materials}"
                           SelectionChanged="DataGrid_SelectionChanged"                                          
-                          SelectedIndex="{Binding Path=MaterialIndex}"                                                                                                  
-                          
+                          SelectedIndex="{Binding Path=MaterialIndex}"                          
                           >
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="名稱"

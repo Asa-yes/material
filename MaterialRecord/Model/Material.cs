@@ -25,6 +25,8 @@ namespace MaterialRecord.Model
         public int Version { get; set; }
 
         public int Mtag { get; set; }
+
+        public int Id { get; set; }
     }
 
     public enum Units : int 
