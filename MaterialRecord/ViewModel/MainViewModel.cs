@@ -545,9 +545,13 @@ namespace MaterialRecord.ViewModel
                 MessageBoxResult result2 = System.Windows.MessageBox.Show(s1,"Delete Product",MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if(result2 == MessageBoxResult.Yes)     //delete product and clear relational
                 {
-                    PList.Remove(key);
-                    PicturePath = string.Empty;
-                    Version = 0;
+                    if(_localDb.DeleteProduct(key) != 0)
+                    {
+                        PList.Remove(key);
+                        PicturePath = string.Empty;
+                        Version = 0;
+                    }
+
                 }
             }
         }

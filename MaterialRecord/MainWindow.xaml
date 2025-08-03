@@ -51,14 +51,14 @@
                               />
                     <MenuItem Style="{StaticResource menuit2}"
                               Header="刪除" 
-                              Command="{Binding DeleteProductCmd}"
+                              Command="{Binding Path=DeleteProductCmd}"                            
                               />
                     <MenuItem Style="{StaticResource menuit2}"
                               Header="清單"                                 
                               >
                         <MenuItem Style="{StaticResource menuit2}"
                                   Header="ALL"                           
-                                  Command="{Binding Path=SqlQueryProductCmd}"
+                                  Command="{Binding Path=SqlQueryProductCmd}"                                                                                              
                                   />
                         <MenuItem Style="{StaticResource menuit2}"
                                   Header="Products"  

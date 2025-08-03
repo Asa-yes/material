@@ -40,7 +40,7 @@ namespace MaterialRecord
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            MainViewModel.ViewModelData.SqlConnect();
+            MainViewModel.ViewModelData.SqlConnect();    
         }
 
         private void NewMaterialItem_Click(object sender, RoutedEventArgs e)

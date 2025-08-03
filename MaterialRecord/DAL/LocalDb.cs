@@ -120,6 +120,25 @@ namespace MaterialRecord.DAL
             return result;
         }
 
+        public int DeleteProduct(int key)
+        {
+            int result;
+            string sqlcmd = string.Format("delete from material where mtag = {0};", key);
+            result = _sql.Delete(sqlcmd);
+            if(result != 0)
+            {
+                sqlcmd = string.Format("delete from logversion where vtag = {0};", key);
+                result = _sql.Delete(sqlcmd);
+                if(result != 0)
+                {
+                    sqlcmd = string.Format("delete from product where tag_id = {0};", key);
+                    result = _sql.Delete(sqlcmd);
+                }
+            }
+
+            return result;
+        }
+
         public int LogBomVersion(int id, BomVersion ver,int ptag)
         {
             int result;
@@ -149,19 +168,6 @@ namespace MaterialRecord.DAL
         public int TagId { get; set; }
         public int Version { get; set; }
         public string Note { get; set; }
-    }
-
-    public class ProductTab
-    {
-        public int Pid { get; set; }
-        public Dictionary<int, MaterialTab> VersionList { get; set; } = new Dictionary<int, MaterialTab>();
-    }
-
-    public class MaterialTab
-    {
-        public int ProductId { get; set; }
-        public int BomVersionId { get; set; }
-        public List<Material> MaterialList { get; set; } = new List<Material>();
     }
 
     public enum Keys : int

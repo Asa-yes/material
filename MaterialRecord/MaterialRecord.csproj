@@ -166,12 +166,11 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
   <ItemGroup>
-    <Resource Include="Icon\w.png" />
+    <Resource Include="Picture\reflash.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Picture\pic1.jpg" />
+    <Resource Include="Icon\w.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

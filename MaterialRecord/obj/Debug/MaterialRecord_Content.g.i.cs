@@ -8,6 +8,6 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("picture/pic1.jpg")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("picture/reflash.png")]
 
 

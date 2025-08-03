@@ -36,8 +36,8 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <Image x:Name="image"
-                                   Grid.Column="0"
-                                   Source="{Binding Path=Icon, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                                   Grid.Column="0"                                   
+                                   Source="{Binding Path=Icon, RelativeSource={RelativeSource Mode=TemplatedParent}}"                              
                                    Margin="{TemplateBinding Padding}"
                                    Stretch="Uniform"
                                    Visibility="Hidden"
