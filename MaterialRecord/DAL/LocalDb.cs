@@ -181,8 +181,7 @@ namespace MaterialRecord.DAL
     {
         private MySqlConnection _connection = null;
         private string execptionMsg = string.Empty;
-
-        
+      
         public bool Connect()
         {        
             MySqlConnectionStringBuilder connectInfo = new MySqlConnectionStringBuilder();

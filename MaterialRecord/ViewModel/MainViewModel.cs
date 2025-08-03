@@ -398,6 +398,12 @@ namespace MaterialRecord.ViewModel
 
         public async Task SqlQueryProduct()
         {
+            if(EditMaterial.IsChecked)
+            {
+                System.Windows.MessageBox.Show("Can't load in editing.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             await _localDb.QueryProduct();
             
             List<string> items = new List<string>();
@@ -443,11 +449,17 @@ namespace MaterialRecord.ViewModel
                 }              
             }
             //it can edit material
-            EditMaterial.IsEnableEdit(true);
+            //EditMaterial.IsEnableEdit(true);
         }
 
         private void Item_Click(object sender, RoutedEventArgs e)
         {
+            if(EditMaterial.IsChecked)
+            {
+                System.Windows.MessageBox.Show("Can't load in editing.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             var item = sender as System.Windows.Controls.MenuItem;
             string header = item.Header as string;
             PList.Clear();
@@ -457,9 +469,8 @@ namespace MaterialRecord.ViewModel
                     PList.Add(key);
             }
             //it can edit material
-            EditMaterial.IsEnableEdit(true);
+            //EditMaterial.IsEnableEdit(true);
         }
-
 
         private void NewProductWindow()
         {         
@@ -530,6 +541,12 @@ namespace MaterialRecord.ViewModel
             if(SelectedIndex == -1)
                 return;
 
+            if(EditMaterial.IsChecked)
+            {
+                System.Windows.MessageBox.Show("Can't delete in editing.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             int key;
             KeyValuePair<int,Product> kvp = PList.ElementAt(SelectedIndex);
             key = kvp.Key;
@@ -541,17 +558,22 @@ namespace MaterialRecord.ViewModel
             var result1 = win.ShowDialog();
             if(result1.Value)
             {
-                string s1 = "Delete Product : " + Product.ProductName;
+                string s1 = string.Format("Delete {0} with product number is {1}.",Product.ProductName,Product.ProductNumber);
                 MessageBoxResult result2 = System.Windows.MessageBox.Show(s1,"Delete Product",MessageBoxButton.YesNo, MessageBoxImage.Question);
                 if(result2 == MessageBoxResult.Yes)     //delete product and clear relational
                 {
                     if(_localDb.DeleteProduct(key) != 0)
                     {
                         PList.Remove(key);
-                        PicturePath = string.Empty;
+                        PicturePath = string.Empty;                       
+                        Notes = string.Empty;
                         Version = 0;
+                        if(Materials.Count > 0)
+                        {
+                            if(Materials.ElementAt(0).Mtag == key)
+                                Materials.Clear();
+                        }
                     }
-
                 }
             }
         }
