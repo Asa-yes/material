@@ -169,8 +169,5 @@
   <ItemGroup>
     <Resource Include="Picture\reflash.png" />
   </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Icon\w.png" />
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

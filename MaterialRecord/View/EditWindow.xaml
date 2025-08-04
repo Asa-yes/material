@@ -16,6 +16,7 @@
         Width="440" 
         x:Name="editwin"
         >
+    
     <Window.DataContext>
         <vm:MainViewModel/>
     </Window.DataContext>

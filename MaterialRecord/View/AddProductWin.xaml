@@ -14,9 +14,11 @@
         Height="300" 
         Width="350"        
         >
+    
     <Window.DataContext>
         <dc:MainViewModel/>
     </Window.DataContext>
+    
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="5*"/>
@@ -48,7 +50,7 @@
                      FontFamily="Microsoft JhengHei"
                      VerticalAlignment="Center" 
                      Margin="0,0,10,0"
-                     Text="{Binding Path=ProductName, Mode=TwoWay,UpdateSourceTrigger=LostFocus}"
+                     Text="{Binding Path=ProductName}"
                      />
             <TextBlock Grid.Row="1"
                        Grid.Column="0"
@@ -79,8 +81,7 @@
                        FontSize="16"
                        FontFamily="Microsoft JhengHei"
                        VerticalAlignment="Center"
-                       Margin="5"
-                       Text="{Binding Path=Revision, NotifyOnTargetUpdated=True}"
+                       Margin="5"                   
                        TargetUpdated="TextBlock_TargetUpdated"
                        Name="TextBlockRevision"
                        />

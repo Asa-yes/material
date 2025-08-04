@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+
 namespace MaterialRecord.Lib
 {
     #region observable dictionary
@@ -18,7 +19,6 @@ namespace MaterialRecord.Lib
 
         public event PropertyChangedEventHandler PropertyChanged;
         public event NotifyCollectionChangedEventHandler CollectionChanged;
-
         private Dictionary<TKey, TValue> _dictionary;
 
         public ObservableDictionary()
@@ -172,7 +172,6 @@ namespace MaterialRecord.Lib
             return ((IDictionary)_dictionary).GetEnumerator();
         }
         #endregion
-
     }
     #endregion
 }

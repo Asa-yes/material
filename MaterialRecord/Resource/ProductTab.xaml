@@ -10,12 +10,14 @@
              d:DesignWidth="210"  
              x:Name="producttab"             
              >
+    
     <UserControl.DataContext>
         <dc:MainViewModel/>
     </UserControl.DataContext>
+    
     <Grid>
         <ScrollViewer>
-            <ListBox ItemsSource="{Binding PList, NotifyOnTargetUpdated=True}"                                  
+            <ListBox ItemsSource="{Binding Products, NotifyOnTargetUpdated=True}"                                  
                      SelectedIndex="{Binding Path=SelectedIndex}" 
                      SelectionChanged="ListBoxTab_SelectionChanged"
                      TargetUpdated="ListBoxTab_TargetUpdated"

@@ -14,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
+
 namespace MaterialRecord.View
 {
     /// <summary>
@@ -39,6 +40,5 @@ namespace MaterialRecord.View
         {
             return true;
         }
-
     }
 }

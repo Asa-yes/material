@@ -21,6 +21,8 @@ using MaterialRecord.Model;
 using MaterialRecord.Notify;
 using MaterialRecord.Lib;
 using MaterialRecord.DAL;
+using System.Threading;
+using System.Windows.Threading;
 
 
 namespace MaterialRecord.ViewModel
@@ -28,12 +30,11 @@ namespace MaterialRecord.ViewModel
     public class MainViewModel : NotifyPropertyChanged
     {
         #region material property 
-
         private Material _material;
         public Material Material
-        {  
+        {
             get { return _material; }
-            set 
+            set
             {
                 _material = value;
                 RaisePropertyChanged(nameof(Material));
@@ -65,8 +66,8 @@ namespace MaterialRecord.ViewModel
         private int _quantity;
         public int Quantity
         {
-            get { return _quantity; } 
-            set 
+            get { return _quantity; }
+            set
             {
                 _quantity = value;
                 RaisePropertyChanged(nameof(Quantity));
@@ -78,7 +79,7 @@ namespace MaterialRecord.ViewModel
         public string MaterialDescription
         {
             get { return _materialDescription; }
-            set 
+            set
             {
                 _materialDescription = value;
                 RaisePropertyChanged(nameof(MaterialDescription));
@@ -88,9 +89,9 @@ namespace MaterialRecord.ViewModel
         private string _unit;
         public string Unit
         {
-            get { return _unit; } 
-            set 
-            { 
+            get { return _unit; }
+            set
+            {
                 _unit = value;
                 RaisePropertyChanged(nameof(Unit));
             }
@@ -112,7 +113,7 @@ namespace MaterialRecord.ViewModel
         public double Cost
         {
             get { return _cost; }
-            set 
+            set
             {
                 _cost = value;
                 RaisePropertyChanged(nameof(Cost));
@@ -123,9 +124,10 @@ namespace MaterialRecord.ViewModel
         public int Mtag
         {
             get { return _mtag; }
-            set 
-            {       _mtag = value; 
-                    RaisePropertyChanged(nameof(Mtag));
+            set
+            {
+                _mtag = value;
+                RaisePropertyChanged(nameof(Mtag));
             }
         }
 
@@ -139,13 +141,9 @@ namespace MaterialRecord.ViewModel
                 RaisePropertyChanged(nameof(Id));
             }
         }
-
-
         #endregion
 
-
         #region product property
-
         private Product _product = new Product();
         public Product Product
         {
@@ -153,7 +151,7 @@ namespace MaterialRecord.ViewModel
             set
             {
                 _product = value;
-                RaisePropertyChanged(nameof(Product));           
+                RaisePropertyChanged(nameof(Product));
             }
         }
 
@@ -161,7 +159,7 @@ namespace MaterialRecord.ViewModel
         public string ProductName
         {
             get { return _productName; }
-            set 
+            set
             {
                 _productName = value;
                 RaisePropertyChanged(nameof(ProductName));
@@ -171,8 +169,8 @@ namespace MaterialRecord.ViewModel
         private string _productNumber;
         public string ProductNumber
         {
-            get {return _productNumber; }
-            set 
+            get { return _productNumber; }
+            set
             {
                 _productNumber = value;
                 RaisePropertyChanged(nameof(ProductNumber));
@@ -182,10 +180,10 @@ namespace MaterialRecord.ViewModel
         private int _ptag;
         public int Ptag
         {
-            get { return _ptag;  }
-            set 
+            get { return _ptag; }
+            set
             {
-                _ptag = value; 
+                _ptag = value;
                 RaisePropertyChanged(nameof(Ptag));
             }
         }
@@ -194,7 +192,7 @@ namespace MaterialRecord.ViewModel
         public BomVersion BomVersion
         {
             get { return _bomVersion; }
-            set 
+            set
             {
                 _bomVersion = value;
                 RaisePropertyChanged(nameof(BomVersion));
@@ -205,8 +203,8 @@ namespace MaterialRecord.ViewModel
         public int Version
         {
             get { return _version; }
-            set 
-            {           
+            set
+            {
                 _version = value;
                 RaisePropertyChanged(nameof(Version));
             }
@@ -216,7 +214,7 @@ namespace MaterialRecord.ViewModel
         public string Notes
         {
             get { return _notes; }
-            set 
+            set
             {
                 _notes = value;
                 RaisePropertyChanged(nameof(Notes));
@@ -235,16 +233,14 @@ namespace MaterialRecord.ViewModel
         }
         #endregion
 
-      
         #region function property
-
         private int _selectedIndex = -1;
         public int SelectedIndex
         {
             get { return _selectedIndex; }
-            set 
+            set
             {
-                _selectedIndex= value;
+                _selectedIndex = value;
                 RaisePropertyChanged(nameof(SelectedIndex));
             }
         }
@@ -264,9 +260,9 @@ namespace MaterialRecord.ViewModel
         public string PicturePath
         {
             get { return _picturePath; }
-            set 
-            { 
-                _picturePath= value;
+            set
+            {
+                _picturePath = value;
                 RaisePropertyChanged(nameof(PicturePath));
 
             }
@@ -276,40 +272,40 @@ namespace MaterialRecord.ViewModel
         public bool IsVersionUpgrade
         {
             get { return _isVersionUpgrade; }
-            set 
+            set
             {
                 _isVersionUpgrade = value;
                 RaisePropertyChanged(nameof(IsVersionUpgrade));
             }
         }
-       
+
         private int _materialIndex;
         public int MaterialIndex
         {
             get { return _materialIndex; }
             set
             {
-                _materialIndex = value; 
+                _materialIndex = value;
                 RaisePropertyChanged(nameof(MaterialIndex));
             }
         }
 
         private object _objItem;
         public object ObjItem
-        { 
-            get { return _objItem; } 
-            set 
-            {   
-                _objItem = value; 
-                RaisePropertyChanged(nameof(ObjItem)); 
+        {
+            get { return _objItem; }
+            set
+            {
+                _objItem = value;
+                RaisePropertyChanged(nameof(ObjItem));
             }
         }
 
         private EditMaterial _editMaterial = new EditMaterial();
         public EditMaterial EditMaterial
         {
-            get { return _editMaterial; }   
-            set 
+            get { return _editMaterial; }
+            set
             {
                 _editMaterial = value;
                 RaisePropertyChanged(nameof(EditMaterial));
@@ -320,7 +316,7 @@ namespace MaterialRecord.ViewModel
         public bool SearchProductNameIsChecked
         {
             get { return _searchProductNameIsChecked; }
-            set 
+            set
             {
                 _searchProductNameIsChecked = value;
                 RaisePropertyChanged(nameof(SearchProductNameIsChecked));
@@ -342,30 +338,26 @@ namespace MaterialRecord.ViewModel
         public string Search
         {
             get { return _search; }
-            set 
-            { 
-                _search = value; 
-                RaisePropertyChanged(nameof(Search)); 
+            set
+            {
+                _search = value;
+                RaisePropertyChanged(nameof(Search));
             }
         }
-
         #endregion
 
         private LocalDb _localDb;
-              
         public int CheckNewOrEdit;
-
         public static MainViewModel ViewModelData = new MainViewModel();
 
-
-        private ObservableDictionary<int, Product> pList = new ObservableDictionary<int, Product>();
-        public ObservableDictionary<int, Product> PList
+        private ObservableDictionary<int, Product> _products = new ObservableDictionary<int, Product>();
+        public ObservableDictionary<int, Product> Products
         {
-            get { return  pList; }
-            set 
-            {              
-                pList = value;
-                RaisePropertyChanged(nameof(PList));
+            get { return _products; }
+            set
+            {
+                _products = value;
+                RaisePropertyChanged(nameof(Products));
             }
         }
 
@@ -373,20 +365,19 @@ namespace MaterialRecord.ViewModel
         public ObservableCollection<Material> Materials
         {
             get { return _materials; }
-            set 
-            {                
+            set
+            {
                 _materials = value;
                 RaisePropertyChanged(nameof(Materials));
-            } 
+            }
         }
 
         #region show window cmd
         public ICommand NewProductCmd { get { return new RelayCommand(NewProductWindow, CanExe); } }
-        //public ICommand EditProductCmd { get { return new RelayCommand(EditProductWindow, CanExe); } }
         public ICommand EditProductCmd { get { return new AsyncRelayCommand(EditProductWindow, CanExe); } }
         public ICommand DeleteProductCmd { get { return new RelayCommand(DeleteProductWindow, CanExe); } }
         public ICommand EditMaterialCmd { get { return new RelayCommand(EditMaterialWindow, CanExe); } }
-        public ICommand SearchMaterialCmd { get { return new RelayCommand(SearchMaterialWindow,CanExe); } }
+        public ICommand SearchMaterialCmd { get { return new RelayCommand(SearchMaterialWindow, CanExe); } }
         public ICommand DeleteMaterialItemCmd { get { return new RelayCommand(DeleteMaterialItem, CanExe); } }
         public ICommand UpgradeBomVersionCmd { get { return new RelayCommand(UpgradeBomVersionWindow, CanExe); } }
         public ICommand IconOpenFileCmd { get { return new RelayCommand(IconOpenFileDialog, CanExe); } }
@@ -395,66 +386,82 @@ namespace MaterialRecord.ViewModel
         public ICommand SqlDisconnectCmd { get { return new RelayCommand(SqlDisconnect, CanExe); } }
         public ICommand SqlQueryProductCmd { get { return new AsyncRelayCommand(SqlQueryProduct, CanExe); } }
 
-
         public async Task SqlQueryProduct()
         {
-            if(EditMaterial.IsChecked)
+            if(EditMaterial.IsChecked)  //It can't do this behavior at editing
             {
                 System.Windows.MessageBox.Show("Can't load in editing.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-
-            await _localDb.QueryProduct();
-            
-            List<string> items = new List<string>();
-
-            if(_localDb.Products.Count > 0)
+         
+            await _localDb.QueryProduct();                  //Querying relevant product information in the db
+                        
+            if(_localDb.Products.Count > 0)                 //Have any products information in the db              
             {
+                List<string> items = new List<string>();    //Use for different products 
+                
                 items.Clear();
-                PList.Clear();
-                MainWindow.Instance.MenuItems.Items.Clear();              
+                Products.Clear();
+                MainWindow.Instance.MenuItems.Items.Clear();
+
                 for (int i = 0; i < _localDb.Products.Count; i++)
                 {
                     KeyValuePair<int, Product> kvp = _localDb.Products.ElementAt(i);
-                    PList.Add(kvp);
+                    Products.Add(kvp);
+                    //WinForms.Application.DoEvents();
+                    DoEvents();
                 }
                 SelectedIndex = -1;
 
-                KeyValuePair<int, Product> def = _localDb.Products.ElementAt(0);
-                items.Add(def.Value.ProductName);
-                for(int i=1;i < _localDb.Products.Count;i++)
+                KeyValuePair<int, Product> first = _localDb.Products.ElementAt(0);
+                items.Add(first.Value.ProductName);
+                for (int i = 1; i < _localDb.Products.Count; i++)
                 {
                     bool exist = false;
-                    for(int j=0;j < items.Count;j++)
+                    for (int j = 0; j < items.Count; j++)
                     {
-                        if(_localDb.Products.ElementAt(i).Value.ProductName.CompareTo(items[j]) == 0)
+                        if (_localDb.Products.ElementAt(i).Value.ProductName.CompareTo(items[j]) == 0)
                         {
                             exist = true;
                             break;
                         }
                     }
-                    if(!exist)
+                    if (!exist)
                     {
                         items.Add(_localDb.Products.ElementAt(i).Value.ProductName);
                     }
                 }
-                foreach(string header in items)
-                {           
-                    var style = MainWindow.Instance.FindResource("menuit2");
+                foreach (string header in items)
+                {
                     System.Windows.Controls.MenuItem item = new System.Windows.Controls.MenuItem();
                     item.Header = header;
-                    item.Style = style as Style;
+                    item.Style = MainWindow.Instance.FindResource("menuit2") as Style;
                     MainWindow.Instance.MenuItems.Items.Add(item);
                     item.Click += Item_Click;
-                }              
+                }
             }
             //it can edit material
             //EditMaterial.IsEnableEdit(true);
         }
 
+        public void DoEvents()
+        {
+            DispatcherFrame frame = new DispatcherFrame();
+            Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.Background,
+                                                     new DispatcherOperationCallback(ExitFrames), frame);
+            Dispatcher.PushFrame(frame);
+        }
+
+        public object ExitFrames(object frame)
+        {
+            ((DispatcherFrame)frame).Continue = false;
+
+            return null;
+        }
+
         private void Item_Click(object sender, RoutedEventArgs e)
         {
-            if(EditMaterial.IsChecked)
+            if (EditMaterial.IsChecked)
             {
                 System.Windows.MessageBox.Show("Can't load in editing.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
@@ -462,20 +469,21 @@ namespace MaterialRecord.ViewModel
 
             var item = sender as System.Windows.Controls.MenuItem;
             string header = item.Header as string;
-            PList.Clear();
-            foreach(KeyValuePair<int, Product> key in _localDb.Products)
+
+            Products.Clear();
+            foreach (KeyValuePair<int, Product> key in _localDb.Products)
             {
-                if (key.Value.ProductName.CompareTo(header) == 0)
-                    PList.Add(key);
+                if (key.Value.ProductName.CompareTo(header) == 0)   //To filter the same product name but different product number
+                    Products.Add(key);
             }
             //it can edit material
             //EditMaterial.IsEnableEdit(true);
         }
 
         private void NewProductWindow()
-        {         
+        {
             Product product = new Product();
-            
+
             product.Version.Version = 1;
             product.Version.Note = string.Empty;
             product.ProductDescription = string.Empty;
@@ -483,94 +491,89 @@ namespace MaterialRecord.ViewModel
             product.ProductPicture = string.Empty;
             product.ProductPrice = 0;
             product.Versions.Add(product.Version);
-         
+
             AddProductWin win = new AddProductWin(product);
-            win.Owner = MainWindow.Instance;  //get -> this of MainWindow   
-          
+            win.Owner = MainWindow.Instance;                //get -> this of MainWindow   
+
             var result = win.ShowDialog();
             if (result.Value)
             {
-                //added a new tag_id number
-                product.Ptag = LogKey(DAL.Keys.productkey); //tag_id of product as pk
-                
-                if(_localDb.AddProduct(product) == 1)
-                    PList.Add(product.Ptag, product);
+                product.Ptag = LogKey(DAL.Keys.productkey); //Added a new tag id number which is pk of product
+
+                if (_localDb.AddProduct(product) == 1)      //The product information store to db
+                    Products.Add(product.Ptag, product);
 
                 int key = LogKey(DAL.Keys.versionkey);
-                _localDb.LogBomVersion(key, product.Version, product.Ptag);
-            }       
+                _localDb.LogBomVersion(key, product.Version, product.Ptag);      //The product of bom version  store to db
+            }
         }
 
         private async Task EditProductWindow()
         {
-            if(SelectedIndex == -1)   //Not select for listboxitem of product 
-                return;
-  
-            int key;     
-            KeyValuePair<int, Product> kvp = PList.ElementAt(SelectedIndex);
-            key = kvp.Key;
+            if (SelectedIndex == -1) return;                 //Not select for listboxitem of product 
+
+            KeyValuePair<int, Product> kvp = Products.ElementAt(SelectedIndex);
             Product = kvp.Value;
-            
+
             var win = new EditProductWin();
             win.Owner = MainWindow.Instance;
 
             var result = win.ShowDialog();
-            if(result.Value)
-            {             
-                Product.ProductPicture = PicturePath;               
+            if (result.Value)
+            {
+                Product.ProductPicture = PicturePath;
                 _localDb.UpdateProduct(Product);
-                int ver = Version;
-                //Query material if want edit material
-                if(EditMaterial.IsChecked)
-                {                   
-                    await _localDb.QueryMaterial(Product.Ptag,ver);
-                    Materials.Clear();
-                    if(_localDb.Materials.Count > 0)
+
+                if (EditMaterial.IsChecked)                  //Query material if want edit material
+                {
+                    await _localDb.QueryMaterial(Product.Ptag, Version);
+
+                    Materials.Clear();                      //Clear material information in datagrid
+                    if (_localDb.Materials.Count > 0)
                     {
-                        foreach(KeyValuePair<int,Material> m in _localDb.Materials)
+                        foreach (KeyValuePair<int, Material> m in _localDb.Materials)
                         {
                             Materials.Add(m.Value);
                         }
-                    }                   
+                    }
                 }
             }
         }
 
         private void DeleteProductWindow()
         {
-            if(SelectedIndex == -1)
-                return;
+            if (SelectedIndex == -1) return;
 
-            if(EditMaterial.IsChecked)
+            if (EditMaterial.IsChecked)
             {
                 System.Windows.MessageBox.Show("Can't delete in editing.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             int key;
-            KeyValuePair<int,Product> kvp = PList.ElementAt(SelectedIndex);
+            KeyValuePair<int, Product> kvp = Products.ElementAt(SelectedIndex);
             key = kvp.Key;
             Product = kvp.Value;
-            
+
             var win = new DeleteProductWin();
             win.Owner = MainWindow.Instance;
 
             var result1 = win.ShowDialog();
-            if(result1.Value)
+            if (result1.Value)
             {
-                string s1 = string.Format("Delete {0} with product number is {1}.",Product.ProductName,Product.ProductNumber);
-                MessageBoxResult result2 = System.Windows.MessageBox.Show(s1,"Delete Product",MessageBoxButton.YesNo, MessageBoxImage.Question);
-                if(result2 == MessageBoxResult.Yes)     //delete product and clear relational
+                string msg = string.Format("Delete {0} with product number is {1}.", Product.ProductName, Product.ProductNumber);
+                MessageBoxResult result2 = System.Windows.MessageBox.Show(msg, "Delete Product", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (result2 == MessageBoxResult.Yes)         //delete product and clear relational
                 {
-                    if(_localDb.DeleteProduct(key) != 0)
-                    {
-                        PList.Remove(key);
-                        PicturePath = string.Empty;                       
+                    if (_localDb.DeleteProduct(key) != 0)    //If delete success will get non zero value
+                    {                                       //If success clear some information
+                        Products.Remove(key);
+                        PicturePath = string.Empty;
                         Notes = string.Empty;
                         Version = 0;
-                        if(Materials.Count > 0)
+                        if (Materials.Count > 0)
                         {
-                            if(Materials.ElementAt(0).Mtag == key)
+                            if (Materials.ElementAt(0).Mtag == key)
                                 Materials.Clear();
                         }
                     }
@@ -580,35 +583,29 @@ namespace MaterialRecord.ViewModel
 
         private void EditMaterialWindow()
         {
-            if(SelectedIndex == -1 || EditMaterial.IsChecked == false) //return if no any product selected
-                return;
+            if (SelectedIndex == -1 || EditMaterial.IsChecked == false) return;      //return if no any product selected
 
-            int key = 0;
-            KeyValuePair<int, Product> kvp = PList.ElementAt(SelectedIndex);
-            key = kvp.Key;
+            KeyValuePair<int, Product> kvp = Products.ElementAt(SelectedIndex);
             Product = kvp.Value;
 
             var win = new EditWindow();
             win.Owner = MainWindow.Instance;
 
-            Material item = Material;
-            if(CheckNewOrEdit == 1)     //init the window is add or edit status
+            Material item = Material;           //init the window is add or edit status
+            if (CheckNewOrEdit == 1)
                 ClearEditWindow();
 
-            if(CheckNewOrEdit == 2)
+            if (CheckNewOrEdit == 2)
             {
-                if(MaterialIndex == -1 || Materials.Count < 1) //return if no material item selected or no any material item
-                    return;
-
+                if (MaterialIndex == -1 || Materials.Count < 1) return;      //return if no material item selected or no any material item
                 RecordEditWindow(item);
-            }   
-                           
+            }
+
             var result = win.ShowDialog();
-            if(result.Value)
-            {              
-                //add new item otherwise edit item
-                if (CheckNewOrEdit == 1)
-                {                    
+            if (result.Value)
+            {
+                if (CheckNewOrEdit == 1)        //Add new item otherwise edit item
+                {
                     Material material = new Material();
                     material.PartName = PartName;
                     material.PartNumber = PartNumber;
@@ -618,28 +615,27 @@ namespace MaterialRecord.ViewModel
                     material.UnitPrice = UnitPrice;
                     material.Cost = Cost;
                     material.Version = Version;
-                    material.Mtag = Product.Ptag;                  
+                    material.Mtag = Product.Ptag;
                     material.Id = LogKey(DAL.Keys.materialkey);
-                    if(_localDb.AddMaterial(material.Id, material) == 1)
+                    if (_localDb.AddMaterial(material.Id, material) == 1)
                         Materials.Add(material);
-                   //else insert database failed
+                    //else insert database failed
                 }
-                if(CheckNewOrEdit == 2)
-                {                  
+                if (CheckNewOrEdit == 2)
+                {
                     item.PartName = PartName;
                     item.PartNumber = PartNumber;
-                    item.Quantity = Quantity; 
+                    item.Quantity = Quantity;
                     item.MaterialDescription = MaterialDescription;
                     item.Unit = Unit;
                     item.UnitPrice = UnitPrice;
                     item.Cost = Cost;
-                    item.Version = Version;           
-                    //針對要改的部分回寫到db                                       
-                    if(_localDb.UpdateMaterial(item.Id, item) == 1)
+                    item.Version = Version;
+                    if (_localDb.UpdateMaterial(item.Id, item) == 1)     //Update material information to db
                     {
                         Materials[MaterialIndex] = item;
                         var obj = ObjItem as System.Windows.Controls.DataGrid;
-                        if(obj != null)
+                        if (obj != null)
                             obj.Items.Refresh();
                     }
                 }
@@ -670,43 +666,42 @@ namespace MaterialRecord.ViewModel
 
         private void SearchMaterialWindow()
         {
-            if(Materials.Count < 1 || EditMaterial.IsChecked == false)
-                return;
+            if (Materials.Count < 1 || EditMaterial.IsChecked == false) return;
 
             var win = new SearchWindow();
             win.Owner = MainWindow.Instance;
 
             var result = win.ShowDialog();
             if (result.Value)
-            {               
+            {
                 var obj = ObjItem as System.Windows.Controls.DataGrid;
                 if (obj != null)
                 {
-                    if(string.IsNullOrEmpty(Search))
+                    if (string.IsNullOrEmpty(Search))
                     {
                         obj.Items.Refresh();
                         return;
-                    }                                             
-                    if(SearchProductNameIsChecked)
-                    {                      
+                    }
+                    if (SearchProductNameIsChecked)
+                    {
                         int i = 0;
-                        foreach(Material item in obj.Items)
-                        {                           
-                            if(item.PartName.Contains(Search))
+                        foreach (Material item in obj.Items)
+                        {
+                            if (item.PartName.Contains(Search))
                             {
                                 System.Windows.Controls.DataGridCell cell = GetCell(obj, i, 0);
-                                cell.Foreground = Brushes.Red;                            
+                                cell.Foreground = Brushes.Red;
                                 cell.Selected += Cell_Selected;
                             }
                             i++;
                         }
                     }
-                    if(SearchProductNumberIsChecked)
+                    if (SearchProductNumberIsChecked)
                     {
                         int i = 0;
-                        foreach(Material item in obj.Items)
+                        foreach (Material item in obj.Items)
                         {
-                            if(item.PartNumber.CompareTo(Search) == 0)
+                            if (item.PartNumber.CompareTo(Search) == 0)
                             {
                                 System.Windows.Controls.DataGridCell cell = GetCell(obj, i, 1);
                                 cell.Foreground = Brushes.Red;
@@ -714,7 +709,7 @@ namespace MaterialRecord.ViewModel
                             }
                             i++;
                         }
-                    }                    
+                    }
                 }
             }
         }
@@ -730,18 +725,21 @@ namespace MaterialRecord.ViewModel
         private System.Windows.Controls.DataGridRow GetRow(System.Windows.Controls.DataGrid dataGrid, int rowIndex)
         {
             DataGridRow rowContainer = (DataGridRow)dataGrid.ItemContainerGenerator.ContainerFromIndex(rowIndex);
+
             if (rowContainer == null)
             {
                 dataGrid.UpdateLayout();
                 dataGrid.ScrollIntoView(dataGrid.Items[rowIndex]);
                 rowContainer = (DataGridRow)dataGrid.ItemContainerGenerator.ContainerFromIndex(rowIndex);
             }
+
             return rowContainer;
         }
 
         private System.Windows.Controls.DataGridCell GetCell(System.Windows.Controls.DataGrid dataGrid, int rowIndex, int columnIndex)
         {
-            DataGridRow rowContainer = GetRow(dataGrid,rowIndex);
+            DataGridRow rowContainer = GetRow(dataGrid, rowIndex);
+
             if (rowContainer != null)
             {
                 DataGridCellsPresenter presenter = GetVisualChild<DataGridCellsPresenter>(rowContainer);
@@ -753,6 +751,7 @@ namespace MaterialRecord.ViewModel
                 }
                 return cell;
             }
+
             return null;
         }
 
@@ -760,6 +759,7 @@ namespace MaterialRecord.ViewModel
         {
             T child = default(T);
             int numVisuals = VisualTreeHelper.GetChildrenCount(parent);
+
             for (int i = 0; i < numVisuals; i++)
             {
                 Visual v = (Visual)VisualTreeHelper.GetChild(parent, i);
@@ -773,27 +773,24 @@ namespace MaterialRecord.ViewModel
                     break;
                 }
             }
+
             return child;
         }
 
         private void DeleteMaterialItem()
         {
-            if(MaterialIndex == -1 || Materials.Count < 1)
-                return;
+            if (MaterialIndex == -1 || Materials.Count < 1) return;
 
             int key = Materials.ElementAt(MaterialIndex).Id;
-            if(_localDb.DeleteMaterial(key) == 1)
+            if (_localDb.DeleteMaterial(key) == 1)
                 Materials.RemoveAt(MaterialIndex);
         }
 
         private void UpgradeBomVersionWindow()
         {
-            if(SelectedIndex == -1)
-                return;
+            if (SelectedIndex == -1) return;
 
-            int key;
-            KeyValuePair<int, Product> kvp = PList.ElementAt(SelectedIndex);
-            key = kvp.Key;
+            KeyValuePair<int, Product> kvp = Products.ElementAt(SelectedIndex);
             Product = kvp.Value;
 
             IsVersionUpgrade = false;
@@ -804,28 +801,28 @@ namespace MaterialRecord.ViewModel
             var result1 = win.ShowDialog();
             if (result1.Value)
             {
-                if(!IsVersionUpgrade)
-                    return;
-                if(string.IsNullOrEmpty(Notes))
+                if (!IsVersionUpgrade) return;
+
+                if (string.IsNullOrEmpty(Notes))
                 {
-                    MessageBoxResult result2 = System.Windows.MessageBox.Show("Notes can't empty.", "Warning", MessageBoxButton.OK,MessageBoxImage.Warning);
-                    if (result2 == MessageBoxResult.OK)
-                        return;
+                    MessageBoxResult result2 = System.Windows.MessageBox.Show("Notes can't empty.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    if (result2 == MessageBoxResult.OK) return;
                 }
+
                 BomVersion newver = new BomVersion();
                 newver.Version = Product.Versions[Product.Versions.Count - 1].Version + 1;
                 newver.Note = Notes;
                 Product.Versions.Add(newver);
-                Product.Version = newver;   //Product.Version = newver使Product.Version總是紀錄最後一版,在EditProductWindow() save後_localDb.UpdateProduct(Product)
-                Version = newver.Version;   //或目前UpgradeBomVersionWindow()的_localDb.UpdateProduct(Product) -> product_version只做做後一版的紀錄
-                ComBoxIndex = Version - 1;  //To change combox move last version 
-                _localDb.UpdateProduct(Product);                
+                Product.Version = newver;
+                Version = newver.Version;
+                ComBoxIndex = Version - 1;          //To change combox move last version 
+                _localDb.UpdateProduct(Product);
                 int pk = LogKey(DAL.Keys.versionkey);
-                _localDb.LogBomVersion(pk, Product.Version, Product.Ptag);
-                //update old material version data,after add new edit data
-                if(Materials.Count > 0)
+                _localDb.LogBomVersion(pk, Product.Version, Product.Ptag);      //Update old material version data,after add new edit data
+
+                if (Materials.Count > 0)
                 {
-                    for(int i=0;i<Materials.Count;i++)
+                    for (int i = 0; i < Materials.Count; i++)
                     {
                         Materials[i].Id = LogKey(DAL.Keys.materialkey);
                         Materials[i].Version = newver.Version;
@@ -840,10 +837,10 @@ namespace MaterialRecord.ViewModel
             var dialog = new OpenFileDialog();
             dialog.Filter = "Image files |*.jpg;*.png";
             WinForms.DialogResult result = dialog.ShowDialog();
-        
-            if(result == WinForms.DialogResult.OK)
+
+            if (result == WinForms.DialogResult.OK)
             {
-                Product.ProductIcon = dialog.FileName;    
+                Product.ProductIcon = dialog.FileName;
             }
         }
 
@@ -853,21 +850,21 @@ namespace MaterialRecord.ViewModel
             dialog.Filter = "Image files |*.jpg;*.png";
             WinForms.DialogResult result = dialog.ShowDialog();
 
-            if(result == WinForms.DialogResult.OK)
+            if (result == WinForms.DialogResult.OK)
             {
-                PicturePath = dialog.FileName;    
+                PicturePath = dialog.FileName;
             }
         }
 
         public void SqlConnect()
-        {                   
-            if(_localDb.SqlConnect())
+        {
+            if (_localDb.SqlConnect())
             {
-                System.Windows.MessageBox.Show("資料庫連線成功","SQL");
-            }    
+                System.Windows.MessageBox.Show("資料庫連線成功", "SQL");
+            }
         }
 
-        public void SqlDisconnect() 
+        public void SqlDisconnect()
         {
             _localDb.SqlDisconnect();
             System.Windows.MessageBox.Show("資料庫斷線離開", "SQL");
@@ -887,22 +884,20 @@ namespace MaterialRecord.ViewModel
         private int LogKey(DAL.Keys keys)
         {
             int ver;
+
             ver = _localDb.GetKeyValue(keys);
-            //update value (counting) for db pk using
-            _localDb.LogKeyValue(++ver, keys);
+            _localDb.LogKeyValue(++ver, keys);      //update value (counting) for db pk using
 
             return ver;
         }
 
-
-        public MainViewModel() 
+        public MainViewModel()
         {
             _localDb = new LocalDb();
-        
         }
     }
 
-    public class EditMaterial:NotifyPropertyChanged
+    public class EditMaterial : NotifyPropertyChanged
     {
         private object _objItem;
         public object ObjItem
@@ -926,7 +921,7 @@ namespace MaterialRecord.ViewModel
             }
         }
 
-        public void IsEnableEdit(bool value) 
+        public void IsEnableEdit(bool value)
         {
             if (ObjItem != null)
             {
@@ -935,7 +930,5 @@ namespace MaterialRecord.ViewModel
             }
         }
     }
-
-
 
 }

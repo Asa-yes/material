@@ -11,7 +11,6 @@ namespace MaterialRecord.Model
     public class Product : NotifyPropertyChanged
     {
         public string ProductName { get; set; }
-
         public string ProductNumber { get; set; }
 
         private string _productDescription;
@@ -25,7 +24,7 @@ namespace MaterialRecord.Model
             }
         }
 
-        private string _productIcon;   //Icon real time updating
+        private string _productIcon;   
         public string ProductIcon
         {
             get { return _productIcon; }
@@ -47,7 +46,7 @@ namespace MaterialRecord.Model
             }
         }
 
-        private string _productPicture;     //picture real time updating
+        private string _productPicture;    
         public string ProductPicture
         {
             get { return _productPicture; }
@@ -59,16 +58,13 @@ namespace MaterialRecord.Model
         }
 
         public BomVersion Version{  get; set; } = new BomVersion();
-
         public ObservableCollection<BomVersion> Versions { get; set; } = new ObservableCollection<BomVersion>();
-
         public int Ptag {  get; set; }
     }
 
     public class BomVersion
     { 
         public int Version { get; set; }
-
         public string Note { get; set; }
     }
 

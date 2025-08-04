@@ -5,9 +5,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 
+
 namespace MaterialRecord.Command
 {
-    
     public class RelayCommand : ICommand
     {
         private readonly Action _execute;
@@ -72,7 +72,6 @@ namespace MaterialRecord.Command
             add { if (_canExecute != null) CommandManager.RequerySuggested += value; }
             remove { if (_canExecute != null) CommandManager.RequerySuggested -= value; }
         }
-
     }
 
     public interface IAsyncCommand : ICommand
@@ -235,5 +234,4 @@ namespace MaterialRecord.Command
         }
     }
     */
-
 }

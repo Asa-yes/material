@@ -12,6 +12,7 @@
         Width="1050" 
         Loaded="Window_Loaded"
         >
+    
     <Window.DataContext>
         <dc:MainViewModel/>
     </Window.DataContext>

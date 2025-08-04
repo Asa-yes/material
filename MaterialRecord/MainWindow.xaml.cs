@@ -48,7 +48,7 @@ namespace MaterialRecord
             var p = DataContext as MainViewModel;
             if(p != null)
             {            
-                p.CheckNewOrEdit = 1;
+                p.CheckNewOrEdit = 1;       //check add or edit material using
             }
         }
 
@@ -57,7 +57,7 @@ namespace MaterialRecord
             var p = DataContext as MainViewModel;
             if (p != null)
             {            
-                p.CheckNewOrEdit = 2;
+                p.CheckNewOrEdit = 2;       //check add or edit material using
             }
         }
 
@@ -71,9 +71,6 @@ namespace MaterialRecord
                 p.ObjItem = v;
             }          
         }
-
     }
-
-
 
 }

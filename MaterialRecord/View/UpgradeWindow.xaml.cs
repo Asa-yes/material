@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
+
 namespace MaterialRecord.View
 {
     /// <summary>
@@ -23,6 +24,7 @@ namespace MaterialRecord.View
         public UpgradeWindow()
         {
             InitializeComponent();
+
             DataContext = MainViewModel.ViewModelData;
         }
 
@@ -31,13 +33,11 @@ namespace MaterialRecord.View
             DialogResult = true;
         }
 
-
         private void CheckBoxUpgrade_Click(object sender, RoutedEventArgs e)
         {
             var p = DataContext as MainViewModel;
             if(p != null) 
             {
-                int key = p.Ptag;
                 if (CheckBoxUpgrade.IsChecked.Value)
                 {                    
                     TextBlockIsCheckUpgrade.Text = (p.Product.Versions[p.Product.Versions.Count - 1].Version + 1).ToString();

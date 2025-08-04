@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-D:\C#_Project\MaterialRecord\MaterialRecord\obj\Debug\
+C:\Users\User\Desktop\MaterialRecord\MaterialRecord\obj\Debug\
 MaterialRecord
 none
 false
 DEBUG;TRACE
-D:\C#_Project\MaterialRecord\MaterialRecord\App.xaml
+C:\Users\User\Desktop\MaterialRecord\MaterialRecord\App.xaml
 101690552879
 
 211195201229
 15-1415262873
 MainWindow.xaml;Resource\EditWinDictionary.xaml;Resource\MaterialWin.xaml;Resource\ProductTab.xaml;View\AddProductWin.xaml;View\DeleteProductWin.xaml;View\EditProductWin.xaml;View\EditWindow.xaml;View\SearchWindow.xaml;View\UpgradeWindow.xaml;
 
-False
+True
 

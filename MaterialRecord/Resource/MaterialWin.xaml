@@ -11,6 +11,7 @@
              d:DesignHeight="430"  
              d:DesignWidth="410"                    
              >
+    
     <UserControl.Resources>
         <ObjectDataProvider x:Key="fromEnum" 
                             MethodName="GetValues" 
@@ -81,8 +82,6 @@
             <Button Style="{StaticResource savebtn}" 
                     Command="{Binding Path=Command, RelativeSource={RelativeSource AncestorType=UserControl}}"                                                                             
                     />
-
         </StackPanel>
-            
     </Grid>
 </UserControl>

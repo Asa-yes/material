@@ -15,6 +15,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
+
 namespace MaterialRecord.View
 {
     /// <summary>
@@ -24,7 +25,8 @@ namespace MaterialRecord.View
     {
         public EditProductWin()
         {
-            InitializeComponent();        
+            InitializeComponent(); 
+            
             DataContext = MainViewModel.ViewModelData;
         }
              
@@ -39,7 +41,7 @@ namespace MaterialRecord.View
             if(p != null) 
             {             
                 int key = p.Ptag;            
-                ComBoxVersion.SelectedValue = p.PList[key].Versions.ElementAt(p.PList[key].Versions.Count - 1).Version.ToString();//last version
+                ComBoxVersion.SelectedValue = p.Products[key].Versions.ElementAt(p.Products[key].Versions.Count - 1).Version.ToString();  //last version
             }
         }
 

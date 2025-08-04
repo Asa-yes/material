@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+
 namespace MaterialRecord.Notify
 {
     public class NotifyPropertyChanged:INotifyPropertyChanged

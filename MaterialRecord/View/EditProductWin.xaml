@@ -15,9 +15,11 @@
         Width="600"
         TargetUpdated="Window_TargetUpdated"
         >
+    
     <Window.DataContext>
         <vm:MainViewModel/>
     </Window.DataContext>
+    
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>

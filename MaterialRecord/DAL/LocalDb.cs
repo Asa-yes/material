@@ -13,12 +13,9 @@ using MySql.Data.MySqlClient;
 namespace MaterialRecord.DAL
 {
     public class LocalDb
-    {
-        
+    {        
         private MySqlDb _sql;
-
         public Dictionary<int, Product> Products {  get; set; } = new Dictionary<int, Product>();
-
         public Dictionary<int, Material> Materials { get; set; } = new Dictionary<int, Material>();
 
         public LocalDb()
@@ -39,6 +36,7 @@ namespace MaterialRecord.DAL
         public int GetKeyValue(Keys keys)
         {
             string sqlcmd = "select * from logkey";
+
             _sql.ReadKey(sqlcmd, out int key,keys);
             
             return key;
@@ -47,6 +45,7 @@ namespace MaterialRecord.DAL
         public int LogKeyValue(int id,Keys keys)
         {
             string sqlcmd = string.Empty;
+
             if(Keys.productkey == keys)
                 sqlcmd = string.Format("update logkey set productkey = {0} where id = 1", id);
             if(Keys.materialkey == keys)
@@ -54,17 +53,19 @@ namespace MaterialRecord.DAL
             if (Keys.versionkey == keys)
                 sqlcmd = string.Format("update logkey set versionkey = {0} where id = 1", id);
 
-            return _sql.Update(sqlcmd);
+            return _sql.ExecuteCommand(sqlcmd);
         }
 
         public int AddProduct(Product product)
         {
             int result;
             string sqlcmd,values;
+
             sqlcmd = "insert into product (tag_id,product_name,product_number,product_version,product_note) ";
             values = string.Format("values({0},'{1}','{2}',{3},'{4}')", product.Ptag, product.ProductName, product.ProductNumber, product.Version.Version,product.Version.Note);
             sqlcmd += values;
-            result = _sql.Insert(sqlcmd);
+            result = _sql.ExecuteCommand(sqlcmd);
+
             return result;
         }
 
@@ -83,7 +84,8 @@ namespace MaterialRecord.DAL
                                                        "product_note = '{5}' " +
                                                        "where tag_id = {6}"
                                                        ,product.ProductDescription, path1.Replace("\\","\\\\"),product.ProductPrice ,path2.Replace("\\", "\\\\"), product.Version.Version, product.Version.Note,product.Ptag);
-            result = _sql.Update(sqlcmd);
+            result = _sql.ExecuteCommand(sqlcmd);
+
             return result;
         }
 
@@ -91,12 +93,14 @@ namespace MaterialRecord.DAL
         {
             int result;
             string sqlcmd,values;
+
             sqlcmd = "insert into material(id,partname,partnumber,quantity,material_description,unit,unit_price,cost,version,mtag) ";
             values = string.Format("values({0},'{1}','{2}',{3},'{4}','{5}',{6},{7},{8},{9})",
                                    id,material.PartName,material.PartNumber,material.Quantity,material.MaterialDescription,material.Unit,
                                    material.UnitPrice,material.Cost,material.Version,material.Mtag);
             sqlcmd += values;        
-            result = _sql.Insert(sqlcmd);
+            result = _sql.ExecuteCommand(sqlcmd);
+
             return result;
         }
 
@@ -107,7 +111,8 @@ namespace MaterialRecord.DAL
                                           "unit = '{4}', unit_price = {5}, cost = {6}, version = {7}, mtag = {8} where id = {9};",
                                           material.PartName,material.PartNumber,material.Quantity,material.MaterialDescription,
                                           material.Unit,material.UnitPrice,material.Cost,material.Version,material.Mtag,key);                     
-            result = _sql.Update(sqlcmd);
+            result = _sql.ExecuteCommand(sqlcmd);
+
             return result;
         }
 
@@ -115,7 +120,8 @@ namespace MaterialRecord.DAL
         {
             int result;
             string sqlcmd = string.Format("delete from material where id = {0};",key);
-            result= _sql.Delete(sqlcmd);
+
+            result= _sql.ExecuteCommand(sqlcmd);
 
             return result;
         }
@@ -123,18 +129,16 @@ namespace MaterialRecord.DAL
         public int DeleteProduct(int key)
         {
             int result;
-            string sqlcmd = string.Format("delete from material where mtag = {0};", key);
-            result = _sql.Delete(sqlcmd);
-            if(result != 0)
-            {
-                sqlcmd = string.Format("delete from logversion where vtag = {0};", key);
-                result = _sql.Delete(sqlcmd);
-                if(result != 0)
-                {
-                    sqlcmd = string.Format("delete from product where tag_id = {0};", key);
-                    result = _sql.Delete(sqlcmd);
-                }
-            }
+            string sqlcmd;
+
+            sqlcmd = string.Format("delete from material where mtag = {0};", key);
+            _sql.ExecuteCommand(sqlcmd);
+
+            sqlcmd = string.Format("delete from logversion where vtag = {0};", key);
+            _sql.ExecuteCommand(sqlcmd);
+
+            sqlcmd = string.Format("delete from product where tag_id = {0};", key);
+            result = _sql.ExecuteCommand(sqlcmd);
 
             return result;
         }
@@ -143,8 +147,9 @@ namespace MaterialRecord.DAL
         {
             int result;
             string sqlcmd;
+
             sqlcmd = string.Format("insert into logversion values({0}, {1}, '{2}', {3})",id,ver.Version,ver.Note,ptag);
-            result= _sql.Insert(sqlcmd);
+            result= _sql.ExecuteCommand(sqlcmd);
 
             return result;
         }
@@ -160,22 +165,7 @@ namespace MaterialRecord.DAL
             Products.Clear();
             await _sql.QueryProduct(Products);
         }
-
     }
-
-    public class VersionTab
-    {
-        public int TagId { get; set; }
-        public int Version { get; set; }
-        public string Note { get; set; }
-    }
-
-    public enum Keys : int
-    {
-        productkey = 1,
-        materialkey,
-        versionkey
-    };
 
     public class MySqlDb
     {
@@ -210,60 +200,10 @@ namespace MaterialRecord.DAL
             }
         }
 
-        public int Update(string sqlcmd)
+        public int ExecuteCommand(string sqlcmd)
         {
             int result = 0;
-            try 
-            {             
-                _connection.Open();
 
-                MySqlCommand cmd = new MySqlCommand(sqlcmd, _connection);                
-                result = cmd.ExecuteNonQuery();
-            }
-            catch(SqlException e)
-            {
-                execptionMsg = e.Message;
-            }
-            catch(Exception e)
-            {
-                execptionMsg = e.Message;
-            }
-            finally 
-            { 
-                _connection?.Close(); 
-            }
-            return result;
-        }
-
-        public int Insert(string sqlcmd)
-        {
-            int result = 0;
-            try 
-            {              
-                _connection.Open();
-              
-                MySqlCommand cmd = new MySqlCommand(sqlcmd, _connection);
-                result = cmd.ExecuteNonQuery();
-            }
-            catch(SqlException e)
-            {
-                execptionMsg = e.Message;
-            }
-            catch(Exception e)
-            {
-                execptionMsg = e.Message;
-            }
-            finally 
-            { 
-                _connection?.Close();
-            }
-
-            return result;
-        }
-
-        public int Delete(string sqlcmd)
-        {
-            int result = 0;
             try
             {
                 _connection.Open();
@@ -373,10 +313,10 @@ namespace MaterialRecord.DAL
         {
             try
             {
-                List<VersionTab> vertab = new List<VersionTab>();
-                
                 await _connection.OpenAsync();
 
+                List<VersionTab> vertab = new List<VersionTab>();
+                                
                 using(var cmd = _connection.CreateCommand())
                 {
                     cmd.CommandText = "select * from logversion order by vtag asc;";
@@ -448,4 +388,18 @@ namespace MaterialRecord.DAL
             }
         }
     }
+
+    public class VersionTab
+    {
+        public int TagId { get; set; }
+        public int Version { get; set; }
+        public string Note { get; set; }
+    }
+
+    public enum Keys : int
+    {
+        productkey = 1,
+        materialkey,
+        versionkey
+    };
 }
