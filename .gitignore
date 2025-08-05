@@ -14,4 +14,4 @@ MaterialRecord.sln
 
 MaterialRecord.csproj
 
-bin/
+.vs/
