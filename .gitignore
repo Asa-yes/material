@@ -1,0 +1,17 @@
+#忽略資料夾bin&其所有的文件
+bin/
+
+#忽略資料夾obj&其所有的文件
+obj/
+
+#忽略資料夾Picture&其所有的文件
+Picture/
+
+#忽略資料夾Properties&其所有的文件
+Properties/
+
+MaterialRecord.sln
+
+MaterialRecord.csproj
+
+bin/

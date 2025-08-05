@@ -1,0 +1,37 @@
+﻿<Window x:Class="MaterialRecord.View.EditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MaterialRecord.View"
+        xmlns:uc="clr-namespace:MaterialRecord.Resource"
+        xmlns:vm="clr-namespace:MaterialRecord.ViewModel"
+        mc:Ignorable="d"
+        Title="Edit Material"         
+        WindowStyle="SingleBorderWindow"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" 
+        SizeToContent="Manual"
+        Height="470"    
+        Width="440" 
+        x:Name="editwin"
+        >
+    
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+    
+    <Grid>
+        <uc:MaterialWin Height="430"
+                        Width="410" 
+                        Command="{Binding ElementName=editwin, Path=EditMaterialSaveCmd}"
+                        PartName="{Binding Path=PartName, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                        PartNumber="{Binding Path=PartNumber, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                        Quantity="{Binding Path=Quantity, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                        MaterialDescription="{Binding Path=MaterialDescription, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                        Unit="{Binding Path=Unit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                        UnitPrice="{Binding Path=UnitPrice, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                        Cost="{Binding Path=Cost, Mode=TwoWay, UpdateSourceTrigger=LostFocus,NotifyOnTargetUpdated=True}"                                               
+                        />
+    </Grid>
+</Window>

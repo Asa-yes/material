@@ -4,9 +4,276 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MaterialRecord"
+        xmlns:uc="clr-namespace:MaterialRecord.Resource"
+        xmlns:dc="clr-namespace:MaterialRecord.ViewModel"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Material Record" 
+        Height="700"  
+        Width="1050" 
+        Loaded="Window_Loaded"
+        >
+    
+    <Window.DataContext>
+        <dc:MainViewModel/>
+    </Window.DataContext>
+
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="8*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="4*"/>
+        </Grid.ColumnDefinitions>
+
+        <!--#region menu-->
+        <Grid Grid.Row="0"
+              Grid.Column="0"
+              Grid.ColumnSpan="3"           
+              >
+            <Menu Height="20"
+                  VerticalAlignment ="Top"
+                  Background="LightSlateGray"
+                  >
+                <MenuItem Style="{StaticResource menuit1}"
+                          Header="產品"                                              
+                          >
+                    <MenuItem Style="{StaticResource menuit2}"
+                              Header="新增"  
+                              Command="{Binding NewProductCmd}"
+                              />
+                    <MenuItem Style="{StaticResource menuit2}"
+                              Header="編輯"  
+                              Command="{Binding EditProductCmd}"
+                              />
+                    <MenuItem Style="{StaticResource menuit2}"
+                              Header="刪除" 
+                              Command="{Binding Path=DeleteProductCmd}"                            
+                              />
+                    <MenuItem Style="{StaticResource menuit2}"
+                              Header="清單"                                 
+                              >
+                        <MenuItem Style="{StaticResource menuit2}"
+                                  Header="ALL"                           
+                                  Command="{Binding Path=SqlQueryProductCmd}"                                                                                              
+                                  />
+                        <MenuItem Style="{StaticResource menuit2}"
+                                  Header="Products"  
+                                  Name="MenuItems"
+                                  />
+                    </MenuItem>
+                </MenuItem>
+                <MenuItem Style="{StaticResource menuit1}"
+                          Header="BOM"                                      
+                          >
+                    <MenuItem Style="{StaticResource menuit2}"
+                              Header="匯出"                           
+                              />
+                    <MenuItem Style="{StaticResource menuit2}"
+                              Header="匯入"                           
+                              />
+                </MenuItem>
+                <MenuItem Style="{StaticResource menuit1}"
+                          Header="SQL"   
+                          >
+                    <MenuItem Style="{StaticResource menuit2}"
+                              Header="連線" 
+                              Command="{Binding Path=SqlConnectCmd}"
+                              />
+                    <MenuItem Style="{StaticResource menuit2}"
+                              Header="斷線"   
+                              Command="{Binding Path=SqlDisconnectCmd}"
+                              />
+                </MenuItem>
+            </Menu>
+        </Grid>
+        <!--#endregion-->
+
+        <Grid Grid.Row="3" 
+              Grid.Column="0"
+              Background="Gainsboro"
+              >
+            <uc:ProductTab />
+        </Grid>
+
+        <!--#region picture-->
+        <Grid Grid.Row="1"
+              Grid.Column="0"
+              Grid.RowSpan="2"
+              >
+            <Border Grid.Row="0"
+                    Grid.Column="0"
+                    BorderThickness="1"
+                    BorderBrush="Silver"           
+                    Margin="2"                 
+                    >
+                <Image Stretch="Uniform"
+                       Source="{Binding Path=PicturePath, NotifyOnTargetUpdated=True}"                    
+                       />
+            </Border>
+        </Grid>
+        <!--#endregion-->
+
+        <!--region grid splitter-->
+        <GridSplitter Grid.Row="1"
+                      Grid.Column="1" 
+                      Grid.RowSpan="3"                                        
+                      HorizontalAlignment="Stretch"
+                      ShowsPreview="False"
+                      Background="DarkGray" 
+                      Width="3" 
+                      />
+        <!--#endregion-->
+        
+        <!--#region button & other area-->
+        <Grid Grid.Row="1"
+              Grid.Column="2"  
+              Background="WhiteSmoke"
+              >
+            <StackPanel Orientation="Horizontal">
+                <Button Content="新增物料"
+                        Style="{StaticResource materialbtn}"
+                        Margin="10"
+                        Command="{Binding EditMaterialCmd}"  
+                        Name="NewMaterialItem"
+                        Click="NewMaterialItem_Click"
+                        />
+                <Button Content="編輯物料"
+                        Style="{StaticResource materialbtn}"
+                        Margin="10"  
+                        Command="{Binding EditMaterialCmd}"
+                        Name="EditMaterialItem"
+                        Click="EditMaterialItem_Click"
+                        />
+                <Button Content="刪除物料"
+                        Style="{StaticResource materialbtn}"
+                        Margin="10"  
+                        Command="{Binding DeleteMaterialItemCmd}"
+                        />
+                <Button Content="查詢物料"
+                        Style="{StaticResource materialbtn}"
+                        Margin="10" 
+                        Command="{Binding SearchMaterialCmd}"
+                        />
+                <Button Content="進版版次"
+                        Style="{StaticResource materialbtn}"
+                        Margin="10"   
+                        Command="{Binding UpgradeBomVersionCmd}"
+                        />
+            </StackPanel>
+            <TextBlock Text="BOM revision : " 
+                       FontSize="13"
+                       FontFamily="Microsoft JhengHei"
+                       VerticalAlignment="Bottom"
+                       HorizontalAlignment="Right"
+                       Margin="0,0,35,2"
+                       />
+            <TextBlock FontSize="13"
+                       FontFamily="Microsoft JhengHei"
+                       VerticalAlignment="Bottom"
+                       HorizontalAlignment="Right"
+                       Margin="0,0,20,2"
+                       Text="{Binding Path=Version}"
+                       />
+        </Grid>
+        <!--#endregion-->
+        
+        <!--#region data grid & other area-->
+        <Grid Grid.Row="2"
+              Grid.Column="2" 
+              Grid.RowSpan="2"
+              Background="Gainsboro"
+              Margin="1"
+              >
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="7*"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <DataGrid Grid.Row="0"
+                          IsReadOnly="True"
+                          SelectionMode="Extended"
+                          FontSize="13"
+                          FontFamily="Microsoft JhengHei"
+                          AutoGenerateColumns="False"
+                          ItemsSource="{Binding Path=Materials}"
+                          SelectionChanged="DataGrid_SelectionChanged"                                          
+                          SelectedIndex="{Binding Path=MaterialIndex}"                          
+                          >
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="名稱"
+                                            Width="150"
+                                            Binding="{Binding Path=PartName}"
+                                            />
+                        <DataGridTextColumn Header="料號"
+                                            Width="150"
+                                            Binding="{Binding Path=PartNumber}"
+                                            />
+                        <DataGridTextColumn Header="數量"
+                                            Width="60"
+                                            Binding="{Binding Path=Quantity}"                                                                                         
+                                            />
+                        <DataGridTextColumn Header="敘述"
+                                            Width="270"
+                                            Binding="{Binding Path=MaterialDescription}"
+                                            />
+                        <DataGridTextColumn Header="單位"
+                                            Width="60"
+                                            Binding="{Binding Path=Unit}"
+                                            />
+                        <DataGridTextColumn Header="單價"
+                                            Width="60"
+                                            Binding="{Binding Path=UnitPrice}"
+                                            />
+                        <DataGridTextColumn Header="成本"
+                                            Width="60"
+                                            Binding="{Binding Path=Cost}"
+                                            />
+                    </DataGrid.Columns>
+                </DataGrid>
+                
+                <GridSplitter Grid.Row="1"                                    
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch"
+                              Background="DarkGray" 
+                              ShowsPreview="False"                           
+                              Height="3"
+                              />
+
+                <Grid Grid.Row="2" >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="30*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               FontSize="14"                              
+                               FontFamily="Microsoft JhengHei"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"
+                               Background="Moccasin"
+                               >
+                        <Run Text="備"/>
+                        <LineBreak />
+                        <Run Text="註"/>
+                    </TextBlock>
+                    <TextBox Grid.Column="1"
+                             FontSize="14"
+                             Margin="1"
+                             FontFamily="Microsoft JhengHei"
+                             TextWrapping="Wrap"
+                             Text="{Binding Path=Notes}"
+                             />
+                </Grid>
+            </Grid>
+        </Grid>
+        <!--#endregion-->
         
     </Grid>
 </Window>

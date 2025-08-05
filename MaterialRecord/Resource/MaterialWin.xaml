@@ -1,0 +1,87 @@
+﻿<UserControl x:Class="MaterialRecord.Resource.MaterialWin"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MaterialRecord.Resource"
+             xmlns:vm="clr-namespace:MaterialRecord.ViewModel"
+             xmlns:system="clr-namespace:System;assembly=mscorlib"
+             xmlns:ml="clr-namespace:MaterialRecord.Model"
+             mc:Ignorable="d" 
+             d:DesignHeight="430"  
+             d:DesignWidth="410"                    
+             >
+    
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="fromEnum" 
+                            MethodName="GetValues" 
+                            ObjectType="{x:Type system:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="ml:Units"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
+    
+    <Grid>
+        <StackPanel Orientation="Vertical">
+            <Label Style="{StaticResource labfmt}" 
+                   Content="物料名稱:"                    
+                   />
+            <TextBox Style="{StaticResource txtfmt}"
+                     Text="{Binding Path=PartName,RelativeSource={RelativeSource AncestorType=UserControl}}"                     
+                     />
+            <Label Style="{StaticResource labfmt}" 
+                   Content="物料料號:"                    
+                   />
+            <TextBox Style="{StaticResource txtfmt}"
+                     Text="{Binding Path=PartNumber,RelativeSource={RelativeSource AncestorType=UserControl}}"                     
+                     />
+            <Label Style="{StaticResource labfmt}" 
+                   Content="數量:"                    
+                   />
+            <TextBox Style="{StaticResource txtfmt}"
+                     Text="{Binding Path=Quantity,RelativeSource={RelativeSource AncestorType=UserControl}}"                    
+                     />
+            <Label Style="{StaticResource labfmt}" 
+                   Content="敘述:"                    
+                   />
+            <TextBox Style="{StaticResource txtfmt}"
+                     Text="{Binding Path=MaterialDescription,RelativeSource={RelativeSource AncestorType=UserControl}}"                    
+                     />
+            <Label Style="{StaticResource labfmt}" 
+                   Content="單位:"                    
+                   />
+            <Grid>
+                <TextBox Grid.Column="0"
+                         Style="{StaticResource txtfmt}"
+                         Text="{Binding Path=Unit,RelativeSource={RelativeSource AncestorType=UserControl}}"                      
+                         MaxLength="15"                                              
+                         Name="tb"
+                         />
+                <ComboBox Grid.Column="1"                        
+                          FontSize="16"
+                          FontFamily="Microsoft JhengHei"
+                          Margin="280,0,5,0"              
+                          HorizontalAlignment="Stretch"                                                                       
+                          ItemsSource="{Binding Source={StaticResource fromEnum}}"                   
+                          Text="{Binding Path=Unit,RelativeSource={RelativeSource AncestorType=UserControl}}"
+                          />
+            </Grid>
+            <Label Style="{StaticResource labfmt}" 
+                   Content="單價:"                    
+                   />
+            <TextBox Style="{StaticResource txtfmt}"
+                     Text="{Binding Path=UnitPrice,RelativeSource={RelativeSource AncestorType=UserControl}}"                     
+                     />
+            <Label Style="{StaticResource labfmt}" 
+                   Content="成本:"                    
+                   />
+            <TextBox Style="{StaticResource txtfmt}"
+                     Text="{Binding Path=Cost,RelativeSource={RelativeSource AncestorType=UserControl}}"                     
+                     />
+            <Button Style="{StaticResource savebtn}" 
+                    Command="{Binding Path=Command, RelativeSource={RelativeSource AncestorType=UserControl}}"                                                                             
+                    />
+        </StackPanel>
+    </Grid>
+</UserControl>
